@@ -1,0 +1,947 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T00:26:23Z",
+    "hostname": "gpu-a6-2.zaratan.umd.edu",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "cupy": "13.6.0",
+    "numpy": "1.26.4",
+    "kwant": "1.5.0",
+    "python": "3.12.16",
+    "repo_commit": "0063899",
+    "description": "Quick 3D 12^3/16^3/20^3 64-pt sweep + device batch check on H100 using post-453f200 batched cuDSS (2-lead unitarity shortcut + adaptive IR). Auto Scan route has the 2D quadtree auto-route disabled so 20^3=8000 sites does not trip the 2D batch threshold.",
+    "auto_quadtree_route_disabled_for_3d": true,
+    "sweep_energies": {
+      "start": 0.5,
+      "stop": 2.5,
+      "points": 64
+    },
+    "batch_energy": 1.5158730158730158,
+    "disorder": "uniform(-0.15, 0.15), numpy default_rng(42)",
+    "repeats": 5,
+    "cpu_probe": 4,
+    "cudss_batch_options": {
+      "check_hermiticity": true,
+      "transmission_only_sweep": true,
+      "adaptive_ir": true,
+      "two_lead_unitarity": "eligible Hermitian 2-lead systems"
+    }
+  },
+  "records": [
+    {
+      "label": "3D_12^3",
+      "sites": 1728,
+      "width": 12,
+      "length": 12,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 119.5513557177037,
+      "cpu_sweep_ms": 7651.286765933037,
+      "auto_scan": {
+        "median_ms": 71.9420500099659,
+        "samples_ms": [
+          75.25045203510672,
+          72.57222791668028,
+          71.89018104691058,
+          71.9420500099659,
+          71.42470695544034
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 126.03155197575688,
+        "samples_ms": [
+          129.07358002848923,
+          125.24591304827482,
+          124.90906799212098,
+          127.18303489964455,
+          126.03155197575688
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 106.35347150759715,
+        "cudss_vs_cpu": 60.70929577543264,
+        "auto_vs_cudss": 1.7518482161447742
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 2.2239987629291136e-12,
+        "max_abs_auto_vs_cpu_probe": 7.638334409421077e-14,
+        "max_abs_cudss_vs_cpu_probe": 7.549516567451064e-14,
+        "max_abs_fp32_vs_fp64": 0.0005626678489036863
+      }
+    },
+    {
+      "label": "3D_12^3",
+      "sites": 1728,
+      "width": 12,
+      "length": 12,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 64,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 119.5513557177037,
+      "cpu_batch_ms": 7651.286765933037,
+      "auto_scan": {
+        "median_ms": 63.879781984724104,
+        "samples_ms": [
+          65.52204606123269,
+          64.06965106725693,
+          63.879781984724104,
+          63.46790899988264,
+          63.50034405477345
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": true,
+          "coefficient_count": 0
+        }
+      },
+      "cudss": {
+        "median_ms": 63.296827021986246,
+        "samples_ms": [
+          69.76656091865152,
+          63.72064200695604,
+          63.24844702612609,
+          63.296827021986246,
+          63.282544957473874
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 119.7763443801785,
+        "cudss_vs_cpu": 120.87946783296658,
+        "auto_vs_cudss": 0.9908741867203419
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 5.329070518200751e-13,
+        "max_abs_auto_vs_cpu_device0": 2.0961010704922955e-13,
+        "max_abs_cudss_vs_cpu_device0": 2.0605739337042905e-13,
+        "max_abs_fp32_vs_fp64": 0.0001865080020273524
+      }
+    },
+    {
+      "label": "3D_12^3",
+      "sites": 1728,
+      "width": 12,
+      "length": 12,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 119.5513557177037,
+      "cpu_sweep_ms": 7651.286765933037,
+      "auto_scan": {
+        "median_ms": 112.51509096473455,
+        "samples_ms": [
+          115.16848800238222,
+          113.12468291725963,
+          112.51509096473455,
+          112.12569905910641,
+          112.11017402820289
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 108.743304037489,
+        "samples_ms": [
+          112.86693799775094,
+          108.72517200186849,
+          108.35443600080907,
+          108.743304037489,
+          108.78540598787367
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 68.0023159589425,
+        "cudss_vs_cpu": 70.36099218849625,
+        "auto_vs_cudss": 0.9664775018630368
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 0.0005626678466796875,
+        "max_abs_auto_vs_cpu_probe": 9.5367431640625e-07,
+        "max_abs_cudss_vs_cpu_probe": 9.53674360815171e-07,
+        "max_abs_fp32_vs_fp64": 0.0005626678489036863
+      }
+    },
+    {
+      "label": "3D_12^3",
+      "sites": 1728,
+      "width": 12,
+      "length": 12,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 64,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 119.5513557177037,
+      "cpu_batch_ms": 7651.286765933037,
+      "auto_scan": {
+        "median_ms": 47.128274105489254,
+        "samples_ms": [
+          47.51966893672943,
+          47.266265959478915,
+          47.128274105489254,
+          47.0765350619331,
+          47.060778946615756
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": true,
+          "coefficient_count": 0
+        }
+      },
+      "cudss": {
+        "median_ms": 46.86588898766786,
+        "samples_ms": [
+          49.950628890655935,
+          47.416141955181956,
+          46.86588898766786,
+          46.82570893783122,
+          46.82094999589026
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 162.35024327024644,
+        "cudss_vs_cpu": 163.25918341048373,
+        "auto_vs_cudss": 0.9944325328520606
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 8.7738037109375e-05,
+        "max_abs_auto_vs_cpu_device0": 1.1854268677780055e-07,
+        "max_abs_cudss_vs_cpu_device0": 1.1854268677780055e-07,
+        "max_abs_fp32_vs_fp64": 0.0001865080020273524
+      }
+    },
+    {
+      "label": "3D_16^3",
+      "sites": 4096,
+      "width": 16,
+      "length": 16,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 612.9096977529116,
+      "cpu_sweep_ms": 39226.22065618634,
+      "auto_scan": {
+        "median_ms": 418.10832999181,
+        "samples_ms": [
+          418.3901909273118,
+          418.10832999181,
+          415.8118460327387,
+          418.1307479739189,
+          415.71232897695154
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 64,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 412.99105901271105,
+        "samples_ms": [
+          412.94512106105685,
+          413.96079608239233,
+          412.99105901271105,
+          412.1272210031748,
+          414.5104018971324
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 93.81831894369269,
+        "cudss_vs_cpu": 94.98079873680518,
+        "auto_vs_cudss": 0.9877608968489118
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 2.6290081223123707e-13,
+        "max_abs_auto_vs_cpu_probe": 8.704148513061227e-14,
+        "max_abs_cudss_vs_cpu_probe": 9.14823772291129e-14,
+        "max_abs_fp32_vs_fp64": 5.340576177559342e-05
+      }
+    },
+    {
+      "label": "3D_16^3",
+      "sites": 4096,
+      "width": 16,
+      "length": 16,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 64,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 612.9096977529116,
+      "cpu_batch_ms": 39226.22065618634,
+      "auto_scan": {
+        "median_ms": 251.25207006931305,
+        "samples_ms": [
+          251.25207006931305,
+          251.33848399855196,
+          251.12768600229174,
+          282.15237706899643,
+          250.4918109625578
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 217.475789017044,
+        "samples_ms": [
+          222.54270501434803,
+          217.39887597505003,
+          217.53409900702536,
+          217.45935000944883,
+          217.475789017044
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 156.12297500818593,
+        "cudss_vs_cpu": 180.37051771823715,
+        "auto_vs_cudss": 0.8655681481830133
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 8.526512829121202e-14,
+        "max_abs_auto_vs_cpu_device0": 1.9895196601282805e-13,
+        "max_abs_cudss_vs_cpu_device0": 2.0605739337042905e-13,
+        "max_abs_fp32_vs_fp64": 0.00014851801921267338
+      }
+    },
+    {
+      "label": "3D_16^3",
+      "sites": 4096,
+      "width": 16,
+      "length": 16,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 612.9096977529116,
+      "cpu_sweep_ms": 39226.22065618634,
+      "auto_scan": {
+        "median_ms": 347.71375404670835,
+        "samples_ms": [
+          347.71375404670835,
+          343.3590759523213,
+          344.5757949957624,
+          348.7416011048481,
+          348.98197394795716
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 64,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 344.35197699349374,
+        "samples_ms": [
+          343.7791890464723,
+          344.35197699349374,
+          346.7748040566221,
+          344.758283928968,
+          343.8309340272099
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 112.81181776581978,
+        "cudss_vs_cpu": 113.91315652858148,
+        "auto_vs_cudss": 0.9903317685478642
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 0.000400543212890625,
+        "max_abs_auto_vs_cpu_probe": 9.536744061122704e-07,
+        "max_abs_cudss_vs_cpu_probe": 9.536744105531625e-07,
+        "max_abs_fp32_vs_fp64": 5.340576177559342e-05
+      }
+    },
+    {
+      "label": "3D_16^3",
+      "sites": 4096,
+      "width": 16,
+      "length": 16,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 64,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 612.9096977529116,
+      "cpu_batch_ms": 39226.22065618634,
+      "auto_scan": {
+        "median_ms": 183.70734993368387,
+        "samples_ms": [
+          184.4376620138064,
+          183.7443490512669,
+          183.70734993368387,
+          183.24893107637763,
+          183.28734498936683
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 150.0829850556329,
+        "samples_ms": [
+          150.874592945911,
+          150.17300203908235,
+          150.0829850556329,
+          150.06344101857394,
+          149.86474707257003
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 64,
+          "param_points": 1,
+          "points": 64,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 213.52559203726216,
+        "cudss_vs_cpu": 261.3635425870956,
+        "auto_vs_cudss": 0.8169677757031008
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 0.00022125244140625,
+        "max_abs_auto_vs_cpu_device0": 1.4619142874039426e-06,
+        "max_abs_cudss_vs_cpu_device0": 1.2906006084278943e-05,
+        "max_abs_fp32_vs_fp64": 0.00014851801921267338
+      }
+    },
+    {
+      "label": "3D_20^3",
+      "sites": 8000,
+      "width": 20,
+      "length": 20,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 2119.964461569907,
+      "cpu_sweep_ms": 135677.72554047406,
+      "auto_scan": {
+        "median_ms": 1093.0605930043384,
+        "samples_ms": [
+          1093.0605930043384,
+          1090.4972919961438,
+          1095.4432929866016,
+          1089.55304895062,
+          1098.42595201917
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 64,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 1096.9731790246442,
+        "samples_ms": [
+          1093.3412020094693,
+          1098.8571259658784,
+          1096.9731790246442,
+          1099.1837059846148,
+          1096.5092420810834
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 124.12644496455243,
+        "cudss_vs_cpu": 123.68372184004507,
+        "auto_vs_cudss": 1.0035794777026512
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 1.5916157281026244e-12,
+        "max_abs_auto_vs_cpu_probe": 2.4158453015843406e-13,
+        "max_abs_cudss_vs_cpu_probe": 2.3803181647963356e-13,
+        "max_abs_fp32_vs_fp64": 0.0007705688466899119
+      }
+    },
+    {
+      "label": "3D_20^3",
+      "sites": 8000,
+      "width": 20,
+      "length": 20,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 2119.964461569907,
+      "cpu_batch_ms": 67838.86277023703,
+      "auto_scan": {
+        "median_ms": 335.1968949427828,
+        "samples_ms": [
+          364.9315839866176,
+          334.8167109070346,
+          334.9787490442395,
+          335.1968949427828,
+          335.2304180152714
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 32,
+          "param_points": 1,
+          "points": 32,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 271.6215680120513,
+        "samples_ms": [
+          271.73279598355293,
+          271.63408999331295,
+          271.6215680120513,
+          271.29560394678265,
+          271.5509809786454
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 32,
+          "param_points": 1,
+          "points": 32,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 202.38511690812928,
+        "cudss_vs_cpu": 249.7550664578564,
+        "auto_vs_cudss": 0.8103343799124879
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 1.1723955140041653e-12,
+        "max_abs_auto_vs_cpu_device0": 2.1316282072803006e-13,
+        "max_abs_cudss_vs_cpu_device0": 2.7000623958883807e-13,
+        "max_abs_fp32_vs_fp64": 0.0004818149378778003
+      }
+    },
+    {
+      "label": "3D_20^3",
+      "sites": 8000,
+      "width": 20,
+      "length": 20,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 2119.964461569907,
+      "cpu_sweep_ms": 135677.72554047406,
+      "auto_scan": {
+        "median_ms": 940.7763389172032,
+        "samples_ms": [
+          938.0072429776192,
+          941.2205390399322,
+          940.7763389172032,
+          953.68822501041,
+          931.6030730260536
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 64,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 941.2551850546151,
+        "samples_ms": [
+          938.9779350021854,
+          941.6666349861771,
+          941.345946979709,
+          941.2551850546151,
+          940.4711729148403
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 144.21889659409783,
+        "cudss_vs_cpu": 144.14552790229945,
+        "auto_vs_cudss": 1.0005089904131337
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 0.0008392333984375,
+        "max_abs_auto_vs_cpu_probe": 3.814697265625e-06,
+        "max_abs_cudss_vs_cpu_probe": 3.814697265625e-06,
+        "max_abs_fp32_vs_fp64": 0.0007705688466899119
+      }
+    },
+    {
+      "label": "3D_20^3",
+      "sites": 8000,
+      "width": 20,
+      "length": 20,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5158730158730158,
+      "repeats": 5,
+      "cpu_probe": 4,
+      "cpu_per_pt_ms": 2119.964461569907,
+      "cpu_batch_ms": 67838.86277023703,
+      "auto_scan": {
+        "median_ms": 274.0303600439802,
+        "samples_ms": [
+          274.26321408711374,
+          273.66860408801585,
+          273.50610599387437,
+          302.45085107162595,
+          274.0303600439802
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 32,
+          "param_points": 1,
+          "points": 32,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        }
+      },
+      "cudss": {
+        "median_ms": 211.44223702140152,
+        "samples_ms": [
+          211.5843539359048,
+          211.44223702140152,
+          210.91967995744199,
+          212.74816198274493,
+          211.32191002834588
+        ],
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 32,
+          "param_points": 1,
+          "points": 32,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0
+        }
+      },
+      "speedups": {
+        "auto_vs_cpu": 247.55966002945553,
+        "cudss_vs_cpu": 320.8387488038664,
+        "auto_vs_cudss": 0.7716015006055035
+      },
+      "accuracy": {
+        "max_abs_auto_vs_cudss": 0.000514984130859375,
+        "max_abs_auto_vs_cpu_device0": 2.1655172339762885e-05,
+        "max_abs_cudss_vs_cpu_device0": 2.5469869605387885e-05,
+        "max_abs_fp32_vs_fp64": 0.0004818149378778003
+      }
+    }
+  ]
+}

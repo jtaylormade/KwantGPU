@@ -1,0 +1,119 @@
+{
+  "width": 256,
+  "unknowns": 131584,
+  "contacts": 512,
+  "modes": 100,
+  "median_s": {
+    "assembly": 0.0011139660491608083,
+    "upload_factor": 0.04542140697594732,
+    "export_solve_readback": 0.008261887531261891,
+    "check_transmission": 0.0002579965512268245,
+    "total": 0.055366375541780144
+  },
+  "warmup_s": {
+    "index": 24,
+    "assembly": 0.0028352009830996394,
+    "upload_factor": 0.07445811701472849,
+    "export_solve_readback": 0.06061084696557373,
+    "check_transmission": 0.0004501549992710352,
+    "total": 0.1383543199626729
+  },
+  "timings_s": [
+    {
+      "index": 0,
+      "assembly": 0.0023014340549707413,
+      "upload_factor": 0.04676179401576519,
+      "export_solve_readback": 0.008561547962017357,
+      "check_transmission": 0.00035719701554626226,
+      "total": 0.05798197304829955
+    },
+    {
+      "index": 4,
+      "assembly": 0.0016385200433433056,
+      "upload_factor": 0.04530643601901829,
+      "export_solve_readback": 0.008389557944610715,
+      "check_transmission": 0.0002990950597450137,
+      "total": 0.05563360906671733
+    },
+    {
+      "index": 9,
+      "assembly": 0.0012957209255546331,
+      "upload_factor": 0.046042682020924985,
+      "export_solve_readback": 0.008305246010422707,
+      "check_transmission": 0.0002584670437499881,
+      "total": 0.05590211600065231
+    },
+    {
+      "index": 13,
+      "assembly": 0.0011061161058023572,
+      "upload_factor": 0.04601411696057767,
+      "export_solve_readback": 0.008284255978651345,
+      "check_transmission": 0.00027879595290869474,
+      "total": 0.055683284997940063
+    },
+    {
+      "index": 17,
+      "assembly": 0.0011472048936411738,
+      "upload_factor": 0.04686731705442071,
+      "export_solve_readback": 0.008294465020298958,
+      "check_transmission": 0.0002688770182430744,
+      "total": 0.056577863986603916
+    },
+    {
+      "index": 21,
+      "assembly": 0.0011736169690266252,
+      "upload_factor": 0.045921619050204754,
+      "export_solve_readback": 0.008262332994490862,
+      "check_transmission": 0.00026461901143193245,
+      "total": 0.05562218802515417
+    },
+    {
+      "index": 26,
+      "assembly": 0.0011218159925192595,
+      "upload_factor": 0.04547754500526935,
+      "export_solve_readback": 0.00826144206803292,
+      "check_transmission": 0.00024975999258458614,
+      "total": 0.055110563058406115
+    },
+    {
+      "index": 30,
+      "assembly": 0.0010657989187166095,
+      "upload_factor": 0.04515534499660134,
+      "export_solve_readback": 0.008120501064695418,
+      "check_transmission": 0.000242014997638762,
+      "total": 0.05458365997765213
+    },
+    {
+      "index": 34,
+      "assembly": 0.0010649269679561257,
+      "upload_factor": 0.04536526894662529,
+      "export_solve_readback": 0.008115551085211337,
+      "check_transmission": 0.0002529158955439925,
+      "total": 0.05479866289533675
+    },
+    {
+      "index": 38,
+      "assembly": 0.0010465820087119937,
+      "upload_factor": 0.04506601393222809,
+      "export_solve_readback": 0.008108448004350066,
+      "check_transmission": 0.00024245597887784243,
+      "total": 0.05446349992416799
+    },
+    {
+      "index": 43,
+      "assembly": 0.001063385047018528,
+      "upload_factor": 0.0445667440071702,
+      "export_solve_readback": 0.007942527998238802,
+      "check_transmission": 0.0002452919725328684,
+      "total": 0.0538179490249604
+    },
+    {
+      "index": 47,
+      "assembly": 0.0010520430514588952,
+      "upload_factor": 0.04478052502963692,
+      "export_solve_readback": 0.00796386890579015,
+      "check_transmission": 0.00025752605870366096,
+      "total": 0.054053963045589626
+    }
+  ]
+}

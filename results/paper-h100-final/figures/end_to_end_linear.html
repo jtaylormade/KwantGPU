@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .peak-pill {
+    font-size: 10.5px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    color: var(--chart-1);
+    background: var(--card);
+    border: 1px solid var(--chart-1);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    align-items: center;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2.5px;
+    display: inline-block;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 14px 12px 10px 12px;
+  }
+  svg.chart {
+    width: 100%;
+    height: 325px;
+    display: block;
+    overflow: visible;
+  }
+  .gridline {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    opacity: 0.7;
+  }
+  .axis-line {
+    stroke: var(--border);
+    stroke-width: 1.1;
+  }
+  .tick-label {
+    font-size: 9.5px;
+    font-family: var(--font-mono, monospace);
+    fill: var(--muted-foreground);
+  }
+  .axis-label {
+    font-size: 10.5px;
+    fill: var(--muted-foreground);
+  }
+  .x-label {
+    font-size: 9.2px;
+    font-weight: 600;
+    fill: var(--foreground);
+  }
+  .x-sub {
+    font-size: 7.8px;
+    font-family: var(--font-mono, monospace);
+    fill: var(--muted-foreground);
+  }
+  .sp-single {
+    font-size: 8.2px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    fill: var(--chart-3);
+  }
+  .sp-batch {
+    font-size: 9.2px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 800;
+    fill: var(--chart-2);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">Linear Speedup vs. Stock Kwant (1-core CPU = 1×) — NVIDIA H100 Exact FP64</div>
+      <div class="subtitle">9 large benchmark devices · Sorted smallest → largest · CPU 1c (1×) &amp; 8c (6.2×) sit near the baseline</div>
+    </div>
+    <div class="peak-pill">Peak B=8,192: 28,800× (1.48M dev/s)</div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-item"><span class="swatch" style="background: var(--muted-foreground); opacity: 0.72;"></span>CPU 8-core (5.1×–6.9×)</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-3);"></span>H100 Single-Device Sweep (FP64)</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-2);"></span>H100 Batched Devices (FP64)</span>
+  </div>
+
+  <div class="card">
+    <svg id="lin-chart" class="chart" viewBox="0 0 704 325"></svg>
+  </div>
+</div>
+
+<script>
+const data = [
+  { name: "majorana_3d", sub: "1k / 4k orb", cpu8: 6.56, sSp: 262,  bSp: 267  },
+  { name: "hall6",       sub: "5.8k sites",  cpu8: 6.57, sSp: 256,  bSp: 447  },
+  { name: "planar_jj",   sub: "680 / 2.7k",  cpu8: 6.73, sSp: 336,  bSp: 547  },
+  { name: "qpc",         sub: "8.2k sites",  cpu8: 6.52, sSp: 416,  bSp: 627  },
+  { name: "rashba_spin", sub: "1.5k / 3.1k", cpu8: 6.85, sSp: 386,  bSp: 643  },
+  { name: "ab_ring",     sub: "956 sites",   cpu8: 5.10, sSp: 366,  bSp: 1449 },
+  { name: "graphene",    sub: "1.5k sites",  cpu8: 5.22, sSp: 586,  bSp: 2326 },
+  { name: "rtd",         sub: "1.3k sites",  cpu8: 5.87, sSp: 744,  bSp: 2829 },
+  { name: "majorana_1d", sub: "300 / B=512", cpu8: 6.39, sSp: 1198, bSp: 4122 }
+];
+
+const svg = document.getElementById("lin-chart");
+const W = 704, H = 325;
+const pad = { l: 52, r: 14, t: 24, b: 48 };
+const pw = W - pad.l - pad.r;
+const ph = H - pad.t - pad.b;
+const baseY = H - pad.b;
+
+const yMax = 4600;
+const sy = v => pad.t + (1 - v / yMax) * ph;
+
+const ns = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const node = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+[0, 500, 1000, 2000, 3000, 4000].forEach(yv => {
+  const y = sy(yv);
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+  const lbl = yv === 0 ? "0×" : (yv >= 1000 ? (yv / 1000) + "k×" : yv + "×");
+  svg.appendChild(el("text", { x: pad.l - 6, y: y + 3.5, "text-anchor": "end", class: "tick-label" }, lbl));
+});
+
+svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+
+svg.appendChild(el("text", {
+  x: 13, y: pad.t + ph / 2, "text-anchor": "middle", class: "axis-label",
+  transform: `rotate(-90 13 ${pad.t + ph / 2})`
+}, "Speedup vs. 1-core CPU (linear scale)"));
+
+const n = data.length;
+const slot = pw / n;
+const bw = 16;
+const gap = 3;
+
+const fmt = v => v >= 1000 ? v.toLocaleString("en-US") + "×" : v + "×";
+
+data.forEach((d, i) => {
+  const cx = pad.l + slot * (i + 0.5);
+  const bars = [
+    { val: d.cpu8, fill: "var(--muted-foreground)", op: 0.72, lbl: null },
+    { val: d.sSp,  fill: "var(--chart-3)",          op: 1.0,  lbl: fmt(d.sSp), cls: "sp-single" },
+    { val: d.bSp,  fill: "var(--chart-2)",          op: 1.0,  lbl: fmt(d.bSp), cls: "sp-batch"  }
+  ];
+  const totalW = bars.length * bw + (bars.length - 1) * gap;
+  const x0 = cx - totalW / 2;
+
+  bars.forEach((b, j) => {
+    const bx = x0 + j * (bw + gap);
+    const by = sy(b.val);
+    const h = Math.max(2, baseY - by);
+    svg.appendChild(el("rect", {
+      x: bx.toFixed(1), y: (baseY - h).toFixed(1),
+      width: bw.toFixed(1), height: h.toFixed(1),
+      rx: "2.5", fill: b.fill, opacity: b.op
+    }));
+    if (b.lbl) {
+      const yLbl = (d.name === "majorana_3d" && b.cls === "sp-single") ? (baseY - h - 4)
+                 : (d.name === "majorana_3d" && b.cls === "sp-batch")  ? (baseY - h - 16)
+                 : (baseY - h - 6);
+      svg.appendChild(el("text", {
+        x: (bx + bw / 2).toFixed(1), y: yLbl.toFixed(1),
+        "text-anchor": "middle", class: b.cls
+      }, b.lbl));
+    }
+  });
+
+  svg.appendChild(el("text", {
+    x: cx.toFixed(1), y: baseY + 15, "text-anchor": "middle", class: "x-label"
+  }, d.name));
+  svg.appendChild(el("text", {
+    x: cx.toFixed(1), y: baseY + 27, "text-anchor": "middle", class: "x-sub"
+  }, d.sub));
+});
+</script>
+</body>
+</html>

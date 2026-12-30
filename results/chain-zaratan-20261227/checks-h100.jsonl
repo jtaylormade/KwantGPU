@@ -1,0 +1,6 @@
+{"gpu": "NVIDIA H100 80GB HBM3, GPU-d8f5a5a0-78d8-c80b-8092-d894661c6ee2, 620.70.10", "job": "24994316", "revision": "1240c89-checks-52a79c0a2c8ceac4bece17fed217f80d5f613db6709c544c518aeeb88a789027"}
+{"validation": "dense FP64 products passed"}
+{"validation": "Real pivots, odd tails, complex fallback, flags passed"}
+{"validation": "injection, noncontiguous disorder, padding and odd tails passed"}
+{"validation": "cache changes, reordered inputs, dispatch and partial chunks passed"}
+{"complete": true}

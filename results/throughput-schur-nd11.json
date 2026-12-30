@@ -1,0 +1,54 @@
+{
+  "reference": "pipeline-reference.npz",
+  "streams": [
+    1,
+    2
+  ],
+  "points": 12,
+  "schur": true,
+  "nd_levels": 11,
+  "repeats": 3,
+  "width": 256,
+  "indices": [
+    0,
+    4,
+    9,
+    13,
+    17,
+    21,
+    26,
+    30,
+    34,
+    38,
+    43,
+    47
+  ],
+  "results": [
+    {
+      "streams": 1,
+      "sweep_s": [
+        0.6680132889887318,
+        0.642352398019284,
+        0.6436555730178952
+      ],
+      "median_ms_per_point": 53.637964418157935,
+      "max_error_s": 4.676924067884236e-12,
+      "max_error_t": 6.59738930153253e-12,
+      "free_before_bytes": 50498633728,
+      "min_free_after_batches_bytes": 50047746048
+    },
+    {
+      "streams": 2,
+      "sweep_s": [
+        0.5356260649859905,
+        0.5208803770365193,
+        0.5172189290169626
+      ],
+      "median_ms_per_point": 43.406698086376615,
+      "max_error_s": 4.172672769383612e-12,
+      "max_error_t": 1.1333156635373598e-11,
+      "free_before_bytes": 50102272000,
+      "min_free_after_batches_bytes": 49716396032
+    }
+  ]
+}

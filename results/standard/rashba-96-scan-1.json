@@ -1,0 +1,61 @@
+{
+  "case": "rashba",
+  "points": 96,
+  "sites": 576,
+  "orbitals": 2304,
+  "method": "scan",
+  "trial": 1,
+  "setup_s": 0.01496779394801706,
+  "runs": [
+    {
+      "wall_s": 18.55112989200279,
+      "total_s": 18.56609768595081,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401271
+      ],
+      "max_t": [
+        8.927458799014524
+      ],
+      "max_abs_t": 2.142286348316702e-12,
+      "max_abs_s": 3.307685779079151e-12
+    },
+    {
+      "wall_s": 17.58038929302711,
+      "total_s": 17.58038929302711,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401268
+      ],
+      "max_t": [
+        8.927458799014524
+      ],
+      "max_abs_t": 2.142286348316702e-12,
+      "max_abs_s": 3.3075884164819e-12
+    },
+    {
+      "wall_s": 17.36831498600077,
+      "total_s": 17.36831498600077,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401268
+      ],
+      "max_t": [
+        8.927458799014524
+      ],
+      "max_abs_t": 2.140509991477302e-12,
+      "max_abs_s": 3.3076943588878732e-12
+    }
+  ],
+  "affine": false,
+  "direct": false
+}

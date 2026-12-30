@@ -1,0 +1,61 @@
+{
+ "key": "batch-graphene-512-cupy",
+ "valid": true,
+ "samples_ms": [
+  6.776735186576843,
+  6.775720976293087,
+  6.761094089597464,
+  6.7666571121662855,
+  6.768445950001478
+ ],
+ "median_ms": 6.768445950001478,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 21.508533973246813,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 6.811719853430986,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 6.776735186576843,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 6.775720976293087,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 6.761094089597464,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 6.7666571121662855,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 6.768445950001478,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

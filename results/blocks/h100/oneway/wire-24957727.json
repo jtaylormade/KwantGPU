@@ -1,0 +1,130 @@
+{
+  "package": "/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/blocks-20261223/_kwantgpu/__init__.py",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "chunk_mib": 8192,
+  "kwant": "1.5.0",
+  "cupy": "13.6.0",
+  "rows": [
+    {
+      "device": "graphene",
+      "method": "old",
+      "n": 65536,
+      "paper": 512,
+      "stock_indices": [
+        0,
+        1,
+        2,
+        3,
+        29100
+      ],
+      "stock_errors": [
+        1.3317125180378753e-13,
+        1.687538997430238e-14,
+        7.824296766045791e-14,
+        7.388534228880417e-14,
+        4.502971850950388e-08
+      ],
+      "delta_max": 0.0,
+      "delta_above_1e_minus_8": 0,
+      "max_error": 4.502971850950388e-08,
+      "status": "failed accuracy",
+      "widths": {},
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "route": "chain",
+      "ms": 539.4598949933425,
+      "samples_ms": [
+        542.1041500521824,
+        539.2948889639229,
+        539.4598949933425
+      ],
+      "rate": 121484.4710574987
+    },
+    {
+      "device": "graphene",
+      "method": "cyclic",
+      "n": 65536,
+      "paper": 512,
+      "width": 20,
+      "bond": null,
+      "route": "cyclic",
+      "stock_indices": [
+        0,
+        1,
+        2,
+        3,
+        29100
+      ],
+      "stock_errors": [
+        1.336153410136376e-13,
+        1.3322676295501878e-14,
+        7.827072323607354e-14,
+        7.377431998634165e-14,
+        4.5029718731548485e-08
+      ],
+      "delta_max": 1.9095836023552692e-11,
+      "delta_above_1e_minus_8": 0,
+      "max_error": 4.5029718731548485e-08,
+      "status": "failed accuracy",
+      "widths": {
+        "40": 65536
+      },
+      "inverse_retries": 82,
+      "order_retries": 0,
+      "ms": 546.6373980161734,
+      "samples_ms": [
+        546.0048939567059,
+        546.6410740045831,
+        546.6373980161734
+      ],
+      "rate": 119889.34573053302
+    },
+    {
+      "device": "graphene",
+      "method": "oneway",
+      "n": 65536,
+      "paper": 512,
+      "width": 20,
+      "bond": 20,
+      "fused": false,
+      "route": "oneway",
+      "stock_indices": [
+        0,
+        1,
+        2,
+        3,
+        29100
+      ],
+      "stock_errors": [
+        1.2256862191861728e-13,
+        2.7711166694643907e-13,
+        2.5490720645393594e-13,
+        5.684341886080801e-13,
+        1.6342482922482304e-13
+      ],
+      "delta_max": 4.502964273678245e-08,
+      "delta_above_1e_minus_8": 1,
+      "outlier": {
+        "index": 29100,
+        "old_error": 4.502971850950388e-08,
+        "error": 1.6342482922482304e-13
+      },
+      "max_error": 5.684341886080801e-13,
+      "status": "ok",
+      "widths": {
+        "20": 5505024,
+        "40": 1
+      },
+      "inverse_retries": 325738,
+      "order_retries": 1,
+      "ms": 983.1580240279436,
+      "samples_ms": [
+        983.0116240191273,
+        983.1580240279436,
+        983.488092024345
+      ],
+      "rate": 66658.66361086356
+    }
+  ],
+  "errors": {}
+}

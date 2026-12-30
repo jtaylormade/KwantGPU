@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+  .title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 11px; color: var(--muted-foreground); margin-top: 2px; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 13px; font-size: 10.5px;
+    color: var(--muted-foreground); align-items: center;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
+  .leg-line { width: 15px; height: 2.5px; border-radius: 2px; display: inline-block; }
+  .leg-dash { width: 15px; height: 0; border-top: 2px dashed var(--muted-foreground); display: inline-block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius, 8px); padding: 13px 13px 10px 13px;
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .panel-title { font-size: 12px; font-weight: 700; }
+  .panel-tag { font-size: 10px; font-family: var(--font-mono, monospace); color: var(--muted-foreground); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+  svg.bar { width: 100%; height: 265px; display: block; overflow: visible; }
+  svg.line { width: 100%; height: 225px; display: block; overflow: visible; }
+  .gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+  .axis-line { stroke: var(--border); stroke-width: 1; }
+  .tick-label { font-size: 9px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+  .axis-label { font-size: 9.5px; fill: var(--muted-foreground); }
+  .x-label { font-size: 8.8px; font-weight: 600; fill: var(--foreground); }
+  .pt-label { font-size: 8.5px; font-family: var(--font-mono, monospace); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="title">NVIDIA A100-40GB vs. H100-80GB vs. 64-Core Server CPU — Exact FP64</div>
+    <div class="subtitle">0 / 10,000 validation failures on both GPUs · Speedup measured vs. 1-core stock Kwant 1.5</div>
+  </div>
+
+  <!-- TOP: 9-Device + Peak Bar Chart -->
+  <div class="card">
+    <div class="panel-head">
+      <span class="panel-title">End-to-End Batched Speedup vs. 1-Core CPU (Sorted Smallest → Largest)</span>
+      <span class="panel-tag">log scale · exact FP64</span>
+    </div>
+    <div class="legend" style="margin-bottom:6px;">
+      <span class="leg-item"><span class="swatch" style="background: var(--muted-foreground); opacity: 0.7;"></span>64-Core CPU (31×–37×)</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-4);"></span>1× A100-40GB Batched</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-2);"></span>1× H100-80GB Batched</span>
+      <span class="leg-item"><span class="swatch" style="background: var(--chart-1);"></span>Peak B=8,192 (27.9k× / 28.8k×)</span>
+    </div>
+    <svg id="bar-all" class="bar" viewBox="0 0 700 265"></svg>
+  </div>
+
+  <!-- BOTTOM: A100 vs H100 Quadtree 10k -> 100k -->
+  <div class="grid2">
+    <div class="card">
+      <div class="panel-head">
+        <span class="panel-title">2D Quadtree 10k → 100k (64-pt Sweep)</span>
+        <span class="panel-tag">exact FP64</span>
+      </div>
+      <div class="legend" style="margin-bottom:4px;">
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-2);"></span>H100 Quadtree</span>
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-4);"></span>A100 Quadtree</span>
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-3);"></span>A100 cuDSS</span>
+        <span class="leg-item"><span class="leg-dash"></span>A100 Chain</span>
+      </div>
+      <svg id="qt-sweep" class="line" viewBox="0 0 335 225"></svg>
+    </div>
+
+    <div class="card">
+      <div class="panel-head">
+        <span class="panel-title">2D Quadtree 10k → 100k (Batched B=32)</span>
+        <span class="panel-tag">exact FP64</span>
+      </div>
+      <div class="legend" style="margin-bottom:4px;">
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-2);"></span>H100 Quadtree</span>
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-4);"></span>A100 Quadtree</span>
+        <span class="leg-item"><span class="leg-line" style="background: var(--chart-3);"></span>A100 cuDSS</span>
+        <span class="leg-item"><span class="leg-dash"></span>A100 Chain</span>
+      </div>
+      <svg id="qt-batch" class="line" viewBox="0 0 335 225"></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const ns = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+
+// --- TOP BAR CHART ---
+(function() {
+  const data = [
+    { name: "maj_3d",     c64: 31.4, a: 180.4,  al: "180×",  h: 267,   hl: "267×",  pk: false },
+    { name: "hall6",      c64: 33.5, a: 339.7,  al: "340×",  h: 447,   hl: "447×",  pk: false },
+    { name: "planar_jj",  c64: 30.6, a: 345.1,  al: "345×",  h: 547,   hl: "547×",  pk: false },
+    { name: "qpc",        c64: 31.9, a: 417.1,  al: "417×",  h: 627,   hl: "627×",  pk: false },
+    { name: "rashba",     c64: 32.4, a: 472.1,  al: "472×",  h: 643,   hl: "643×",  pk: false },
+    { name: "ab_ring",    c64: 32.3, a: 907.7,  al: "908×",  h: 1449,  hl: "1.4k×", pk: false },
+    { name: "graphene",   c64: 37.4, a: 1399.6, al: "1.4k×", h: 2326,  hl: "2.3k×", pk: false },
+    { name: "rtd",        c64: 32.0, a: 2060.7, al: "2.1k×", h: 2829,  hl: "2.8k×", pk: false },
+    { name: "maj_1d",     c64: 35.7, a: 2953.5, al: "3.0k×", h: 4122,  hl: "4.1k×", pk: false },
+    { name: "B=8192",     c64: 35.7, a: 27856,  al: "27.9k×",h: 28800, hl: "28.8k×",pk: true  }
+  ];
+  const svg = document.getElementById("bar-all");
+  const W = 700, H = 265, pad = { l: 44, r: 10, t: 24, b: 32 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, baseY = H - pad.b;
+  const lyMin = 0, lyMax = Math.log10(1.2e5);
+  const sy = v => pad.t + (1 - (Math.log10(Math.max(v, 1)) - lyMin) / (lyMax - lyMin)) * ph;
+
+  [[1,"1×"],[10,"10×"],[100,"10²×"],[1000,"10³×"],[10000,"10⁴×"],[100000,"10⁵×"]].forEach(([v,lbl]) => {
+    const y = sy(v);
+    svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+    svg.appendChild(el("text", { x: pad.l - 5, y: y + 3, "text-anchor": "end", class: "tick-label" }, lbl));
+  });
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+
+  const slot = pw / data.length, bw = 15, gap = 2.5;
+  const divX = pad.l + slot * (data.length - 1) - 1;
+  svg.appendChild(el("line", { x1: divX, x2: divX, y1: pad.t - 4, y2: baseY, stroke: "var(--border)", "stroke-width": 1.1, "stroke-dasharray": "3 3" }));
+
+  data.forEach((d, i) => {
+    const cx = pad.l + slot * (i + 0.5);
+    const x0 = cx - (3 * bw + 2 * gap) / 2;
+    const bars = [
+      { v: d.c64, fill: "var(--muted-foreground)", op: 0.7, lbl: null },
+      { v: d.a,   fill: "var(--chart-4)",          op: 1.0, lbl: d.al, col: "var(--chart-4)", dy: d.pk ? -4 : -5 },
+      { v: d.h,   fill: d.pk ? "var(--chart-1)" : "var(--chart-2)", op: 1.0, lbl: d.hl, col: d.pk ? "var(--chart-1)" : "var(--chart-2)", dy: d.pk ? -15 : -6 }
+    ];
+    bars.forEach((b, j) => {
+      const bx = x0 + j * (bw + gap);
+      const by = sy(b.v);
+      svg.appendChild(el("rect", {
+        x: bx.toFixed(1), y: by.toFixed(1), width: bw, height: Math.max(1.5, baseY - by).toFixed(1),
+        rx: "2", fill: b.fill, opacity: b.op
+      }));
+      if (b.lbl) {
+        svg.appendChild(el("text", {
+          x: (bx + bw / 2).toFixed(1), y: (by + b.dy).toFixed(1),
+          "text-anchor": "middle", fill: b.col, class: "pt-label"
+        }, b.lbl));
+      }
+    });
+    svg.appendChild(el("text", { x: cx.toFixed(1), y: baseY + 15, "text-anchor": "middle", class: "x-label" }, d.name));
+  });
+})();
+
+// --- BOTTOM QUADTREE LINE CHARTS ---
+function drawQT(svgId, seriesList, yMin, yMax, yTicks) {
+  const svg = document.getElementById(svgId);
+  const W = 335, H = 225, pad = { l: 38, r: 22, t: 14, b: 32 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, baseY = H - pad.b;
+  const lxMin = Math.log10(8000), lxMax = Math.log10(130000);
+  const lyMin = Math.log10(yMin), lyMax = Math.log10(yMax);
+  const sx = x => pad.l + ((Math.log10(x) - lxMin) / (lxMax - lxMin)) * pw;
+  const sy = y => pad.t + (1 - (Math.log10(y) - lyMin) / (lyMax - lyMin)) * ph;
+
+  yTicks.forEach(yv => {
+    const y = sy(yv);
+    svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+    svg.appendChild(el("text", { x: pad.l - 5, y: y + 3, "text-anchor": "end", class: "tick-label" }, yv + "×"));
+  });
+  [[10011,"10k"],[30012,"30k"],[64800,"65k"],[100352,"100k"]].forEach(([xv,lbl]) => {
+    const x = sx(xv);
+    svg.appendChild(el("line", { x1: x, x2: x, y1: pad.t, y2: baseY, class: "gridline" }));
+    svg.appendChild(el("text", { x: x, y: baseY + 13, "text-anchor": "middle", class: "tick-label" }, lbl));
+  });
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("text", { x: pad.l + pw / 2, y: H - 3, "text-anchor": "middle", class: "axis-label" }, "2D System Size N (sites)"));
+
+  seriesList.forEach(s => {
+    const d = s.pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", {
+      d, fill: "none", stroke: s.color, "stroke-width": s.dash ? 1.5 : 2.2,
+      "stroke-dasharray": s.dash ? "4 3" : "none", opacity: s.dash ? 0.7 : 1
+    }));
+    s.pts.forEach((p, idx) => {
+      const cx = sx(p[0]), cy = sy(p[1]);
+      svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: s.dash ? 2.4 : 3.2, fill: s.color }));
+      if (idx === s.pts.length - 1) {
+        svg.appendChild(el("text", {
+          x: (cx + 4).toFixed(1), y: (cy + (s.dy || 3)).toFixed(1),
+          "text-anchor": "start", fill: s.color, class: "pt-label"
+        }, Math.round(p[1]) + "×"));
+      }
+    });
+  });
+}
+
+drawQT("qt-sweep", [
+  { color: "var(--chart-2)", pts: [[10011,560.7],[30012,660.2],[64800,596.1],[100352,675.0]], dy: -2 },
+  { color: "var(--chart-4)", pts: [[10011,335.6],[30012,419.2],[64800,406.1],[100352,418.7]], dy: 3 },
+  { color: "var(--chart-3)", pts: [[10011,95.2],[30012,104.0],[64800,97.3],[100352,98.9]], dy: -3 },
+  { color: "var(--muted-foreground)", dash: true, pts: [[10011,385.4],[30012,241.6],[64800,111.1],[100352,81.3]], dy: 9 }
+], 40, 1000, [50, 100, 200, 400, 800]);
+
+drawQT("qt-batch", [
+  { color: "var(--chart-2)", pts: [[10011,685.6],[30012,535.6],[64800,632.9],[100352,709.0]], dy: -2 },
+  { color: "var(--chart-4)", pts: [[10011,404.9],[30012,354.5],[64800,415.0],[100352,447.4]], dy: 3 },
+  { color: "var(--chart-3)", pts: [[10011,165.7],[30012,146.4],[64800,165.4],[100352,119.2]], dy: 3 },
+  { color: "var(--muted-foreground)", dash: true, pts: [[10011,292.5],[30012,136.8],[64800,71.6],[100352,51.3]], dy: 4 }
+], 40, 1000, [50, 100, 200, 400, 800]);
+</script>
+</body>
+</html>

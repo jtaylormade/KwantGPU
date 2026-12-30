@@ -1,0 +1,135 @@
+START 2026-12-21T02:10:25Z host=gpu-a5-1.zaratan.umd.edu t0_epoch=1797819025 commit=bd4d39c2a40080fa4fd8b7f8ae249f68c88acb5a
+=== 0. Hardware ===
+Tesla V100-SXM2-32GB, 575.57.08, 32768 MiB, GPU-20b5a600-bee7-6957-a247-d1e45c77d68d
+=== A. 9-device large batched (benchmarks.batch_large) ===
+Benchmarking qpc (large)...
+  B= 256 | stock=191.30 ms/dev | FP64=188.31 ms (   1,359 dev/s,    260x, max|dT|=1.49e-12) | FP32=231.90 ms (   1,104 dev/s,    211x, 0.81x vs 64, max|dT|=1.74e-05)
+Benchmarking rtd (large)...
+  B= 512 | stock= 32.61 ms/dev | FP64=  9.26 ms (  55,298 dev/s,  1,803x, max|dT|=2.32e-13) | FP32= 16.11 ms (  31,781 dev/s,  1,036x, 0.57x vs 64, max|dT|=1.52e-05)
+Benchmarking ab_ring (large)...
+  B= 512 | stock= 24.28 ms/dev | FP64= 20.30 ms (  25,217 dev/s,    612x, max|dT|=1.67e-13) | FP32= 95.46 ms (   5,363 dev/s,    130x, 0.21x vs 64, max|dT|=1.49e-05)
+Benchmarking graphene (large)...
+  B= 512 | stock= 43.86 ms/dev | FP64= 20.05 ms (  25,535 dev/s,  1,120x, max|dT|=1.84e-13) | FP32= 42.35 ms (  12,090 dev/s,    530x, 0.47x vs 64, max|dT|=4.56e-05)
+Benchmarking hall6 (large)...
+  B= 128 | stock=182.59 ms/dev | FP64= 97.71 ms (   1,310 dev/s,    239x, max|dT|=2.12e-11) | FP32=321.66 ms (     398 dev/s,     73x, 0.30x vs 64, max|dT|=5.34e-04)
+Benchmarking rashba_spin (large)...
+  B= 256 | stock=108.30 ms/dev | FP64= 81.48 ms (   3,142 dev/s,    340x, max|dT|=3.00e-12) | FP32= 74.24 ms (   3,448 dev/s,    373x, 1.10x vs 64, max|dT|=3.79e-04)
+Benchmarking majorana_1d (large)...
+  B= 512 | stock= 33.37 ms/dev | FP64=  6.80 ms (  75,242 dev/s,  2,511x, max|dT|=1.49e-13) | FP32=  6.92 ms (  73,962 dev/s,  2,468x, 0.98x vs 64, max|dT|=4.13e-05)
+Benchmarking planar_jj (large)...
+  B= 128 | stock=130.99 ms/dev | FP64= 67.13 ms (   1,907 dev/s,    250x, max|dT|=2.80e-12) | FP32= 35.76 ms (   3,579 dev/s,    469x, 1.88x vs 64, max|dT|=8.15e-06)
+Benchmarking majorana_3d (large)...
+  B=  64 | stock=193.61 ms/dev | FP64=100.86 ms (     635 dev/s,    123x, max|dT|=8.75e-14) | FP32= 49.17 ms (   1,302 dev/s,    252x, 2.05x vs 64, max|dT|=1.79e-06)
+Wrote results to /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/batch_large/{results.json,results.csv,summary.md}
+BATCH_LARGE_RC=0 elapsed=252s
+=== B. Peak B=8,192 majorana_1d + 524,288-eval ML demo ===
+
+=== Majorana peak batch B=8192 (majorana_1d scaling target) ===
+[batch:majorana_1d] float64 B=8192 out=cupy  lat=  23.00ms thru= 356102.7 dev/s spd1=10949.6x
+[batch:majorana_1d] float64 B=8192 out=numpy lat=  25.77ms thru= 317945.2 dev/s spd1=9776.3x
+[batch:majorana_1d] float32 B=8192 out=cupy  lat=  24.97ms thru= 328009.9 dev/s spd1=10085.8x
+[batch:majorana_1d] float32 B=8192 out=numpy lat=  26.75ms thru= 306288.4 dev/s spd1=9417.9x
+batch scaling rows done in 90.32s
+peak B=8192 accuracy max|T_fp32-T_fp64|=2.009e-03
+Saved /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/majorana/majorana_batch_peak.json and /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/majorana/majorana_batch_peak.md
+
+=== Majorana 524,288-eval ML dataset demo (float64 & float32) ===
+[majorana] grid=32x16x32x32=524,288 L=100 backend=cuda
+  fp64: 5.229s (100,265 evals/s)
+  fp32: 53.936s (9,721 evals/s)
+  val (64 pts): fp64 max=4.49e-13 fp32 max=1.87e-04
+Saved Majorana dataset results to /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/majorana/{majorana_demo.json,majorana_demo.md,majorana_phase_slice.json}
+Saved Majorana demo into /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/majorana
+MAJORANA_RC=0 elapsed=466s
+=== C. Quick 2D quadtree (10k,30k,65k,100k; FP64 sweep64 + batch B=32) ===
+=== 2D_71x141 N=10011 B=128 ===
+  CPU per-point mean 339.28 ms ([310.1673163473606, 368.39140579104424])
+  -- float64 sweep64 --
+     quadtree 78.1 ms
+     chain    49.5 ms
+     cudss    380.6 ms
+     speedup quad/cudss 4.87x quad/chain 0.63x acc 2.12e-12
+  -- float64 batch B=128 --
+     quadtree 141.3 ms
+     chain    218.8 ms
+     cudss    549.4 ms
+     speedup quad/cudss 3.89x quad/chain 1.55x acc 1.89e-11
+  -- float32 sweep64 --
+     quadtree 78.1 ms
+     chain    25.6 ms
+     cudss    233.6 ms
+     speedup quad/cudss 2.99x quad/chain 0.33x acc 1.65e-03
+  -- float32 batch B=128 --
+     quadtree 190.2 ms
+     chain    122.5 ms
+     cudss    453.2 ms
+     speedup quad/cudss 2.38x quad/chain 0.64x acc 1.14e-03
+=== 2D_122x246 N=30012 B=32 ===
+  CPU per-point mean 1251.60 ms ([1042.1890281140804, 1461.0161148011684])
+  -- float64 sweep64 --
+     quadtree 271.8 ms
+     chain    340.3 ms
+     cudss    1607.1 ms
+     speedup quad/cudss 5.91x quad/chain 1.25x acc 1.11e-11
+  -- float64 batch B=32 --
+     quadtree 148.2 ms
+     chain    382.5 ms
+     cudss    599.7 ms
+     speedup quad/cudss 4.05x quad/chain 2.58x acc 5.66e-11
+  -- float32 sweep64 --
+     quadtree 284.2 ms
+     chain    171.1 ms
+     cudss    1459.1 ms
+     speedup quad/cudss 5.13x quad/chain 0.60x acc 7.32e-04
+  -- float32 batch B=32 --
+     quadtree 248.7 ms
+     chain    199.7 ms
+     cudss    713.5 ms
+     speedup quad/cudss 2.87x quad/chain 0.80x acc 8.85e-04
+=== 2D_180x360 N=64800 B=32 ===
+  CPU per-point mean 3581.78 ms ([2840.820699930191, 4322.735797613859])
+  -- float64 sweep64 --
+     quadtree 825.9 ms
+     chain    1854.0 ms
+     cudss    4592.0 ms
+     speedup quad/cudss 5.56x quad/chain 2.24x acc 2.73e-11
+  -- float64 batch B=32 --
+     quadtree 375.2 ms
+     chain    1694.4 ms
+     cudss    1608.2 ms
+     speedup quad/cudss 4.29x quad/chain 4.52x acc 1.93e-10
+  -- float32 sweep64 --
+     quadtree 758.5 ms
+     chain    893.4 ms
+     cudss    4415.6 ms
+     speedup quad/cudss 5.82x quad/chain 1.18x acc 5.80e-04
+  -- float32 batch B=32 --
+     quadtree 661.2 ms
+     chain    804.1 ms
+     cudss    1490.0 ms
+     speedup quad/cudss 2.25x quad/chain 1.22x acc 5.26e-03
+=== 2D_224x448 N=100352 B=32 ===
+  CPU per-point mean 6529.85 ms ([5042.715203016996, 8016.982402652502])
+  -- float64 sweep64 --
+     quadtree 1353.1 ms
+     chain    4364.5 ms
+     cudss    8411.9 ms
+     speedup quad/cudss 6.22x quad/chain 3.23x acc 1.32e-10
+  -- float64 batch B=32 --
+     quadtree 629.8 ms
+     chain    3921.8 ms
+     cudss    3347.0 ms
+     speedup quad/cudss 5.31x quad/chain 6.23x acc 7.05e-11
+  -- float32 sweep64 --
+     quadtree 1384.2 ms
+     chain    2303.8 ms
+     cudss    16322.3 ms
+     speedup quad/cudss 11.79x quad/chain 1.66x acc 9.16e-05
+  -- float32 batch B=32 --
+     quadtree 1086.7 ms
+     chain    1789.6 ms
+     cudss    2840.0 ms
+     speedup quad/cudss 2.61x quad/chain 1.65x acc 2.27e-03
+SAVED /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/out_v100/quadtree_v100.json
+QUADTREE_RC=0 elapsed=1096s
+ALL_DONE 2026-12-21T02:28:41Z elapsed=1096s batch_rc=0 maj_rc=0 quad_rc=0

@@ -1,0 +1,61 @@
+{
+ "key": "batch-hall6-256-cupy",
+ "valid": true,
+ "samples_ms": [
+  21.01532300002873,
+  20.96332493238151,
+  20.966418087482452,
+  20.938454195857048,
+  20.933030173182487
+ ],
+ "median_ms": 20.96332493238151,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 120.15496497042477,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 20.97126003354788,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 21.01532300002873,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.96332493238151,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.966418087482452,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.938454195857048,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.933030173182487,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

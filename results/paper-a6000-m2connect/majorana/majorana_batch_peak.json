@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-21T02:09:59Z",
+    "hostname": "PHYSLDREN0033091",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "kwant": "1.5.0",
+    "cupy": "13.6.0",
+    "cuda_runtime": 12090,
+    "repo_commit": "bd4d39c2a40080fa4fd8b7f8ae249f68c88acb5a",
+    "gpu_name": "NVIDIA RTX A6000",
+    "gpu_total_mb": 48530.4375,
+    "cc": "8.6",
+    "description": "Peak B=8,192 majorana_1d batch_devices point (100-site target) on RTX A6000: Ozaki precision='mixed' and 'float32', out=cupy/numpy; direct GPU float64 skipped. No .npz."
+  },
+  "target": "majorana_1d",
+  "batch": 8192,
+  "rows": [
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "mixed",
+      "effective_precision": "mixed",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "repeats": 3,
+      "status": "ok",
+      "latency_ms": 24.41477798856795,
+      "devices_per_s": 335534.4866881791,
+      "stock_1core_s_per_dev": 0.018300517986062914,
+      "speedup_vs_1core": 6140.454908581409,
+      "speedup_vs_multicore": 767.5568635726761,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 596369408,
+      "gpu_mem": {
+        "pool_used_bytes": 8152064,
+        "pool_total_bytes": 1678270976,
+        "vram_used_bytes": 2079522816,
+        "vram_total_bytes": 50887852032
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "mixed",
+      "effective_precision": "mixed",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "repeats": 3,
+      "status": "ok",
+      "latency_ms": 24.962674011476338,
+      "devices_per_s": 328169.97074246977,
+      "stock_1core_s_per_dev": 0.018300517986062914,
+      "speedup_vs_1core": 6005.680452058308,
+      "speedup_vs_multicore": 750.7100565072885,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 604758016,
+      "gpu_mem": {
+        "pool_used_bytes": 812032,
+        "pool_total_bytes": 1470390272,
+        "vram_used_bytes": 1871904768,
+        "vram_total_bytes": 50887852032
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "effective_precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "repeats": 3,
+      "status": "ok",
+      "latency_ms": 20.364949014037848,
+      "devices_per_s": 402259.7844145418,
+      "stock_1core_s_per_dev": 0.018300517986062914,
+      "speedup_vs_1core": 7361.562419748112,
+      "speedup_vs_multicore": 920.195302468514,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 614203392,
+      "gpu_mem": {
+        "pool_used_bytes": 7222272,
+        "pool_total_bytes": 845296128,
+        "vram_used_bytes": 1246953472,
+        "vram_total_bytes": 50887852032
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "effective_precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "repeats": 3,
+      "status": "ok",
+      "latency_ms": 21.107940934598446,
+      "devices_per_s": 388100.38484484906,
+      "stock_1core_s_per_dev": 0.018300517986062914,
+      "speedup_vs_1core": 7102.438073251099,
+      "speedup_vs_multicore": 887.8047591563874,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 623640576,
+      "gpu_mem": {
+        "pool_used_bytes": 406528,
+        "pool_total_bytes": 741224448,
+        "vram_used_bytes": 1144193024,
+        "vram_total_bytes": 50887852032
+      }
+    }
+  ],
+  "accuracy_peak_batch": {
+    "max_abs_float32_vs_mixed": 0.002009065308127944,
+    "mean_abs_float32_vs_mixed": 6.939709185806317e-06,
+    "mixed_precision": "mixed",
+    "float32_precision": "float32",
+    "shape": [
+      8192,
+      4,
+      4
+    ],
+    "n_elements": 131072
+  }
+}

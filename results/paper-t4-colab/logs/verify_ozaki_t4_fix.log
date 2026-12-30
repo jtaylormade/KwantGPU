@@ -1,0 +1,12 @@
+KWANTGPU_COMMIT 3c15b75615a50d4fbc64d8cde72b0a2e53a22ace
+GPU Tesla T4 cc=7.5 cupy=13.6.0
+zgemm_ozaki m=33 max_abs=1.137e-14 rel=3.383e-16 tol=1e-13 PASS
+zgemm_ozaki m=35 max_abs=1.779e-14 rel=4.891e-16 tol=1e-13 PASS
+zgemm_ozaki m=48 max_abs=1.954e-14 rel=5.013e-16 tol=1e-13 PASS
+zgemm_ozaki m=64 max_abs=2.370e-14 rel=5.131e-16 tol=1e-13 PASS
+zgemm_ozaki m=96 max_abs=4.094e-14 rel=6.230e-16 tol=1e-13 PASS
+batched_solve_mixed m=33 slices=4 max_abs=1.621e-14 rel=3.891e-15 tol=1e-13 PASS
+batched_solve_mixed m=64 slices=4 max_abs=7.216e-14 rel=1.638e-14 tol=1e-13 PASS
+MIXED_STATS {'solves': 2, 'slices': 8, 'fallback_slices': 0, 'retry_slices': 0, 'cooldown_solves': 0}
+block_cuda _round_up checks: Kp8=True
+VERIFY_OZAKI_T4_RESULT PASS

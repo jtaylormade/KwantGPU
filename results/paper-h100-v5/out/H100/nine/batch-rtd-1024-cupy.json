@@ -1,0 +1,61 @@
+{
+ "key": "batch-rtd-1024-cupy",
+ "valid": true,
+ "samples_ms": [
+  5.603516940027475,
+  5.484024994075298,
+  5.512833129614592,
+  5.551401060074568,
+  5.517086014151573
+ ],
+ "median_ms": 5.517086014151573,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 4686.773469904438,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 5.708579905331135,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.603516940027475,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.484024994075298,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.512833129614592,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.551401060074568,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.517086014151573,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

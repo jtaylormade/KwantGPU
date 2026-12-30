@@ -1,0 +1,4 @@
+timestamp, uuid, utilization.gpu [%], utilization.memory [%], memory.used [MiB]
+2026/12/23 23:10:24.454, GPU-446cba6d-feb5-d130-7ba4-357993ab0136, 1 %, 0 %, 739 MiB
+2026/12/23 23:10:24.955, GPU-446cba6d-feb5-d130-7ba4-357993ab0136, 71 %, 22 %, 1459 MiB
+2026/12/23 23:10:25.455, GPU-446cba6d-feb5-d130-7ba4-357993ab0136, 94 %, 48 %, 3269 MiB

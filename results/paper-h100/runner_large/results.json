@@ -1,0 +1,1122 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-19T17:44:09Z",
+    "hostname": "gpu-a6-2.zaratan.umd.edu",
+    "os": "Linux-4.18.0-553.197.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "cpu_model": "x86_64",
+    "cpu_cores": 96,
+    "numpy": "1.26.4",
+    "kwant": "1.5.0",
+    "git_commit": null,
+    "scipy": "1.17.1",
+    "cupy": "13.6.0",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_vram_gb": 79.19,
+    "gpu_cc": "9.0"
+  },
+  "config": {
+    "devices": [
+      "qpc",
+      "rtd",
+      "ab_ring",
+      "graphene",
+      "hall6",
+      "rashba_spin",
+      "majorana_1d",
+      "planar_jj",
+      "majorana_3d"
+    ],
+    "size": "large",
+    "precisions": [
+      "fp64",
+      "fp32"
+    ],
+    "backend": "cuda",
+    "repeats": 3,
+    "warmup": 1,
+    "points": null,
+    "cpu_workers": 8,
+    "skip_stock": false
+  },
+  "results": [
+    {
+      "name": "qpc",
+      "size": "large",
+      "dim": 2,
+      "norb": 1,
+      "n_leads": 2,
+      "sites": 8192,
+      "orbitals": 8192,
+      "points": 48,
+      "observables": [
+        "T(1<-0)"
+      ],
+      "description": "2D square-lattice smooth split-gate QPC with saddle gate vg",
+      "stock_single_s": 6.519397352996748,
+      "stock_multicore_s": 1.02457675000187,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.5456742069800384,
+          "warm_cached": {
+            "median_s": 0.015575536992400885,
+            "min_s": 0.015534034988377243,
+            "max_s": 0.015602171013597399
+          },
+          "warm_fresh": {
+            "median_s": 0.01974764501210302,
+            "min_s": 0.01972294203005731,
+            "max_s": 0.019808328012004495
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 2.7533531010703882e-14,
+            "max_abs": 1.1361578344804002e-11,
+            "p99_abs": 1.133605209702182e-11,
+            "p95_abs": 1.4273027204581006e-13,
+            "median_abs": 3.372302437298913e-14
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 2,
+            "unique_blocks": 1,
+            "spectral_blocks": 1,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.3930706649553031,
+          "warm_cached": {
+            "median_s": 0.00911877298494801,
+            "min_s": 0.009117578971199691,
+            "max_s": 0.009145280986558646
+          },
+          "warm_fresh": {
+            "median_s": 0.01333855401026085,
+            "min_s": 0.013277838006615639,
+            "max_s": 0.013350350025575608
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 5.7220458984375e-06,
+            "max_abs": 0.0020958788547673635,
+            "p99_abs": 0.0020958788547200237,
+            "p95_abs": 0.00012902901086420115,
+            "median_abs": 3.1455562052862263e-06
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 2,
+            "unique_blocks": 1,
+            "spectral_blocks": 1,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "rtd",
+      "size": "large",
+      "dim": 2,
+      "norb": 1,
+      "n_leads": 2,
+      "sites": 1280,
+      "orbitals": 1280,
+      "points": 96,
+      "observables": [
+        "T(1<-0)"
+      ],
+      "description": "Double-barrier resonant tunneling diode with energy sweep",
+      "stock_single_s": 2.1691237420309335,
+      "stock_multicore_s": 0.35463028302183375,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 96,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.04087765503209084,
+          "warm_cached": {
+            "median_s": 0.0029776180163025856,
+            "min_s": 0.002973128983285278,
+            "max_s": 0.0029967190348543227
+          },
+          "warm_fresh": {
+            "median_s": 0.006005484028719366,
+            "min_s": 0.006000707042403519,
+            "max_s": 0.00605521904071793
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 6.217248937900877e-15,
+            "max_abs": 5.897504706808832e-13,
+            "p99_abs": 4.23263646354144e-13,
+            "p95_abs": 1.8911539001464915e-13,
+            "median_abs": 1.1324274851176597e-14
+          },
+          "raw_stats": {
+            "points": 96,
+            "lead_groups": 96,
+            "lead_fallbacks": 0,
+            "blocks": 192,
+            "unique_blocks": 96,
+            "spectral_blocks": 96,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 96,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.03044578601839021,
+          "warm_cached": {
+            "median_s": 0.0027201850316487253,
+            "min_s": 0.0026702500181272626,
+            "max_s": 0.0027205130318179727
+          },
+          "warm_fresh": {
+            "median_s": 0.005755561054684222,
+            "min_s": 0.00573329598410055,
+            "max_s": 0.0057735530426725745
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 1.055002212524414e-05,
+            "max_abs": 9.849252562066368e-05,
+            "p99_abs": 9.387967121516801e-05,
+            "p95_abs": 1.5731528589084144e-05,
+            "median_abs": 5.023170990270387e-07
+          },
+          "raw_stats": {
+            "points": 96,
+            "lead_groups": 96,
+            "lead_fallbacks": 0,
+            "blocks": 192,
+            "unique_blocks": 96,
+            "spectral_blocks": 96,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ab_ring",
+      "size": "large",
+      "dim": 2,
+      "norb": 1,
+      "n_leads": 2,
+      "sites": 956,
+      "orbitals": 956,
+      "points": 64,
+      "observables": [
+        "T(1<-0)"
+      ],
+      "description": "2D Aharonov-Bohm ring with Landau-gauge Peierls magnetic flux phi",
+      "stock_single_s": 1.1173989550443366,
+      "stock_multicore_s": 0.20844957302324474,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 94,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.6740416980464943,
+          "warm_cached": {
+            "median_s": 0.004216501023620367,
+            "min_s": 0.004202202020678669,
+            "max_s": 0.0042209780076518655
+          },
+          "warm_fresh": {
+            "median_s": 0.005816783988848329,
+            "min_s": 0.0057902540429495275,
+            "max_s": 0.00590992096113041
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 4.3520742565306136e-14,
+            "max_abs": 1.0436096431476471e-13,
+            "p99_abs": 4.243827511629655e-14,
+            "p95_abs": 2.6978419498391304e-14,
+            "median_abs": 7.844419558367122e-15
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 2,
+            "unique_blocks": 1,
+            "spectral_blocks": 1,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 94,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 94,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.3920565090375021,
+          "warm_cached": {
+            "median_s": 0.0038665500469505787,
+            "min_s": 0.0038653709925711155,
+            "max_s": 0.0038842380163259804
+          },
+          "warm_fresh": {
+            "median_s": 0.005520986975170672,
+            "min_s": 0.00543871900299564,
+            "max_s": 0.00552732398500666
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 0.0001659989356994629,
+            "max_abs": 0.0002085569004418586,
+            "p99_abs": 4.9317131420384235e-05,
+            "p95_abs": 1.1874766799035985e-05,
+            "median_abs": 3.0914365641843133e-06
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 2,
+            "unique_blocks": 1,
+            "spectral_blocks": 1,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 94,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "graphene",
+      "size": "large",
+      "dim": 2,
+      "norb": 1,
+      "n_leads": 2,
+      "sites": 1502,
+      "orbitals": 1502,
+      "points": 64,
+      "observables": [
+        "T(1<-0)"
+      ],
+      "description": "Honeycomb armchair graphene nanoribbon with gate, disorder, vacancies",
+      "stock_single_s": 2.030105340993032,
+      "stock_multicore_s": 0.3597406260087155,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 2,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.08421859098598361,
+          "warm_cached": {
+            "median_s": 0.0034765469608828425,
+            "min_s": 0.003436438040807843,
+            "max_s": 0.0034852990065701306
+          },
+          "warm_fresh": {
+            "median_s": 0.014434062992222607,
+            "min_s": 0.014396999031305313,
+            "max_s": 0.014514854992739856
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 1.2434497875801753e-14,
+            "max_abs": 8.268941087408166e-13,
+            "p99_abs": 4.96916396919289e-13,
+            "p95_abs": 3.5110803153770576e-13,
+            "median_abs": 4.8627768478581856e-14
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 2,
+            "blocks": 2,
+            "unique_blocks": 2,
+            "spectral_blocks": 0,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 2,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.08747950301039964,
+          "warm_cached": {
+            "median_s": 0.004863556998316199,
+            "min_s": 0.0048462499980814755,
+            "max_s": 0.004929518967401236
+          },
+          "warm_fresh": {
+            "median_s": 0.0157274579978548,
+            "min_s": 0.01565967104397714,
+            "max_s": 0.01574148196959868
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 0.0001380443572998047,
+            "max_abs": 0.000345507416214752,
+            "p99_abs": 0.0003277452321690798,
+            "p95_abs": 8.542243883191691e-05,
+            "median_abs": 4.027176451149028e-06
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 2,
+            "blocks": 2,
+            "unique_blocks": 2,
+            "spectral_blocks": 0,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "hall6",
+      "size": "large",
+      "dim": 2,
+      "norb": 1,
+      "n_leads": 6,
+      "sites": 5760,
+      "orbitals": 5760,
+      "points": 48,
+      "observables": [
+        "R_xx",
+        "R_xy",
+        "T(i<-j)"
+      ],
+      "description": "6-terminal square-lattice quantum Hall bar with gauge-matched probes",
+      "stock_single_s": 6.211993403034285,
+      "stock_multicore_s": 0.9331608089851215,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 96,
+          "lead_groups": 48,
+          "lead_fallbacks": 0,
+          "compiled_leads": 6,
+          "wide_blocks": 288,
+          "reused_lead_groups": null,
+          "cold_s": 0.6880074719665572,
+          "warm_cached": {
+            "median_s": 0.04059815901564434,
+            "min_s": 0.04046650999225676,
+            "max_s": 0.04059965902706608
+          },
+          "warm_fresh": {
+            "median_s": 0.08755995897809044,
+            "min_s": 0.08734880900010467,
+            "max_s": 0.08824179600924253
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 2.2937207688755734e-11,
+            "max_abs": 2.0899948438568572e-11,
+            "p99_abs": 4.710249967843088e-12,
+            "p95_abs": 9.033884751374859e-13,
+            "median_abs": 8.881784197001252e-16
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 48,
+            "lead_fallbacks": 0,
+            "blocks": 288,
+            "unique_blocks": 288,
+            "spectral_blocks": 0,
+            "wide_blocks": 288,
+            "reduction": "chain",
+            "compiled_leads": 6,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 96,
+            "backend": "cuda",
+            "precision": "float64"
+          },
+          "hall_sample": {
+            "R_xx_min": -2.775557775363915e-17,
+            "R_xx_max": 0.0059941375890415986,
+            "R_xy_min": -0.33333333333339144,
+            "R_xy_max": -0.06553927665035064
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 96,
+          "lead_groups": 48,
+          "lead_fallbacks": 0,
+          "compiled_leads": 6,
+          "wide_blocks": 288,
+          "reused_lead_groups": null,
+          "cold_s": 0.6690909970202483,
+          "warm_cached": {
+            "median_s": 0.03778410598170012,
+            "min_s": 0.037765133020002395,
+            "max_s": 0.03795014397474006
+          },
+          "warm_fresh": {
+            "median_s": 0.08527639403473586,
+            "min_s": 0.08495433197822422,
+            "max_s": 0.09824335004668683
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 0.02015006873767078,
+            "max_abs": 0.014968171592350865,
+            "p99_abs": 0.0025094385936772247,
+            "p95_abs": 0.0002595814661447862,
+            "median_abs": 4.76837158203125e-07
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 48,
+            "lead_fallbacks": 0,
+            "blocks": 288,
+            "unique_blocks": 288,
+            "spectral_blocks": 0,
+            "wide_blocks": 288,
+            "reduction": "chain",
+            "compiled_leads": 6,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 96,
+            "backend": "cuda",
+            "precision": "float32"
+          },
+          "hall_sample": {
+            "R_xx_min": -3.5890335388601646e-10,
+            "R_xx_max": 0.00599420617272107,
+            "R_xy_min": -0.33334542783870436,
+            "R_xy_max": -0.06553928624374153
+          }
+        }
+      ]
+    },
+    {
+      "name": "rashba_spin",
+      "size": "large",
+      "dim": 2,
+      "norb": 2,
+      "n_leads": 2,
+      "sites": 1536,
+      "orbitals": 3072,
+      "points": 64,
+      "observables": [
+        "T_up<-up",
+        "T_dn<-up",
+        "T_up<-dn",
+        "T_dn<-dn"
+      ],
+      "description": "Spinful 2D Rashba transistor with Zeeman-split spin-conserving leads",
+      "stock_single_s": 5.099244093988091,
+      "stock_multicore_s": 0.7234534549643286,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.40336371399462223,
+          "warm_cached": {
+            "median_s": 0.011603400052990764,
+            "min_s": 0.011594297015108168,
+            "max_s": 0.011640312033705413
+          },
+          "warm_fresh": {
+            "median_s": 0.014274847984779626,
+            "min_s": 0.014265142031945288,
+            "max_s": 0.0143681819899939
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 5.684341886080802e-14,
+            "max_abs": 7.140954494389007e-12,
+            "p99_abs": 1.3535839116229909e-12,
+            "p95_abs": 6.724398815549643e-13,
+            "median_abs": 1.1123046927963287e-13
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 4,
+            "unique_blocks": 4,
+            "spectral_blocks": 4,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.356920053018257,
+          "warm_cached": {
+            "median_s": 0.009039456024765968,
+            "min_s": 0.009032747009769082,
+            "max_s": 0.009042527992278337
+          },
+          "warm_fresh": {
+            "median_s": 0.011714582971762866,
+            "min_s": 0.011705077020451427,
+            "max_s": 0.01174779498251155
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 0.00041407346725463867,
+            "max_abs": 0.0005059457672125234,
+            "p99_abs": 0.00020576413329775,
+            "p95_abs": 7.679624425533932e-05,
+            "median_abs": 3.95366485800297e-06
+          },
+          "raw_stats": {
+            "points": 64,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 4,
+            "unique_blocks": 4,
+            "spectral_blocks": 4,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "majorana_1d",
+      "size": "large",
+      "dim": 1,
+      "norb": 4,
+      "n_leads": 2,
+      "sites": 300,
+      "orbitals": 1200,
+      "points": 101,
+      "observables": [
+        "G_LL",
+        "G_RR",
+        "G_LR",
+        "G_RL",
+        "TV"
+      ],
+      "description": "Disordered 1D BdG Majorana nanowire with retarded self-energy",
+      "stock_single_s": 2.619202728033997,
+      "stock_multicore_s": 0.4107112199999392,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 6,
+          "lead_groups": 101,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.1711312269908376,
+          "warm_cached": {
+            "median_s": 0.0065292229992337525,
+            "min_s": 0.006506557983811945,
+            "max_s": 0.006597406987566501
+          },
+          "warm_fresh": {
+            "median_s": 0.0065096520120278,
+            "min_s": 0.006487542996183038,
+            "max_s": 0.0066327949753031135
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": null,
+            "max_abs": 1.120215031846783e-12,
+            "p99_abs": 9.627021402280876e-14,
+            "p95_abs": 8.770761894538737e-15,
+            "median_abs": 7.792703114739563e-18
+          },
+          "raw_stats": {
+            "points": 101,
+            "lead_groups": 101,
+            "lead_fallbacks": 0,
+            "blocks": 404,
+            "unique_blocks": 404,
+            "spectral_blocks": 0,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 6,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 6,
+          "lead_groups": 101,
+          "lead_fallbacks": 0,
+          "compiled_leads": null,
+          "wide_blocks": null,
+          "reused_lead_groups": null,
+          "cold_s": 0.13514913100516424,
+          "warm_cached": {
+            "median_s": 0.006564925017300993,
+            "min_s": 0.006562420981936157,
+            "max_s": 0.00668669497827068
+          },
+          "warm_fresh": {
+            "median_s": 0.006561405025422573,
+            "min_s": 0.006553829007316381,
+            "max_s": 0.006630042975302786
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": null,
+            "max_abs": 0.0008611696334777097,
+            "p99_abs": 7.369688504955672e-05,
+            "p95_abs": 8.775759999913625e-06,
+            "median_abs": 1.2318430220013436e-08
+          },
+          "raw_stats": {
+            "points": 101,
+            "lead_groups": 101,
+            "lead_fallbacks": 0,
+            "blocks": 404,
+            "unique_blocks": 404,
+            "spectral_blocks": 0,
+            "reduction": "chain",
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 6,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "planar_jj",
+      "size": "large",
+      "dim": 2,
+      "norb": 4,
+      "n_leads": 2,
+      "sites": 680,
+      "orbitals": 2720,
+      "points": 48,
+      "observables": [
+        "G_LL",
+        "G_RR",
+        "G_LR",
+        "G_RL",
+        "T_ee",
+        "T_he"
+      ],
+      "description": "2D BdG planar Josephson junction sweeping superconducting phase phi",
+      "stock_single_s": 4.5589248450123705,
+      "stock_multicore_s": 0.6635313250008039,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 3,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": 2,
+          "wide_blocks": 4,
+          "reused_lead_groups": null,
+          "cold_s": 0.26852937700459734,
+          "warm_cached": {
+            "median_s": 0.01339741499396041,
+            "min_s": 0.013385466998443007,
+            "max_s": 0.013400099996943027
+          },
+          "warm_fresh": {
+            "median_s": 0.025298098975326866,
+            "min_s": 0.025260593043640256,
+            "max_s": 0.025411495997104794
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 1.4210854715202004e-14,
+            "max_abs": 1.4482388621672726e-09,
+            "p99_abs": 1.0957142926315556e-09,
+            "p95_abs": 9.734684169870889e-10,
+            "median_abs": 2.0458795768618643e-10
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 4,
+            "unique_blocks": 4,
+            "spectral_blocks": 0,
+            "wide_blocks": 4,
+            "reduction": "chain",
+            "compiled_leads": 2,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 3,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 3,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "compiled_leads": 2,
+          "wide_blocks": 4,
+          "reused_lead_groups": null,
+          "cold_s": 0.25632140395464376,
+          "warm_cached": {
+            "median_s": 0.010731159010902047,
+            "min_s": 0.010722304985392839,
+            "max_s": 0.01077363605145365
+          },
+          "warm_fresh": {
+            "median_s": 0.02257189597003162,
+            "min_s": 0.022459301981143653,
+            "max_s": 0.022639858012553304
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 1.043081283569336e-05,
+            "max_abs": 0.0003799617421795798,
+            "p99_abs": 0.00015233138906996013,
+            "p95_abs": 4.1718316732730615e-05,
+            "median_abs": 1.8987865217923172e-06
+          },
+          "raw_stats": {
+            "points": 48,
+            "lead_groups": 1,
+            "lead_fallbacks": 0,
+            "blocks": 4,
+            "unique_blocks": 4,
+            "spectral_blocks": 0,
+            "wide_blocks": 4,
+            "reduction": "chain",
+            "compiled_leads": 2,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 3,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    },
+    {
+      "name": "majorana_3d",
+      "size": "large",
+      "dim": 3,
+      "norb": 4,
+      "n_leads": 2,
+      "sites": 1000,
+      "orbitals": 4000,
+      "points": 24,
+      "observables": [
+        "G_LL",
+        "G_RR",
+        "G_LR",
+        "G_RL",
+        "T_ee",
+        "T_he"
+      ],
+      "description": "3D cubic BdG Majorana nanowire with orbital Peierls phases and subbands",
+      "stock_single_s": 3.680180583964102,
+      "stock_multicore_s": 0.5545344409765676,
+      "cpu_workers": 8,
+      "runs": [
+        {
+          "precision": "fp64",
+          "dtype": "float64",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 24,
+          "lead_fallbacks": 0,
+          "compiled_leads": 2,
+          "wide_blocks": 96,
+          "reused_lead_groups": null,
+          "cold_s": 0.4232236790121533,
+          "warm_cached": {
+            "median_s": 0.017824704002123326,
+            "min_s": 0.017800554051063955,
+            "max_s": 0.017872783995699137
+          },
+          "warm_fresh": {
+            "median_s": 0.03360363299725577,
+            "min_s": 0.03271444101119414,
+            "max_s": 0.03391255502356216
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 5.329070518200751e-15,
+            "max_abs": 1.177635766680396e-11,
+            "p99_abs": 8.854521560408575e-12,
+            "p95_abs": 7.392086942559199e-13,
+            "median_abs": 1.0519363158323358e-14
+          },
+          "raw_stats": {
+            "points": 24,
+            "lead_groups": 24,
+            "lead_fallbacks": 0,
+            "blocks": 96,
+            "unique_blocks": 96,
+            "spectral_blocks": 0,
+            "wide_blocks": 96,
+            "reduction": "chain",
+            "compiled_leads": 2,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float64"
+          }
+        },
+        {
+          "precision": "fp32",
+          "dtype": "float32",
+          "backend": "cuda",
+          "api": "transmissions",
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 1,
+          "lead_groups": 24,
+          "lead_fallbacks": 0,
+          "compiled_leads": 2,
+          "wide_blocks": 96,
+          "reused_lead_groups": null,
+          "cold_s": 0.3756836469983682,
+          "warm_cached": {
+            "median_s": 0.011504755995701998,
+            "min_s": 0.01150287501513958,
+            "max_s": 0.011563768028281629
+          },
+          "warm_fresh": {
+            "median_s": 0.0280039599747397,
+            "min_s": 0.02707338402979076,
+            "max_s": 0.02808089996688068
+          },
+          "accuracy": {
+            "n_nonfinite": 0,
+            "unitarity_max": 4.323199391365051e-06,
+            "max_abs": 1.4516515111306916e-05,
+            "p99_abs": 1.2401624424986939e-05,
+            "p95_abs": 6.435508190899544e-06,
+            "median_abs": 5.310502931227604e-07
+          },
+          "raw_stats": {
+            "points": 24,
+            "lead_groups": 24,
+            "lead_fallbacks": 0,
+            "blocks": 96,
+            "unique_blocks": 96,
+            "spectral_blocks": 0,
+            "wide_blocks": 96,
+            "reduction": "chain",
+            "compiled_leads": 2,
+            "method": "surface",
+            "compiled": true,
+            "coefficient_count": 1,
+            "backend": "cuda",
+            "precision": "float32"
+          }
+        }
+      ]
+    }
+  ]
+}

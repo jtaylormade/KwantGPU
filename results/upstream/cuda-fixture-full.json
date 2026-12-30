@@ -1,0 +1,116 @@
+{
+ "mode": "cuda-fixture",
+ "pytest_args": [
+  "-p",
+  "no:cacheprovider",
+  "--pyargs",
+  "kwant.solvers.tests.test_solvers",
+  "-q",
+  "-ra",
+  "--disable-warnings",
+  "--tb=short",
+  "--junitxml=upstream-check/cuda-fixture-full.xml"
+ ],
+ "exit_code": 0,
+ "elapsed_s": 1.7,
+ "env": {
+  "KWANTGPU_BACKEND": "cuda",
+  "CUDA_VISIBLE_DEVICES": null,
+  "OMP_NUM_THREADS": "1",
+  "PYTHONHASHSEED": null,
+  "LD_PRELOAD": "/home/jrtaylo/KwantGPU-test/cublas126/nvidia/cublas/lib/libcublasLt.so.12:/home/jrtaylo/KwantGPU-test/cublas126/nvidia/cublas/lib/libcublas.so.12"
+ },
+ "cuda_available": true,
+ "versions": {
+  "python": "3.11.18",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "pytest": "9.2.0",
+  "kwant": "1.5.0",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "cupy": "13.6.0",
+  "nvmath": "1.1.0"
+ },
+ "summary": {
+  "passed": 13
+ },
+ "tests_run": 13,
+ "gpu_solve_calls": 30,
+ "gpu_solve_calls_by_site": {
+  "reuse.ReusingSolver._cuda": 30
+ },
+ "gpu_solve_failures_by_site": {},
+ "gpu_solve_calls_outside_tests": {},
+ "tests_invoking_gpu_solve": 13,
+ "gpu_solve_calls_by_test": {
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_arg_passing[mumps()]": {
+   "reuse.ReusingSolver._cuda": 2
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_graph_system[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_many_leads[mumps()]": {
+   "reuse.ReusingSolver._cuda": 7
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_one_lead[mumps()]": {
+   "reuse.ReusingSolver._cuda": 3
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_output[mumps()]": {
+   "reuse.ReusingSolver._cuda": 3
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy_lead[mumps()]": {
+   "reuse.ReusingSolver._cuda": 2
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy_reflection[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_singular_graph_system[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_smatrix_shape[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_tricky_singular_hopping[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_two_equal_leads[mumps()]": {
+   "reuse.ReusingSolver._cuda": 6
+  },
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_very_singular_leads[mumps()]": {
+   "reuse.ReusingSolver._cuda": 1
+  }
+ },
+ "instrumented_sites": [
+  "reuse.ReusingSolver._cuda",
+  "cuda_lane.SparseLane.solve",
+  "schur.SchurLane.solve",
+  "wire_cuda.WireLane.submit"
+ ],
+ "cuda_fixture": {
+  "kept_solver_param": [
+   "mumps",
+   {}
+  ],
+  "deselected": 99,
+  "smatrix_fixture_overrides": 13
+ },
+ "non_passing": {},
+ "outcomes": {
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_arg_passing[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_graph_system[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_many_leads[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_one_lead[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_output[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy_lead[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_selfenergy_reflection[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_singular_graph_system[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_smatrix_shape[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_tricky_singular_hopping[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_two_equal_leads[mumps()]": "passed",
+  "upstream-check/optional/kwant/solvers/tests/test_solvers.py::test_very_singular_leads[mumps()]": "passed"
+ }
+}

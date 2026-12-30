@@ -1,0 +1,34 @@
+{
+  "n": 468,
+  "setup_s": 0.4426670470274985,
+  "method": "surface",
+  "trials": [
+    {
+      "wall_s": 0.16882099001668394,
+      "total_s": 0.6114880370441824,
+      "points": 468,
+      "lead_groups": 39,
+      "lead_fallbacks": 0,
+      "blocks": 78,
+      "max_abs_g": 3.287401462159778e-10
+    },
+    {
+      "wall_s": 0.019308277987875044,
+      "total_s": 0.019308277987875044,
+      "points": 468,
+      "lead_groups": 39,
+      "lead_fallbacks": 0,
+      "blocks": 78,
+      "max_abs_g": 3.287401462159778e-10
+    },
+    {
+      "wall_s": 0.018597171059809625,
+      "total_s": 0.018597171059809625,
+      "points": 468,
+      "lead_groups": 39,
+      "lead_fallbacks": 0,
+      "blocks": 78,
+      "max_abs_g": 3.287401462159778e-10
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "case": "etched",
+  "points": 96,
+  "sites": 572,
+  "orbitals": 572,
+  "method": "scan",
+  "trial": 3,
+  "setup_s": 0.014495928073301911,
+  "runs": [
+    {
+      "wall_s": 0.525677768047899,
+      "total_s": 0.5401736961212009,
+      "points": 96,
+      "lead_groups": 1,
+      "lead_fallbacks": 0,
+      "blocks": 2,
+      "unique_blocks": 1,
+      "spectral_blocks": 1,
+      "reduction": "chain",
+      "method": "surface",
+      "backend": "cuda",
+      "min_t": [
+        0.9719887380043568
+      ],
+      "max_t": [
+        2.620667157065707
+      ],
+      "max_abs_t": 1.0036416142611415e-13
+    },
+    {
+      "wall_s": 0.025440954021178186,
+      "total_s": 0.025440954021178186,
+      "points": 96,
+      "lead_groups": 1,
+      "lead_fallbacks": 0,
+      "blocks": 2,
+      "unique_blocks": 1,
+      "spectral_blocks": 1,
+      "reduction": "chain",
+      "method": "surface",
+      "backend": "cuda",
+      "min_t": [
+        0.9719887380043568
+      ],
+      "max_t": [
+        2.620667157065707
+      ],
+      "max_abs_t": 1.0036416142611415e-13
+    },
+    {
+      "wall_s": 0.02499732095748186,
+      "total_s": 0.02499732095748186,
+      "points": 96,
+      "lead_groups": 1,
+      "lead_fallbacks": 0,
+      "blocks": 2,
+      "unique_blocks": 1,
+      "spectral_blocks": 1,
+      "reduction": "chain",
+      "method": "surface",
+      "backend": "cuda",
+      "min_t": [
+        0.9719887380043568
+      ],
+      "max_t": [
+        2.620667157065707
+      ],
+      "max_abs_t": 1.0036416142611415e-13
+    }
+  ],
+  "affine": true,
+  "direct": true
+}

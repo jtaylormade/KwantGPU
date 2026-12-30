@@ -1,0 +1,89 @@
+=== 2D_71x141 N=10011 B=128 ===
+  CPU per-point mean 278.22 ms ([246.73050800629426, 309.71626000246033])
+  -- float64 sweep64 --
+     quadtree 53.1 ms
+     chain    46.2 ms
+     cudss    187.0 ms
+     speedup quad/cudss 3.52x quad/chain 0.87x acc 4.70e-12
+  -- float64 batch B=128 --
+     quadtree 88.0 ms
+     chain    121.8 ms
+     cudss    214.9 ms
+     speedup quad/cudss 2.44x quad/chain 1.38x acc 1.38e-11
+  -- float32 sweep64 --
+     quadtree 58.1 ms
+     chain    20.3 ms
+     cudss    178.7 ms
+     speedup quad/cudss 3.08x quad/chain 0.35x acc 2.29e-05
+  -- float32 batch B=128 --
+     quadtree 112.5 ms
+     chain    72.2 ms
+     cudss    251.5 ms
+     speedup quad/cudss 2.24x quad/chain 0.64x acc 7.55e-04
+=== 2D_122x246 N=30012 B=32 ===
+  CPU per-point mean 1034.67 ms ([872.3137769993627, 1197.0320560067194])
+  -- float64 sweep64 --
+     quadtree 158.0 ms
+     chain    274.1 ms
+     cudss    636.9 ms
+     speedup quad/cudss 4.03x quad/chain 1.74x acc 9.26e-12
+  -- float64 batch B=32 --
+     quadtree 93.4 ms
+     chain    242.1 ms
+     cudss    226.1 ms
+     speedup quad/cudss 2.42x quad/chain 2.59x acc 1.63e-10
+  -- float32 sweep64 --
+     quadtree 185.4 ms
+     chain    130.3 ms
+     cudss    808.8 ms
+     speedup quad/cudss 4.36x quad/chain 0.70x acc 4.81e-04
+  -- float32 batch B=32 --
+     quadtree 161.8 ms
+     chain    115.8 ms
+     cudss    378.3 ms
+     speedup quad/cudss 2.34x quad/chain 0.72x acc 1.87e-04
+=== 2D_180x360 N=64800 B=32 ===
+  CPU per-point mean 2932.70 ms ([2354.342516991892, 3511.053224996431])
+  -- float64 sweep64 --
+     quadtree 462.2 ms
+     chain    1689.3 ms
+     cudss    1929.8 ms
+     speedup quad/cudss 4.18x quad/chain 3.65x acc 2.84e-11
+  -- float64 batch B=32 --
+     quadtree 226.1 ms
+     chain    1310.5 ms
+     cudss    567.3 ms
+     speedup quad/cudss 2.51x quad/chain 5.79x acc 1.95e-10
+  -- float32 sweep64 --
+     quadtree 514.5 ms
+     chain    811.0 ms
+     cudss    2329.4 ms
+     speedup quad/cudss 4.53x quad/chain 1.58x acc 5.65e-04
+  -- float32 batch B=32 --
+     quadtree 428.4 ms
+     chain    585.6 ms
+     cudss    1516.4 ms
+     speedup quad/cudss 3.54x quad/chain 1.37x acc 1.14e-05
+=== 2D_224x448 N=100352 B=32 ===
+  CPU per-point mean 5414.40 ms ([4242.0153849961935, 6586.78364098887])
+  -- float64 sweep64 --
+     quadtree 827.6 ms
+     chain    4263.4 ms
+     cudss    3505.3 ms
+     speedup quad/cudss 4.24x quad/chain 5.15x acc 4.66e-11
+  -- float64 batch B=32 --
+     quadtree 387.3 ms
+     chain    3380.5 ms
+     cudss    1454.0 ms
+     speedup quad/cudss 3.75x quad/chain 8.73x acc 4.65e-11
+  -- float32 sweep64 --
+     quadtree 945.1 ms
+     chain    2329.4 ms
+     cudss    8111.6 ms
+     speedup quad/cudss 8.58x quad/chain 2.46x acc 2.21e-04
+  -- float32 batch B=32 --
+     quadtree 690.8 ms
+     chain    1602.3 ms
+     cudss    1606.4 ms
+     speedup quad/cudss 2.33x quad/chain 2.32x acc 1.79e-02
+SAVED results/paper-a100-final/quadtree_a100.json

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    align-items: center;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 2.5px;
+    display: inline-block;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 14px 12px 10px 12px;
+  }
+  svg.chart {
+    width: 100%;
+    height: 335px;
+    display: block;
+    overflow: visible;
+  }
+  .gridline {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    opacity: 0.7;
+  }
+  .axis-line {
+    stroke: var(--border);
+    stroke-width: 1.1;
+  }
+  .tick-label {
+    font-size: 9.5px;
+    font-family: var(--font-mono, monospace);
+    fill: var(--muted-foreground);
+  }
+  .axis-label {
+    font-size: 10.5px;
+    fill: var(--muted-foreground);
+  }
+  .x-label {
+    font-size: 9px;
+    font-weight: 600;
+    fill: var(--foreground);
+  }
+  .x-sub {
+    font-size: 7.5px;
+    font-family: var(--font-mono, monospace);
+    fill: var(--muted-foreground);
+  }
+  .sp-single {
+    font-size: 8px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 700;
+    fill: var(--chart-3);
+  }
+  .sp-batch {
+    font-size: 8.8px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 800;
+    fill: var(--chart-2);
+  }
+  .sp-peak {
+    font-size: 9.5px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 800;
+    fill: var(--chart-1);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="title">End-to-End Throughput — CPU (1c &amp; 8c) vs. KwantGPU H100 (Single &amp; Batched, Exact FP64)</div>
+    <div class="subtitle">9 large benchmark devices + peak B=8,192 Majorana batch · Sorted smallest → largest · Labels show speedup vs. 1-core CPU</div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-item"><span class="swatch" style="background: var(--muted-foreground); opacity: 0.35;"></span>CPU 1-core</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--muted-foreground); opacity: 0.72;"></span>CPU 8-core (78% eff.)</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-3);"></span>H100 Single-Device Sweep (FP64)</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-2);"></span>H100 Batched Devices (FP64)</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-1);"></span>Peak H100 Batch (B=8,192)</span>
+  </div>
+
+  <div class="card">
+    <svg id="bar-chart" class="chart" viewBox="0 0 704 335"></svg>
+  </div>
+</div>
+
+<script>
+// Exact verified Zaratan H100 numbers (results/paper-h100-final/runner_large + batch_large + scaling_batch)
+// Sorted smallest -> largest batched speedup
+const data = [
+  { name: "majorana_3d", sub: "1k / 4k orb", cpu1: 6.65,  cpu8: 43.6,  sGpu: 1743,   sSp: "262×",  bGpu: 1969,    bSp: "267×",    peak: false },
+  { name: "hall6",       sub: "5.8k sites",  cpu1: 7.81,  cpu8: 51.3,  sGpu: 2001,   sSp: "256×",  bGpu: 3643,    bSp: "447×",    peak: false },
+  { name: "planar_jj",   sub: "680 / 2.7k",  cpu1: 10.67, cpu8: 71.7,  sGpu: 3588,   sSp: "336×",  bGpu: 6064,    bSp: "547×",    peak: false },
+  { name: "qpc",         sub: "8.2k sites",  cpu1: 7.43,  cpu8: 48.4,  sGpu: 3089,   sSp: "416×",  bGpu: 4764,    bSp: "627×",    peak: false },
+  { name: "rashba_spin", sub: "1.5k / 3.1k", cpu1: 12.80, cpu8: 87.7,  sGpu: 4939,   sSp: "386×",  bGpu: 8743,    bSp: "643×",    peak: false },
+  { name: "ab_ring",     sub: "956 sites",   cpu1: 58.38, cpu8: 297.7, sGpu: 21383,  sSp: "366×",  bGpu: 84167,   bSp: "1,449×",  peak: false },
+  { name: "graphene",    sub: "1.5k sites",  cpu1: 32.54, cpu8: 169.8, sGpu: 19050,  sSp: "586×",  bGpu: 77028,   bSp: "2,326×",  peak: false },
+  { name: "rtd",         sub: "1.3k sites",  cpu1: 44.82, cpu8: 263.0, sGpu: 33364,  sSp: "744×",  bGpu: 124822,  bSp: "2,829×",  peak: false },
+  { name: "majorana_1d", sub: "300 / B=512", cpu1: 38.33, cpu8: 245.1, sGpu: 45916,  sSp: "1,198×",bGpu: 179132,  bSp: "4,122×",  peak: false },
+  { name: "maj_1d peak", sub: "B=8,192",     cpu1: 51.35, cpu8: 328.6, sGpu: null,   sSp: null,    bGpu: 1478700, bSp: "28,800×", peak: true  }
+];
+
+const svg = document.getElementById("bar-chart");
+const W = 704, H = 335;
+const pad = { l: 52, r: 12, t: 30, b: 48 };
+const pw = W - pad.l - pad.r;
+const ph = H - pad.t - pad.b;
+
+const yMin = 1, yMax = 6e6;
+const lyMin = Math.log10(yMin), lyMax = Math.log10(yMax);
+const sy = v => pad.t + (1 - (Math.log10(Math.max(v, yMin)) - lyMin) / (lyMax - lyMin)) * ph;
+
+const ns = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const node = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
+
+// Y ticks & gridlines
+[[1, "1"], [10, "10"], [100, "10²"], [1000, "10³"], [10000, "10⁴"], [100000, "10⁵"], [1000000, "10⁶"]].forEach(([yv, lbl]) => {
+  const y = sy(yv);
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+  svg.appendChild(el("text", { x: pad.l - 6, y: y + 3.5, "text-anchor": "end", class: "tick-label" }, lbl));
+});
+
+// Axes
+const baseY = H - pad.b;
+svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+
+svg.appendChild(el("text", {
+  x: 13, y: pad.t + ph / 2, "text-anchor": "middle", class: "axis-label",
+  transform: `rotate(-90 13 ${pad.t + ph / 2})`
+}, "End-to-End Throughput (evals / sec, log)"));
+
+const n = data.length;
+const slot = pw / n;
+const bw = 11.5;
+const gap = 2.2;
+
+// Divider before peak bar
+const divX = pad.l + slot * (n - 1) - 2;
+svg.appendChild(el("line", {
+  x1: divX, x2: divX, y1: pad.t - 6, y2: baseY,
+  stroke: "var(--border)", "stroke-width": 1.2, "stroke-dasharray": "3 3"
+}));
+
+data.forEach((d, i) => {
+  const cx = pad.l + slot * (i + 0.5);
+  const bars = d.sGpu !== null
+    ? [
+        { val: d.cpu1, fill: "var(--muted-foreground)", op: 0.35, lbl: null },
+        { val: d.cpu8, fill: "var(--muted-foreground)", op: 0.72, lbl: null },
+        { val: d.sGpu, fill: "var(--chart-3)",          op: 1.0,  lbl: d.sSp, cls: "sp-single", dy: -5 },
+        { val: d.bGpu, fill: "var(--chart-2)",          op: 1.0,  lbl: d.bSp, cls: "sp-batch",  dy: -16 }
+      ]
+    : [
+        { val: d.cpu1, fill: "var(--muted-foreground)", op: 0.35, lbl: null },
+        { val: d.cpu8, fill: "var(--muted-foreground)", op: 0.72, lbl: null },
+        { val: d.bGpu, fill: "var(--chart-1)",          op: 1.0,  lbl: d.bSp, cls: "sp-peak",   dy: -7 }
+      ];
+
+  const totalW = bars.length * bw + (bars.length - 1) * gap;
+  const x0 = cx - totalW / 2;
+
+  bars.forEach((b, j) => {
+    const bx = x0 + j * (bw + gap);
+    const by = sy(b.val);
+    svg.appendChild(el("rect", {
+      x: bx.toFixed(1), y: by.toFixed(1),
+      width: bw.toFixed(1), height: Math.max(1, baseY - by).toFixed(1),
+      rx: "2", fill: b.fill, opacity: b.op
+    }));
+    if (b.lbl) {
+      // If single and batch are very close vertically (majorana_3d), stagger labels cleanly
+      const yLbl = (d.name === "majorana_3d" && b.cls === "sp-single") ? (by - 4)
+                 : (d.name === "majorana_3d" && b.cls === "sp-batch")  ? (by - 16)
+                 : (by - 6);
+      const xLbl = (d.name === "majorana_3d" && b.cls === "sp-single") ? (bx + bw / 2 - 4)
+                 : (d.name === "majorana_3d" && b.cls === "sp-batch")  ? (bx + bw / 2 + 4)
+                 : (bx + bw / 2);
+      svg.appendChild(el("text", {
+        x: xLbl.toFixed(1), y: yLbl.toFixed(1),
+        "text-anchor": "middle", class: b.cls
+      }, b.lbl));
+    }
+  });
+
+  svg.appendChild(el("text", {
+    x: cx.toFixed(1), y: baseY + 15, "text-anchor": "middle", class: "x-label"
+  }, d.name));
+  svg.appendChild(el("text", {
+    x: cx.toFixed(1), y: baseY + 27, "text-anchor": "middle", class: "x-sub"
+  }, d.sub));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+name: kwgpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - kwant=1.5
+  - numpy=1.26
+  - python-mumps=0.0.6
+  - mumps-seq=5.8.2
+  - metis=5.1
+  - libblas=*=*blis
+  - scipy
+  - matplotlib-base
+  - pytest
+  - pip

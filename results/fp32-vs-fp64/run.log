@@ -1,0 +1,34 @@
+GPU: NVIDIA RTX A6000 (47.4 GiB VRAM), CuPy 13.6.0, NumPy 1.26.4, Kwant 1.5.0
+
+=== A. SINGLE-DEVICE SWEEPS ===
+cavity                   (local      ) stock=  5735.4ms  fp64=  17.84ms ( 321.4x, err=1.03e-13)  fp32=  18.34ms ( 312.8x, err=6.02e-07, p99=4.30e-07, nf=0)  32/64=0.97x  [leads=5.5ms dev+tx=18.8ms]
+energy                   (chain-diag ) stock=  4378.8ms  fp64=  18.90ms ( 231.7x, err=1.63e-11)  fp32=  10.99ms ( 398.5x, err=2.13e-01, p99=1.32e-02, nf=0)  32/64=1.72x  [leads=4.0ms dev+tx=6.7ms]
+etched                   (chain-diag ) stock=  2477.0ms  fp64=  25.53ms (  97.0x, err=1.00e-13)  fp32=  12.57ms ( 197.1x, err=4.74e-05, p99=2.54e-05, nf=0)  32/64=2.03x  [leads=6.0ms dev+tx=6.0ms]
+qpc                      (chain-diag ) stock=  2538.6ms  fp64=  24.02ms ( 105.7x, err=1.75e-13)  fp32=  12.82ms ( 198.0x, err=2.38e-05, p99=7.74e-06, nf=0)  32/64=1.87x  [leads=5.8ms dev+tx=5.8ms]
+graphene                 (chain-dense) stock=  1891.0ms  fp64=  17.71ms ( 106.8x, err=6.31e-13)  fp32=  13.18ms ( 143.4x, err=1.19e-04, p99=5.74e-05, nf=0)  32/64=1.34x  [leads=8.4ms dev+tx=4.6ms]
+rashba12_fresh           (fresh-leads) stock=  6075.4ms  fp64=  51.52ms ( 117.9x, err=3.15e-11)  fp32=  46.99ms ( 129.3x, err=2.53e-03, p99=2.48e-04, nf=0)  32/64=1.10x  [leads=45.7ms dev+tx=6.1ms]
+rashba12_cached          (newgate    ) stock=  6075.4ms  fp64=  21.78ms ( 279.0x, err=3.15e-11)  fp32=   5.37ms (1132.3x, err=2.53e-03, p99=2.48e-04, nf=0)  32/64=4.06x  [leads=0.1ms dev+tx=5.0ms]
+rashba_fresh             (fresh-leads) stock= 21572.1ms  fp64= 279.48ms (  77.2x, err=8.09e-12)  fp32= 144.55ms ( 149.2x, err=1.26e-04, p99=8.29e-05, nf=0)  32/64=1.93x  [leads=140.0ms dev+tx=26.6ms]
+rashba_cached            (newgate    ) stock= 21572.1ms  fp64= 169.15ms ( 127.5x, err=8.09e-12)  fp32=  27.56ms ( 782.8x, err=1.26e-04, p99=8.29e-05, nf=0)  32/64=6.14x  [leads=0.1ms dev+tx=26.9ms]
+hall24_fresh             (fresh-leads) stock=  3692.9ms  fp64=  55.74ms (  66.3x, err=2.14e-11)  fp32=  55.63ms (  66.4x, err=1.89e-03, p99=5.53e-04, nf=0)  32/64=1.00x  [leads=34.4ms dev+tx=14.2ms]
+hall24_cached            (cached-lead) stock=  3692.9ms  fp64=  24.20ms ( 152.6x, err=2.14e-11)  fp32=  15.24ms ( 242.3x, err=1.89e-03, p99=5.53e-04, nf=0)  32/64=1.59x  [leads=0.1ms dev+tx=15.2ms]
+hall48_fresh             (fresh-leads) stock= 10351.4ms  fp64= 245.37ms (  42.2x, err=6.86e-11)  fp32= 120.30ms (  86.0x, err=2.83e-02, p99=1.42e-02, nf=0)  32/64=2.04x  [leads=90.8ms dev+tx=43.7ms]
+hall48_cached            (cached-lead) stock= 10351.4ms  fp64= 159.17ms (  65.0x, err=6.86e-11)  fp32=  33.82ms ( 306.1x, err=2.83e-02, p99=1.42e-02, nf=0)  32/64=4.71x  [leads=0.1ms dev+tx=33.5ms]
+qpc_3072                 (chain-diag ) stock= 79278.5ms  fp64= 467.52ms ( 169.6x, err=2.51e-12)  fp32=  75.28ms (1053.1x, err=2.62e-03, p99=1.80e-05, nf=0)  32/64=6.21x  [leads=8.6ms dev+tx=62.0ms]
+etched_3072              (chain-diag ) stock= 79317.7ms  fp64= 508.63ms ( 155.9x, err=4.80e-12)  fp32=  73.88ms (1073.6x, err=1.57e-03, p99=5.52e-05, nf=0)  32/64=6.88x  [leads=8.1ms dev+tx=61.9ms]
+rashba12_map_768         (fresh-leads) stock= 47818.2ms  fp64= 178.57ms ( 267.8x, err=3.15e-11)  fp32=  54.22ms ( 881.9x, err=3.27e-03, p99=1.62e-04, nf=0)  32/64=3.29x  [leads=44.6ms dev+tx=20.3ms]
+rashba_map_768           (fresh-leads) stock=173838.0ms  fp64=1425.25ms ( 122.0x, err=2.39e-11)  fp32= 297.70ms ( 583.9x, err=3.50e-02, p99=2.28e-04, nf=0)  32/64=4.79x  [leads=141.8ms dev+tx=185.7ms]
+w16-l129-p3072           (chain-diag ) stock=146894.6ms  fp64= 387.12ms ( 379.5x, err=3.19e-10)  fp32= 111.64ms (1315.8x, err=8.55e-02, p99=4.75e-03, nf=0)  32/64=3.47x  [leads=6.8ms dev+tx=99.4ms]
+
+--- Diagnostic: rashba (w=96) FP32 Hermitian shortcut vs full 4-product ---
+  allow_hermitian=True : dev+tx= 26.33ms  max=1.262e-04  mean=7.535e-06  p99=8.289e-05
+  allow_hermitian=False: dev+tx= 23.58ms  max=7.593e-04  mean=4.466e-05  p99=4.280e-04
+
+=== B. MULTI-DEVICE ML BATCHING (Scan.batch_devices) ===
+majorana_L100    B=4096 w= 4 e=99 | cupy64= 16.28ms (  251599/s) cupy32= 15.27ms (  268267/s) [1.07x] | np64= 18.18ms np32= 15.98ms [1.14x] | vsK= 5855.5x | err32 max=2.76e-05 mean=1.28e-06 p99=1.32e-05 nf=0
+strip_16x64      B=1024 w=16 e=63 | cupy64= 63.29ms (   16180/s) cupy32= 21.45ms (   47736/s) [2.95x] | np64= 64.95ms np32= 21.91ms [2.96x] | vsK= 1241.7x | err32 max=8.95e-05 mean=6.95e-06 p99=5.37e-05 nf=0
+rashba12         B= 512 w=48 e=11 | cupy64= 95.38ms (    5368/s) cupy32= 14.32ms (   35763/s) [6.66x] | np64= 92.69ms np32= 14.40ms [6.44x] | vsK= 2249.4x | err32 max=7.46e-05 mean=4.41e-06 p99=4.97e-05 nf=0
+hall24           B= 256 w=24 e=47 | cupy64= 50.04ms (    5116/s) cupy32= 16.29ms (   15711/s) [3.07x] | np64= 49.85ms np32= 17.24ms [2.89x] | vsK=  674.5x | err32 max=4.81e-04 mean=3.09e-05 p99=3.71e-04 nf=0
+rashba24         B= 128 w=96 e=23 | cupy64=221.38ms (     578/s) cupy32= 34.59ms (    3701/s) [6.40x] | np64=221.39ms np32= 34.45ms [6.43x] | vsK=  831.5x | err32 max=6.64e-04 mean=4.09e-05 p99=6.64e-04 nf=0
+
+Wrote results/fp32-vs-fp64/benchmarks.json

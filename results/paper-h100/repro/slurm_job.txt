@@ -1,0 +1,7 @@
+JobId=24897891 JobName=kwgpu-h100
+   Partition=gpu-h100 AllocNode:Sid=login-1:446644
+   ReqNodeList=(null) ExcNodeList=(null)
+   NodeList=gpu-a6-2
+   NumNodes=1 NumCPUs=8 NumTasks=1 CPUs/Task=8 ReqB:S:C:T=0:0:*:*
+   ReqTRES=cpu=8,mem=48000M,node=1,billing=144,gres/gpu=1,gres/gpu:h100=1
+   AllocTRES=cpu=8,mem=48000M,node=1,billing=144,gres/gpu=1,gres/gpu:h100=1

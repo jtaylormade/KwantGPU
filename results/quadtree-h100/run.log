@@ -1,0 +1,127 @@
+=== 2D_39x77 N=3003 B=256 ===
+  CPU per-point mean 70.36 ms ([75.59991802554578, 65.12161705177277])
+  -- float64 sweep64 --
+     quadtree 9.5 ms
+     chain    7.6 ms
+     cudss    41.0 ms
+     speedup quad/cudss 4.33x quad/chain 0.80x acc 9.83e-12
+  -- float64 batch B=256 --
+     quadtree 21.8 ms
+     chain    15.9 ms
+     cudss    79.7 ms
+     speedup quad/cudss 3.66x quad/chain 0.73x acc 2.71e-11
+  -- float32 sweep64 --
+     quadtree 8.6 ms
+     chain    4.0 ms
+     cudss    37.0 ms
+     speedup quad/cudss 4.29x quad/chain 0.46x acc 5.03e-03
+  -- float32 batch B=256 --
+     quadtree 14.7 ms
+     chain    7.6 ms
+     cudss    57.1 ms
+     speedup quad/cudss 3.90x quad/chain 0.52x acc 5.74e-03
+=== 2D_71x141 N=10011 B=128 ===
+  CPU per-point mean 211.29 ms ([183.9207779848948, 238.65170706994832])
+  -- float64 sweep64 --
+     quadtree 24.1 ms
+     chain    26.1 ms
+     cudss    138.8 ms
+     speedup quad/cudss 5.76x quad/chain 1.08x acc 3.09e-12
+  -- float64 batch B=128 --
+     quadtree 39.4 ms
+     chain    69.6 ms
+     cudss    155.5 ms
+     speedup quad/cudss 3.94x quad/chain 1.76x acc 4.34e-11
+  -- float32 sweep64 --
+     quadtree 16.7 ms
+     chain    13.2 ms
+     cudss    119.5 ms
+     speedup quad/cudss 7.14x quad/chain 0.79x acc 2.71e-03
+  -- float32 batch B=128 --
+     quadtree 25.5 ms
+     chain    39.8 ms
+     cudss    105.7 ms
+     speedup quad/cudss 4.14x quad/chain 1.56x acc 1.34e-02
+=== 2D_122x246 N=30012 B=32 ===
+  CPU per-point mean 841.18 ms ([702.9141309903935, 979.4419429963455])
+  -- float64 sweep64 --
+     quadtree 81.5 ms
+     chain    188.1 ms
+     cudss    493.7 ms
+     speedup quad/cudss 6.05x quad/chain 2.31x acc 1.20e-11
+  -- float64 batch B=32 --
+     quadtree 50.3 ms
+     chain    142.2 ms
+     cudss    153.4 ms
+     speedup quad/cudss 3.05x quad/chain 2.83x acc 9.54e-11
+  -- float32 sweep64 --
+     quadtree 54.8 ms
+     chain    90.2 ms
+     cudss    411.7 ms
+     speedup quad/cudss 7.51x quad/chain 1.65x acc 3.88e-02
+  -- float32 batch B=32 --
+     quadtree 34.7 ms
+     chain    68.1 ms
+     cudss    113.2 ms
+     speedup quad/cudss 3.26x quad/chain 1.96x acc 3.80e-02
+=== 2D_180x360 N=64800 B=32 ===
+  CPU per-point mean 2422.38 ms ([1950.077516026795, 2894.6735000936314])
+  -- float64 sweep64 --
+     quadtree 260.1 ms
+     chain    1193.8 ms
+     cudss    1236.7 ms
+     speedup quad/cudss 4.76x quad/chain 4.59x acc 2.57e-11
+  -- float64 batch B=32 --
+     quadtree 122.5 ms
+     chain    823.1 ms
+     cudss    368.6 ms
+     speedup quad/cudss 3.01x quad/chain 6.72x acc 1.51e-10
+  -- float32 sweep64 --
+     quadtree 197.0 ms
+     chain    593.4 ms
+     cudss    1034.7 ms
+     speedup quad/cudss 5.25x quad/chain 3.01x acc 1.28e-02
+  -- float32 batch B=32 --
+     quadtree 113.4 ms
+     chain    368.2 ms
+     cudss    282.0 ms
+     speedup quad/cudss 2.49x quad/chain 3.25x acc 7.80e-01
+  VRAM quadtree sweep64 float64: peak 16047.0 MB (+15078.0 MB, 876.2 ms)
+  VRAM cudss sweep64 float64: peak 20347.0 MB (+19250.0 MB, 20255.4 ms)
+  VRAM quadtree batch float64: peak 27561.0 MB (+7514.0 MB, 834.5 ms)
+  VRAM cudss batch float64: peak 8813.0 MB (+7760.0 MB, 919.3 ms)
+  VRAM quadtree sweep64 float32: peak 16297.0 MB (+7558.0 MB, 848.5 ms)
+  VRAM cudss sweep64 float32: peak 11929.0 MB (+10798.0 MB, 20026.5 ms)
+  VRAM quadtree batch float32: peak 15403.0 MB (+3654.0 MB, 810.5 ms)
+  VRAM cudss batch float32: peak 5533.0 MB (+4466.0 MB, 797.7 ms)
+=== 2D_224x448 N=100352 B=32 ===
+  CPU per-point mean 4397.70 ms ([3426.2466330546886, 5369.1492300713435])
+  -- float64 sweep64 --
+     quadtree 417.0 ms
+     chain    3079.8 ms
+     cudss    2477.9 ms
+     speedup quad/cudss 5.94x quad/chain 7.39x acc 1.60e-10
+  -- float64 batch B=32 --
+     quadtree 198.5 ms
+     chain    2237.4 ms
+     cudss    823.8 ms
+     speedup quad/cudss 4.15x quad/chain 11.27x acc 6.82e-11
+  -- float32 sweep64 --
+     quadtree 371.1 ms
+     chain    1709.9 ms
+     cudss    1783.1 ms
+     speedup quad/cudss 4.80x quad/chain 4.61x acc 1.92e+00
+  -- float32 batch B=32 --
+     quadtree 171.0 ms
+     chain    1064.5 ms
+     cudss    476.1 ms
+     speedup quad/cudss 2.78x quad/chain 6.23x acc 1.58e-01
+  VRAM quadtree sweep64 float64: peak 26187.0 MB (+20750.0 MB, 1486.8 ms)
+  VRAM cudss sweep64 float64: peak 35671.0 MB (+34440.0 MB, 31674.9 ms)
+  VRAM quadtree batch float64: peak 45485.0 MB (+10154.0 MB, 1380.3 ms)
+  VRAM cudss batch float64: peak 14915.0 MB (+13684.0 MB, 1490.7 ms)
+  VRAM quadtree sweep64 float32: peak 25101.0 MB (+10300.0 MB, 1429.0 ms)
+  VRAM cudss sweep64 float32: peak 19915.0 MB (+18782.0 MB, 31268.2 ms)
+  VRAM quadtree batch float32: peak 24621.0 MB (+5082.0 MB, 1368.0 ms)
+  VRAM cudss batch float32: peak 8737.0 MB (+7604.0 MB, 1313.1 ms)
+SAVED results/quadtree-h100/results.json

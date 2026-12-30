@@ -1,0 +1,5 @@
+[majorana] grid=32x16x32x32=524,288 L=100 backend=cuda modes=mixed,float32
+  mixed: 4.494s (116,652 evals/s)
+  float32: 3.618s (144,915 evals/s)
+  val (64 pts): mixed max=3.00e-13 float32 max=1.87e-04
+Saved Majorana dataset results to out_a6000/majorana/{majorana_demo.json,majorana_demo.md,majorana_phase_slice.json}

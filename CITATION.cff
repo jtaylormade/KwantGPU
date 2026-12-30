@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use KwantGPU in your research, please cite the manuscript below and the original Kwant paper. See the README for BibTeX."
+type: software
+title: KwantGPU
+authors:
+  - family-names: Taylor
+    given-names: Jacob R.
+  - family-names: Das Sarma
+    given-names: Sankar
+repository-code: "https://github.com/jtaylormade/KwantGPU"
+preferred-citation:
+  type: unpublished
+  title: "KwantGPU: Drop-in GPU acceleration of Kwant for quantum-transport parameter sweeps and disorder ensembles"
+  authors:
+    - family-names: Taylor
+      given-names: Jacob R.
+    - family-names: Das Sarma
+      given-names: Sankar
+  year: 2026
+  notes: "Preprint submitted to arXiv"

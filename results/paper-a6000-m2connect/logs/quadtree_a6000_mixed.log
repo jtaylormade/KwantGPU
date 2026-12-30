@@ -1,0 +1,17 @@
+=== 2D_71x141 N=10011 repeats=3 (mixed only) ===
+  [sweep64 mixed] median=178.869 ms MIXED_STATS={'solves': 18, 'slices': 3264, 'fallback_slices': 0, 'retry_slices': 123, 'cooldown_solves': 0} per_call={'solves': 6.0, 'slices': 1088.0, 'fallback_slices': 0.0, 'retry_slices': 41.0, 'cooldown_solves': 0.0} fallbacks=0 max|T_mixed-T_stock|=4.19e-13 PASS
+  [batch B=32 mixed] median=96.811 ms MIXED_STATS={'solves': 18, 'slices': 1632, 'fallback_slices': 3, 'retry_slices': 105, 'cooldown_solves': 0} per_call={'solves': 6.0, 'slices': 544.0, 'fallback_slices': 1.0, 'retry_slices': 35.0, 'cooldown_solves': 0.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=4.80e-13 PASS
+
+=== 2D_122x246 N=30012 repeats=3 (mixed only) ===
+  [sweep64 mixed] median=720.953 ms MIXED_STATS={'solves': 24, 'slices': 12480, 'fallback_slices': 96, 'retry_slices': 585, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 4160.0, 'fallback_slices': 32.0, 'retry_slices': 195.0, 'cooldown_solves': 0.0} fallbacks=0 max|T_mixed-T_stock|=2.53e-12 PASS
+  [batch B=32 mixed] median=383.768 ms MIXED_STATS={'solves': 24, 'slices': 6240, 'fallback_slices': 27, 'retry_slices': 258, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 2080.0, 'fallback_slices': 9.0, 'retry_slices': 86.0, 'cooldown_solves': 0.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=9.83e-12 PASS
+
+=== 2D_180x360 N=64800 repeats=2 (mixed only) ===
+  [sweep64 mixed] median=2214.360 ms MIXED_STATS={'solves': 16, 'slices': 8320, 'fallback_slices': 60, 'retry_slices': 596, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 4160.0, 'fallback_slices': 30.0, 'retry_slices': 298.0, 'cooldown_solves': 0.0} fallbacks=0 max|T_mixed-T_stock|=8.13e-12 PASS
+  [batch B=32 mixed] median=1058.766 ms MIXED_STATS={'solves': 16, 'slices': 4160, 'fallback_slices': 28, 'retry_slices': 284, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 2080.0, 'fallback_slices': 14.0, 'retry_slices': 142.0, 'cooldown_solves': 0.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=2.46e-11 PASS
+
+=== 2D_224x448 N=100352 repeats=2 (mixed only) ===
+  [sweep64 mixed] median=3652.673 ms MIXED_STATS={'solves': 18, 'slices': 32768, 'fallback_slices': 48, 'retry_slices': 1110, 'cooldown_solves': 2} per_call={'solves': 9.0, 'slices': 16384.0, 'fallback_slices': 24.0, 'retry_slices': 555.0, 'cooldown_solves': 1.0} fallbacks=0 max|T_mixed-T_stock|=3.20e-12 PASS
+  [batch B=32 mixed] median=1902.474 ms MIXED_STATS={'solves': 18, 'slices': 16384, 'fallback_slices': 42, 'retry_slices': 504, 'cooldown_solves': 2} per_call={'solves': 9.0, 'slices': 8192.0, 'fallback_slices': 21.0, 'retry_slices': 252.0, 'cooldown_solves': 1.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=9.83e-11 PASS
+
+SAVED out_a6000/quadtree_a6000_mixed.json

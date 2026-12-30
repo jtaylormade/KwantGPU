@@ -1,0 +1,14 @@
+{
+  "case": "hall",
+  "points": 96,
+  "sites": 1152,
+  "orbitals": 1152,
+  "method": "stock",
+  "runs": [
+    {
+      "wall_s": 3.692881752969697,
+      "total_s": 3.692881752969697,
+      "max_abs_t": 0.0
+    }
+  ]
+}

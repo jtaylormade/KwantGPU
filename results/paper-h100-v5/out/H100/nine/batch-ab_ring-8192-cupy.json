@@ -1,0 +1,61 @@
+{
+ "key": "batch-ab_ring-8192-cupy",
+ "valid": true,
+ "samples_ms": [
+  41.21034615673125,
+  41.197522077709436,
+  41.22382402420044,
+  41.26107390038669,
+  41.20572400279343
+ ],
+ "median_ms": 41.21034615673125,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 59.675775934010744,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 41.276460979133844,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 41.21034615673125,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 41.197522077709436,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 41.22382402420044,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 41.26107390038669,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 41.20572400279343,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+  "case": "rashba12",
+  "points": 96,
+  "sites": 144,
+  "orbitals": 576,
+  "method": "compile-full",
+  "trial": 1,
+  "setup_s": 0.008489504922181368,
+  "runs": [
+    {
+      "wall_s": 3.9360476449364796,
+      "total_s": 3.944537149858661,
+      "method": "chain",
+      "orbitals": 576,
+      "retained": 96,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 96,
+      "leads_s": 3.1906653428450227,
+      "reduce_s": 0.25385894998908043,
+      "finish_s": 0.0742445046780631,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        3.0713002750591896
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.2370551511794474e-12,
+      "max_abs_s": 6.50268880431491e-12
+    },
+    {
+      "wall_s": 0.09304649697151035,
+      "total_s": 0.09304649697151035,
+      "method": "chain",
+      "orbitals": 576,
+      "retained": 96,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 0,
+      "leads_s": 0.00019781268201768398,
+      "reduce_s": 0.026241853018291295,
+      "finish_s": 0.06512462440878153,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        3.0713002750591896
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.2370551511794474e-12,
+      "max_abs_s": 6.50268880431491e-12
+    },
+    {
+      "wall_s": 0.08964424207806587,
+      "total_s": 0.08964424207806587,
+      "method": "chain",
+      "orbitals": 576,
+      "retained": 96,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 0,
+      "leads_s": 0.00021224445663392544,
+      "reduce_s": 0.02543523407075554,
+      "finish_s": 0.062262649880722165,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        3.0713002750591896
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.2370551511794474e-12,
+      "max_abs_s": 6.50268880431491e-12
+    }
+  ],
+  "affine": false,
+  "direct": false
+}

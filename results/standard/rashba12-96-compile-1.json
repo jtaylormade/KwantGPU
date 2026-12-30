@@ -1,0 +1,79 @@
+{
+  "case": "rashba12",
+  "points": 96,
+  "sites": 144,
+  "orbitals": 576,
+  "method": "compile",
+  "trial": 1,
+  "setup_s": 0.007167694973759353,
+  "runs": [
+    {
+      "wall_s": 3.7703234490472823,
+      "total_s": 3.7774911440210417,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 192,
+      "blocks": 192,
+      "unique_blocks": 192,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591905
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.238387418808998e-12
+    },
+    {
+      "wall_s": 3.041401453083381,
+      "total_s": 3.041401453083381,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 192,
+      "blocks": 192,
+      "unique_blocks": 192,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591905
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.238387418808998e-12
+    },
+    {
+      "wall_s": 3.0880061089992523,
+      "total_s": 3.0880061089992523,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 192,
+      "blocks": 192,
+      "unique_blocks": 192,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591905
+      ],
+      "max_t": [
+        4.429376167620463
+      ],
+      "max_abs_t": 4.238387418808998e-12
+    }
+  ],
+  "affine": false,
+  "direct": true
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kwantgpu"
+version = "0.1.0.dev0"
+description = "Kwant 1.5 scattering matrices and GPU transport sweeps"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["kwant>=1.5,<1.6", "numpy>=1.23,<2", "scipy>=1.10"]
+
+[project.urls]
+Repository = "https://github.com/jtaylormade/KwantGPU"
+Documentation = "https://github.com/jtaylormade/KwantGPU/tree/master/docs"
+Citation = "https://github.com/jtaylormade/KwantGPU#how-to-cite"
+
+[project.optional-dependencies]
+partition = ["pymetis>=2025.2"]
+
+[tool.setuptools]
+py-modules = ["kwantgpu"]
+packages = ["_kwantgpu"]

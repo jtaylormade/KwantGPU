@@ -1,0 +1,59 @@
+START 2026-12-20T02:32:50Z host=gpu-a6-6.zaratan.umd.edu
+NVIDIA H100 80GB HBM3, 81559 MiB, GPU-6e1f7181-f48b-ad1d-9f40-88528a111cb2
+=== pytest -q test_cudss_batch.py test_quadtree.py test_fp32.py ===
+......................................................F                  [100%]
+=================================== FAILURES ===================================
+_____________________ test_fp32_hall48_decimate_end_to_end _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x14d63ad35f10>
+
+    @cuda
+    def test_fp32_hall48_decimate_end_to_end(monkeypatch):
+        monkeypatch.setenv("KWANTGPU_BACKEND", "cuda")
+        sys, calls = sm.make_case("hall", 48, 96)
+        es = [c["energy"] for c in calls]
+        pts = [c["params"] for c in calls]
+        s64 = kg.Scan(sys, compile=True, precision="float64")
+        s32 = kg.Scan(sys, compile=True, precision="float32")
+        t64 = s64.transmissions(es, params=pts)
+        t32 = s32.transmissions(es, params=pts)
+        assert t32.dtype == np.float32
+        assert np.isfinite(t32).all()
+        assert s32.stats["lead_fallbacks"] == 0
+>       assert np.max(np.abs(t32 - t64)) < 5e-2
+E       AssertionError: assert 0.06784889822980844 < 0.05
+E        +  where 0.06784889822980844 = <function max at 0x14d90b5368f0>(array([[[4.00826107e-05, 1.88714111e-04, 7.04867856e-05],\n        [2.69586600e-04, 1.17396263e-04, 1.30862291e-04],\n  ...,\n        [5.25484478e-05, 3.45241242e-05, 1.38071357e-06],\n        [7.90907109e-05, 2.53720618e-06, 1.57086159e-06]]]))
+E        +    where <function max at 0x14d90b5368f0> = np.max
+E        +    and   array([[[4.00826107e-05, 1.88714111e-04, 7.04867856e-05],\n        [2.69586600e-04, 1.17396263e-04, 1.30862291e-04],\n  ...,\n        [5.25484478e-05, 3.45241242e-05, 1.38071357e-06],\n        [7.90907109e-05, 2.53720618e-06, 1.57086159e-06]]]) = <ufunc 'absolute'>((array([[[1.27378197e+01, 5.94754028e+00, 6.79043770e+00],\n        [1.09988689e+01, 1.20621548e+01, 1.06380367e+00],\n  ...828623e+00, 5.03540707e+00, 1.71402432e-02],\n        [9.54243064e-01, 5.02233028e+00, 5.97664833e+00]]], dtype=float32) - array([[[1.27378598e+01, 5.94735157e+00, 6.79050819e+00],\n        [1.09985994e+01, 1.20622722e+01, 1.06367281e+00],\n  ...,\n        [5.01823368e+00, 5.03537254e+00, 1.71388625e-02],\n        [9.54322155e-01, 5.02232775e+00, 5.97664990e+00]]])))
+E        +      where <ufunc 'absolute'> = np.abs
+
+test_fp32.py:391: AssertionError
+=========================== short test summary info ============================
+FAILED test_fp32.py::test_fp32_hall48_decimate_end_to_end - AssertionError: a...
+1 failed, 54 passed in 67.44s (0:01:07)
+PYTEST_RC=1
+NOTE: pytest reported failures (see above); continuing to FP32 re-benchmark
+=== FP32 2D quadtree re-benchmark (3D cuDSS reused from same-code run1) ===
+
+=== 2D_39x77 N=3003 B=256 cpu/pt=70.361 ms ===
+  [sweep64 fp32] median=19.211 ms speedup=234.40x acc=3.815e-06 ir=None retries=6 fallbacks=0
+  [batch B=256 fp32] median=29.885 ms speedup=602.72x acc=4.841e-05 ir=None retries=83 fallbacks=0
+
+=== 2D_71x141 N=10011 B=128 cpu/pt=211.286 ms ===
+  [sweep64 fp32] median=34.103 ms speedup=396.52x acc=1.526e-05 ir=None retries=16 fallbacks=0
+  [batch B=128 fp32] median=67.645 ms speedup=399.80x acc=9.667e-05 ir=None retries=114 fallbacks=0
+
+=== 2D_122x246 N=30012 B=32 cpu/pt=841.178 ms ===
+  [sweep64 fp32] median=105.537 ms speedup=510.11x acc=7.248e-04 ir=None retries=20 fallbacks=0
+  [batch B=32 fp32] median=91.270 ms speedup=294.92x acc=1.891e-06 ir=None retries=32 fallbacks=0
+
+=== 2D_180x360 N=64800 B=32 cpu/pt=2422.376 ms ===
+  [sweep64 fp32] median=305.810 ms speedup=506.95x acc=4.959e-04 ir=None retries=16 fallbacks=0
+  [batch B=32 fp32] median=248.127 ms speedup=312.41x acc=1.903e-06 ir=None retries=32 fallbacks=0
+
+=== 2D_224x448 N=100352 B=32 cpu/pt=4397.698 ms ===
+  [sweep64 fp32] median=563.188 ms speedup=499.75x acc=9.155e-05 ir=None retries=18 fallbacks=0
+  [batch B=32 fp32] median=388.788 ms speedup=361.96x acc=1.867e-06 ir=None retries=32 fallbacks=0
+
+SAVED results/quadtree-h100/fp32_scaling_h100.json
+ALL_DONE 2026-12-20T02:34:24Z

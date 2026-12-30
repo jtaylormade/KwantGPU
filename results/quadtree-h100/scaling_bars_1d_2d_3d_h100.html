@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 11px; color: var(--muted-foreground); margin-top: 2px; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 14px; font-size: 10.5px;
+    color: var(--muted-foreground); align-items: center;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 11px; height: 11px; border-radius: 2.5px; display: inline-block; }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 660px) {
+    .grid3 { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 12px 10px 8px 10px;
+  }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px;
+  }
+  .panel-title { font-size: 11.5px; font-weight: 700; }
+  .panel-tag { font-size: 9.5px; font-family: var(--font-mono, monospace); color: var(--muted-foreground); }
+  svg.chart { width: 100%; height: 225px; display: block; overflow: visible; }
+  .gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+  .axis-line { stroke: var(--border); stroke-width: 1; }
+  .tick-label { font-size: 8.5px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+  .x-label { font-size: 8.5px; font-family: var(--font-mono, monospace); font-weight: 600; fill: var(--foreground); }
+  .x-sub { font-size: 7.5px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+  .sp-s { font-size: 7.5px; font-family: var(--font-mono, monospace); font-weight: 700; fill: var(--chart-3); }
+  .sp-b { font-size: 7.8px; font-family: var(--font-mono, monospace); font-weight: 800; fill: var(--chart-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="title">NVIDIA H100 Speedup vs. System Size (1D, 2D &amp; 3D — Exact FP64, Linear Bars)</div>
+    <div class="subtitle">How many times faster KwantGPU is vs. 1-core stock Kwant across system sizes N · Exact FP64 (max |ΔT| ≤ 1.6×10⁻¹⁰)</div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-3);"></span>Single-Device Sweep</span>
+    <span class="leg-item"><span class="swatch" style="background: var(--chart-2);"></span>Batched Disordered Devices</span>
+  </div>
+
+  <div class="grid3">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">1D Wire (Chain)</span>
+        <span class="panel-tag">O(N)</span>
+      </div>
+      <svg id="b1d" class="chart" viewBox="0 0 225 225"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">2D Strip (→ Quadtree)</span>
+        <span class="panel-tag">O(N^3/2)</span>
+      </div>
+      <svg id="b2d" class="chart" viewBox="0 0 225 225"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">3D Cube (→ cuDSS)</span>
+        <span class="panel-tag">O(N²)</span>
+      </div>
+      <svg id="b3d" class="chart" viewBox="0 0 225 225"></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const ns = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+
+const fmt = v => v >= 1000 ? (v / 1000).toFixed(1) + "k×" : Math.round(v) + "×";
+
+function drawBars(id, rows, yMax, yTicks) {
+  const svg = document.getElementById(id);
+  const W = 225, H = 225;
+  const pad = { l: 34, r: 6, t: 22, b: 36 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+  const baseY = H - pad.b;
+  const sy = v => pad.t + (1 - v / yMax) * ph;
+
+  yTicks.forEach(yv => {
+    const y = sy(yv);
+    svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+    const lbl = yv === 0 ? "0" : (yv >= 1000 ? (yv / 1000) + "k×" : yv + "×");
+    svg.appendChild(el("text", { x: pad.l - 5, y: y + 3, "text-anchor": "end", class: "tick-label" }, lbl));
+  });
+
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+
+  const n = rows.length;
+  const slot = pw / n;
+  const bw = Math.min(13, slot * 0.36);
+  const gap = 2;
+
+  rows.forEach((r, i) => {
+    const cx = pad.l + slot * (i + 0.5);
+    const xS = cx - bw - gap / 2;
+    const xB = cx + gap / 2;
+    const yS = sy(r.s);
+    const yB = sy(r.b);
+
+    svg.appendChild(el("rect", {
+      x: xS.toFixed(1), y: yS.toFixed(1), width: bw.toFixed(1),
+      height: Math.max(2, baseY - yS).toFixed(1), rx: "2", fill: "var(--chart-3)"
+    }));
+    svg.appendChild(el("rect", {
+      x: xB.toFixed(1), y: yB.toFixed(1), width: bw.toFixed(1),
+      height: Math.max(2, baseY - yB).toFixed(1), rx: "2", fill: "var(--chart-2)"
+    }));
+
+    // Stagger labels if bars are close in height
+    const close = Math.abs(yS - yB) < 12;
+    const lblYs = close ? (yS < yB ? yS - 13 : yS - 4) : yS - 4;
+    const lblYb = close ? (yB <= yS ? yB - 13 : yB - 4) : yB - 4;
+
+    svg.appendChild(el("text", { x: (xS + bw / 2).toFixed(1), y: lblYs.toFixed(1), "text-anchor": "middle", class: "sp-s" }, fmt(r.s)));
+    svg.appendChild(el("text", { x: (xB + bw / 2).toFixed(1), y: lblYb.toFixed(1), "text-anchor": "middle", class: "sp-b" }, fmt(r.b)));
+
+    svg.appendChild(el("text", { x: cx.toFixed(1), y: baseY + 13, "text-anchor": "middle", class: "x-label" }, r.lbl));
+    svg.appendChild(el("text", { x: cx.toFixed(1), y: baseY + 23, "text-anchor": "middle", class: "x-sub" }, r.sub));
+  });
+}
+
+drawBars("b1d", [
+  { lbl: "100",  sub: "B=512", s: 638,  b: 4251 },
+  { lbl: "300",  sub: "B=512", s: 892,  b: 5196 },
+  { lbl: "1k",   sub: "B=512", s: 1575, b: 6384 },
+  { lbl: "3k",   sub: "B=512", s: 2539, b: 8021 },
+  { lbl: "10k",  sub: "B=128", s: 3179, b: 6629 }
+], 9200, [0, 2000, 4000, 6000, 8000]);
+
+drawBars("b2d", [
+  { lbl: "3k",   sub: "chain", s: 594, b: 1132 },
+  { lbl: "10k",  sub: "qt",    s: 561, b: 686  },
+  { lbl: "30k",  sub: "qt",    s: 660, b: 536  },
+  { lbl: "65k",  sub: "qt",    s: 596, b: 633  },
+  { lbl: "100k", sub: "qt",    s: 675, b: 709  }
+], 1300, [0, 300, 600, 900, 1200]);
+
+drawBars("b3d", [
+  { lbl: "12³", sub: "1.7k",  s: 106, b: 120 },
+  { lbl: "16³", sub: "4.1k",  s: 94,  b: 156 },
+  { lbl: "20³", sub: "8.0k",  s: 124, b: 202 },
+  { lbl: "24³", sub: "13.8k", s: 153, b: 204 },
+  { lbl: "28³", sub: "22.0k", s: 196, b: 208 },
+  { lbl: "32³", sub: "32.8k", s: 202, b: 291 }
+], 340, [0, 100, 200, 300]);
+</script>
+</body>
+</html>

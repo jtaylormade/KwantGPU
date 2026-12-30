@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .title { font-size: 14.5px; font-weight: 700; }
+  .sub { font-size: 11px; color: var(--muted-foreground); }
+  .step-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .num {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--chart-1);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .stitle { font-size: 12.5px; font-weight: 700; }
+  .cap { font-size: 11px; color: var(--muted-foreground); line-height: 1.35; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  @media (max-width: 580px) {
+    .two-col, .three-col { grid-template-columns: 1fr; }
+  }
+  .mini {
+    background: var(--secondary, rgba(128,128,128,0.08));
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 8px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mini-t { font-size: 11px; font-weight: 700; }
+  .mini-v { font-size: 10px; font-family: var(--font-mono, monospace); color: var(--muted-foreground); }
+  svg { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="title">How KwantGPU Works — In 5 Pictures</div>
+    <div class="sub">No walls of text · just what happens to your device on GPU</div>
+  </div>
+
+  <!-- STEP 1 + STEP 2 -->
+  <div class="two-col">
+    <div class="step-card">
+      <div class="step-head"><span class="num">1</span><span class="stitle">Collapse Infinite Leads → Boundary Blocks Σ</span></div>
+      <svg viewBox="0 0 310 88" style="height:88px;">
+        <!-- Infinite left lead -->
+        <rect x="6" y="24" width="66" height="36" rx="5" fill="var(--chart-1)" fill-opacity="0.14" stroke="var(--chart-1)" stroke-dasharray="3 2" stroke-width="1.4"/>
+        <text x="39" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1)">∞ Lead L</text>
+        <text x="39" y="52" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">doubling ×20</text>
+        <!-- Arrow -->
+        <text x="82" y="46" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">→</text>
+        <!-- Device with red contacts -->
+        <rect x="94" y="18" width="122" height="48" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.6"/>
+        <rect x="94" y="18" width="16" height="48" rx="4" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="102" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1)">Σ</text>
+        <rect x="200" y="18" width="16" height="48" rx="4" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="1.5"/>
+        <text x="208" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1)">Σ</text>
+        <text x="155" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">Device Bulk</text>
+        <text x="155" y="54" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground)">N internal sites</text>
+        <!-- Arrow -->
+        <text x="228" y="46" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">←</text>
+        <!-- Infinite right lead -->
+        <rect x="238" y="24" width="66" height="36" rx="5" fill="var(--chart-1)" fill-opacity="0.14" stroke="var(--chart-1)" stroke-dasharray="3 2" stroke-width="1.4"/>
+        <text x="271" y="40" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1)">∞ Lead R</text>
+        <text x="271" y="52" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">doubling ×20</text>
+      </svg>
+      <div class="cap">20 cyclic doublings = 10⁶ cells = exact self-energy <b>Σ(E)</b>. Computed <b>once</b> per (E, B, µ) and reused across all 50,000 disorder devices.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head"><span class="num" style="background:var(--destructive,#ef4444)">2</span><span class="stitle">Erase Interior Sites (Schur Complement)</span></div>
+      <svg viewBox="0 0 310 88" style="height:88px;">
+        <!-- Before -->
+        <line x1="36" y1="22" x2="72" y2="44" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+        <line x1="36" y1="66" x2="72" y2="44" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+        <line x1="108" y1="44" x2="72" y2="44" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+        <circle cx="36" cy="22" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <circle cx="36" cy="66" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <circle cx="108" cy="44" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <circle cx="72" cy="44" r="11" fill="var(--destructive,#ef4444)" fill-opacity="0.28" stroke="var(--destructive,#ef4444)" stroke-width="1.8" stroke-dasharray="2 2"/>
+        <text x="72" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--destructive,#ef4444)">I</text>
+        <!-- Arrow -->
+        <text x="150" y="42" text-anchor="middle" font-size="9" font-family="monospace" fill="var(--muted-foreground)">LU + GEMM</text>
+        <text x="150" y="55" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted-foreground)">→</text>
+        <!-- After -->
+        <polygon points="196,22 196,66 244,44" fill="var(--chart-2)" fill-opacity="0.14" stroke="var(--chart-2)" stroke-width="2"/>
+        <circle cx="196" cy="22" r="9" fill="var(--chart-2)" fill-opacity="0.3" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <circle cx="196" cy="66" r="9" fill="var(--chart-2)" fill-opacity="0.3" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <circle cx="244" cy="44" r="9" fill="var(--chart-2)" fill-opacity="0.3" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="278" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)">Exact</text>
+        <text x="278" y="53" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground)">I gone!</text>
+      </svg>
+      <div class="cap">Contracting red interior <b>I</b> connects its green neighbors directly. Exact — zero approximation — and frees <b>I</b> from VRAM immediately.</div>
+    </div>
+  </div>
+
+  <!-- STEP 3: 3 Regimes -->
+  <div class="step-card">
+    <div class="step-head"><span class="num" style="background:var(--chart-2)">3</span><span class="stitle">Auto-Pick the Contraction Shape for 1D, 2D, or 3D</span></div>
+    <div class="three-col">
+      <div class="mini">
+        <div class="mini-t" style="color:var(--chart-1)">1D Wire · Chain</div>
+        <svg viewBox="0 0 180 56" style="height:56px;">
+          <line x1="16" y1="16" x2="164" y2="16" stroke="var(--border)" stroke-width="2"/>
+          <circle cx="16" cy="16" r="6" fill="var(--chart-2)"/><circle cx="46" cy="16" r="6" fill="var(--destructive,#ef4444)"/>
+          <circle cx="76" cy="16" r="6" fill="var(--chart-1)"/><circle cx="106" cy="16" r="6" fill="var(--destructive,#ef4444)"/>
+          <circle cx="136" cy="16" r="6" fill="var(--chart-1)"/><circle cx="164" cy="16" r="6" fill="var(--chart-2)"/>
+          <text x="90" y="34" text-anchor="middle" font-size="8.5" fill="var(--muted-foreground)">erase all red at once (log₂ L)</text>
+          <line x1="16" y1="46" x2="164" y2="46" stroke="var(--chart-2)" stroke-width="2.2"/>
+          <circle cx="16" cy="46" r="6" fill="var(--chart-2)"/><circle cx="164" cy="46" r="6" fill="var(--chart-2)"/>
+        </svg>
+        <div class="mini-v">H100: 3,179×–17,464×</div>
+      </div>
+
+      <div class="mini">
+        <div class="mini-t" style="color:var(--chart-2)">2D Any Shape · Quadtree</div>
+        <svg viewBox="0 0 180 56" style="height:56px;">
+          <rect x="10" y="8" width="34" height="40" rx="3" fill="var(--chart-2)" fill-opacity="0.14" stroke="var(--chart-2)" stroke-width="1.6"/>
+          <rect x="48" y="8" width="34" height="40" rx="3" fill="var(--chart-2)" fill-opacity="0.14" stroke="var(--chart-2)" stroke-width="1.6"/>
+          <line x1="46" y1="10" x2="46" y2="46" stroke="var(--destructive,#ef4444)" stroke-width="3" stroke-dasharray="3 2"/>
+          <text x="98" y="32" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">→</text>
+          <rect x="114" y="8" width="56" height="40" rx="4" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)" stroke-width="2"/>
+          <text x="142" y="31" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--chart-2)">rim only</text>
+        </svg>
+        <div class="mini-v">H100: 561×–709× flat to 100k</div>
+      </div>
+
+      <div class="mini">
+        <div class="mini-t" style="color:var(--chart-3)">3D Cube · Batched cuDSS</div>
+        <svg viewBox="0 0 180 56" style="height:56px;">
+          <polygon points="34,18 74,18 90,8 50,8" fill="var(--chart-3)" fill-opacity="0.12" stroke="var(--chart-3)" stroke-width="1.2"/>
+          <polygon points="34,18 74,18 74,48 34,48" fill="var(--chart-3)" fill-opacity="0.14" stroke="var(--chart-3)" stroke-width="1.3"/>
+          <polygon points="74,18 90,8 90,38 74,48" fill="var(--destructive,#ef4444)" fill-opacity="0.35" stroke="var(--destructive,#ef4444)" stroke-width="1.6"/>
+          <polygon points="74,18 114,18 130,8 90,8" fill="var(--chart-3)" fill-opacity="0.08" stroke="var(--chart-3)" stroke-width="1.2"/>
+          <polygon points="74,18 114,18 114,48 74,48" fill="var(--chart-3)" fill-opacity="0.1" stroke="var(--chart-3)" stroke-width="1.3"/>
+          <polygon points="114,18 130,8 130,38 114,48" fill="var(--chart-3)" fill-opacity="0.14" stroke="var(--chart-3)" stroke-width="1.2"/>
+          <text x="155" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-3)">× B</text>
+        </svg>
+        <div class="mini-v">H100: 202×–291× at 32³</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 + STEP 5 -->
+  <div class="two-col">
+    <div class="step-card">
+      <div class="step-head"><span class="num" style="background:var(--chart-3)">4</span><span class="stitle">Stack B Devices into One GPU Batch</span></div>
+      <svg viewBox="0 0 310 74" style="height:74px;">
+        <!-- CPU serial -->
+        <text x="8" y="22" font-size="9.5" font-weight="700" fill="var(--muted-foreground)">CPU:</text>
+        <rect x="44" y="10" width="24" height="16" rx="3" fill="var(--border)"/>
+        <text x="74" y="22" font-size="10" fill="var(--muted-foreground)">→</text>
+        <rect x="84" y="10" width="24" height="16" rx="3" fill="var(--border)"/>
+        <text x="114" y="22" font-size="10" fill="var(--muted-foreground)">→</text>
+        <rect x="124" y="10" width="24" height="16" rx="3" fill="var(--border)"/>
+        <text x="160" y="22" font-size="9" fill="var(--muted-foreground)">1 at a time</text>
+        <!-- GPU batched -->
+        <text x="8" y="54" font-size="9.5" font-weight="700" fill="var(--chart-1)">GPU:</text>
+        <rect x="44" y="38" width="54" height="24" rx="4" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="1.4"/>
+        <rect x="50" y="42" width="54" height="24" rx="4" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="1.4"/>
+        <rect x="56" y="46" width="54" height="24" rx="4" fill="var(--chart-1)" fill-opacity="0.28" stroke="var(--chart-1)" stroke-width="1.6"/>
+        <text x="83" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-1)">B × blocks</text>
+        <text x="126" y="58" font-size="12" fill="var(--chart-1)">→</text>
+        <text x="142" y="54" font-size="9.5" font-weight="700" fill="var(--foreground)">1 Tensor-Core shot</text>
+        <text x="142" y="66" font-size="8.5" fill="var(--muted-foreground)">no Python loops</text>
+      </svg>
+      <div class="cap">Same lattice graph, different energies or disorder → 1 batched GPU call instead of 50,000 Python loops.</div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-head"><span class="num" style="background:var(--chart-4, #a855f7)">5</span><span class="stitle">Tiny Contact Matrix → S-Matrix → T(E)</span></div>
+      <svg viewBox="0 0 310 74" style="height:74px;">
+        <rect x="10" y="16" width="56" height="42" rx="5" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="38" y="35" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)">S_CC</text>
+        <text x="38" y="48" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">tiny rim</text>
+
+        <text x="80" y="41" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">+</text>
+
+        <rect x="94" y="16" width="46" height="42" rx="5" fill="var(--chart-1)" fill-opacity="0.2" stroke="var(--chart-1)" stroke-width="1.6"/>
+        <text x="117" y="41" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-1)">Σ(E)</text>
+
+        <text x="156" y="41" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">→</text>
+
+        <rect x="170" y="16" width="52" height="42" rx="5" fill="var(--chart-4, #a855f7)" fill-opacity="0.2" stroke="var(--chart-4, #a855f7)" stroke-width="1.6"/>
+        <text x="196" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-4, #a855f7)">S(E)</text>
+        <text x="196" y="48" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">|S|²</text>
+
+        <text x="236" y="41" text-anchor="middle" font-size="13" fill="var(--muted-foreground)">→</text>
+
+        <rect x="250" y="16" width="52" height="42" rx="5" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <text x="276" y="36" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-2)">T(E)</text>
+        <text x="276" y="48" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">DLPack</text>
+      </svg>
+      <div class="cap">Solve only the tiny contact block on GPU, sum |S|², return directly to NumPy / PyTorch / JAX with exact FP64 (≤ 10⁻¹¹).</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

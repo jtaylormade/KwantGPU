@@ -1,0 +1,67 @@
+{
+  "case": "rashba",
+  "points": 96,
+  "sites": 576,
+  "orbitals": 2304,
+  "method": "compile",
+  "trial": 1,
+  "setup_s": 0.013452752958983183,
+  "runs": [
+    {
+      "wall_s": 18.933207359048538,
+      "total_s": 18.94666011200752,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "compiled": false,
+      "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch",
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401268
+      ],
+      "max_t": [
+        8.927458799014529
+      ],
+      "max_abs_t": 2.140509991477302e-12,
+      "max_abs_s": 3.3078057109711652e-12
+    },
+    {
+      "wall_s": 17.508220841991715,
+      "total_s": 17.508220841991715,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "compiled": false,
+      "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch",
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401271
+      ],
+      "max_t": [
+        8.927458799014529
+      ],
+      "max_abs_t": 2.140509991477302e-12,
+      "max_abs_s": 3.3075842011490443e-12
+    },
+    {
+      "wall_s": 17.561712768976577,
+      "total_s": 17.561712768976577,
+      "method": "general",
+      "points": 96,
+      "mode_misses": 96,
+      "compiled": false,
+      "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch",
+      "lead_groups": 96,
+      "min_t": [
+        6.916224932401271
+      ],
+      "max_t": [
+        8.927458799014524
+      ],
+      "max_abs_t": 2.140509991477302e-12,
+      "max_abs_s": 3.307460080205865e-12
+    }
+  ],
+  "affine": false,
+  "direct": false
+}

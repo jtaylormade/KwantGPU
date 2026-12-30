@@ -1,0 +1,61 @@
+{
+ "key": "batch-planar_jj-8192-cupy",
+ "valid": true,
+ "samples_ms": [
+  532.1247989777476,
+  531.6630261950195,
+  531.6248750314116,
+  531.3874699641019,
+  531.5831059124321
+ ],
+ "median_ms": 531.6248750314116,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 569.5075830444694,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 531.92358603701,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 532.1247989777476,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 531.6630261950195,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 531.6248750314116,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 531.3874699641019,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 531.5831059124321,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

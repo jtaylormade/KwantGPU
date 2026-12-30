@@ -1,0 +1,3 @@
+include wire_lapack.pyx
+include CITATION.cff CITATION.bib CONTRIBUTING.md
+include docs/README.md docs/installation.md docs/usage.md docs/performance.md docs/benchmarks.md

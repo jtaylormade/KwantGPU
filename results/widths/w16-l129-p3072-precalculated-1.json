@@ -1,0 +1,16 @@
+{
+  "method": "precalculated",
+  "trial": 1,
+  "width": 16,
+  "length": 129,
+  "points": 3072,
+  "setup_s": 0.03539273899514228,
+  "runs": [
+    {
+      "wall_s": 115.60423570196144,
+      "total_s": 115.63962844095659,
+      "lead_groups": 16,
+      "max_abs_error": 0.0
+    }
+  ]
+}

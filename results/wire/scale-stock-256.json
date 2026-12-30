@@ -1,0 +1,19 @@
+{
+  "method": "stock",
+  "width": 256,
+  "length": 512,
+  "energy": 0.37,
+  "points": 2,
+  "bonds_per_gate": 1,
+  "build_s": 1.8681157369865105,
+  "leads_s": 0.5432383399456739,
+  "preparation_s": 9.019859135150909e-07,
+  "sweep_s": 7.026044416008517,
+  "total_s": 9.437399394926615,
+  "modes": 100,
+  "max_unitarity_error": 1.6450601842242364e-10,
+  "transmissions": [
+    16.12757859095144,
+    15.890838380528159
+  ]
+}

@@ -1,0 +1,2308 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T00:09:02Z",
+    "hostname": "gpu-a6-2.zaratan.umd.edu",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "cupy": "13.6.0",
+    "numpy": "1.26.4",
+    "kwant": "1.5.0",
+    "python": "3.12.16",
+    "chain_cap_lifted_for_benchmark": true,
+    "chain_cap_note": "Production cap w<=160; benchmark temporarily lifts the in-memory guard to w<=1024 / 8 GiB for 180x360 and 224x448 so the exact same chain reduction math can be timed.",
+    "chain_baseline_disables_auto_quadtree_route": true,
+    "sweep_energies": {
+      "start": 0.5,
+      "stop": 2.5,
+      "points": 64
+    },
+    "batch_energy": 1.5,
+    "disorder": "uniform(-0.15, 0.15), numpy default_rng(42)",
+    "quadtree": {
+      "leaf_max": 48,
+      "solver": "dense batched cuBLAS zgetrf/getrs + GEMM"
+    },
+    "cpu": "stock kwant.smatrix 1-thread (run.sh pin)"
+  },
+  "records": [
+    {
+      "label": "2D_39x77",
+      "key": "3k",
+      "width": 39,
+      "length": 77,
+      "sites": 3003,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 9.45854396559298,
+        "samples_ms": [
+          209.68351198825985,
+          9.45854396559298,
+          9.417253080755472
+        ],
+        "build_s": 0.016185027081519365,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "leaf_max": 48,
+          "depth": 7,
+          "contacts": 78,
+          "batched_solver": "dense_batched",
+          "build_s": 0.016185027081519365,
+          "fallbacks": 0,
+          "reduce_s": 0.007632856024429202
+        },
+        "depth": 7,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 7.576650939881802,
+        "samples_ms": [
+          7.719755987636745,
+          7.557071978226304,
+          7.576650939881802
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 40.98775994498283,
+        "samples_ms": [
+          42.115543968975544,
+          40.98775994498283,
+          39.88188598304987
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          75.59991802554578,
+          65.12161705177277
+        ],
+        "per_point_ms": 70.36076753865927,
+        "total_ms": 4503.089122474194
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 9.830358749240986e-12,
+        "max_abs_quadtree_vs_chain": 1.4210854715202004e-14,
+        "max_abs_chain_vs_cudss": 9.830358749240986e-12
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.333411156524999,
+        "quadtree_vs_chain": 0.8010377672761393,
+        "quadtree_vs_cpu": 476.0869261542713,
+        "cudss_vs_cpu": 109.8642406542493,
+        "chain_vs_cpu": 594.3376774520436
+      }
+    },
+    {
+      "label": "2D_39x77",
+      "key": "3k",
+      "width": 39,
+      "length": 77,
+      "sites": 3003,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 256,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 21.775492001324892,
+        "samples_ms": [
+          22.5257360143587,
+          21.775492001324892,
+          21.742807002738118
+        ],
+        "build_s": 0.013634069007821381,
+        "stats": {
+          "points": 256,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "devices": 256,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 7,
+          "contacts": 78,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.013634069007821381,
+          "fallbacks": 0,
+          "reduce_s": 0.02000827097799629
+        },
+        "depth": 7,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 15.905329957604408,
+        "samples_ms": [
+          16.047719051130116,
+          15.905329957604408,
+          15.889014001004398
+        ],
+        "stats": {
+          "points": 256,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 256,
+          "param_points": 1,
+          "chunk_samples": 290,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": false,
+          "precision": "float64",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 79.654645989649,
+        "samples_ms": [
+          81.92339004017413,
+          79.654645989649,
+          79.29411006625742
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 70.36076753865927,
+        "total_ms": 18012.356489896774
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 2.7077007302978018e-11,
+        "max_abs_quadtree_vs_chain": 1.156408302449563e-12,
+        "max_abs_chain_vs_cudss": 2.710365265556902e-11
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.6579952354143157,
+        "quadtree_vs_chain": 0.7304234483719898,
+        "quadtree_vs_cpu": 827.1848226805091,
+        "cudss_vs_cpu": 226.1306451884483,
+        "chain_vs_cpu": 1132.4729847106998
+      }
+    },
+    {
+      "label": "2D_39x77",
+      "key": "3k",
+      "width": 39,
+      "length": 77,
+      "sites": 3003,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 8.631250006146729,
+        "samples_ms": [
+          180.68127799779177,
+          8.544407901354134,
+          8.631250006146729
+        ],
+        "build_s": 0.014153938041999936,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "leaf_max": 48,
+          "depth": 7,
+          "contacts": 78,
+          "batched_solver": "dense_batched",
+          "build_s": 0.014153938041999936,
+          "fallbacks": 0,
+          "reduce_s": 0.0068169389851391315
+        },
+        "depth": 7,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 3.977851942181587,
+        "samples_ms": [
+          4.005955997854471,
+          3.935753949917853,
+          3.977851942181587
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 37.00128092896193,
+        "samples_ms": [
+          37.00128092896193,
+          36.50955599732697,
+          37.2913460014388
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          75.59991802554578,
+          65.12161705177277
+        ],
+        "per_point_ms": 70.36076753865927,
+        "total_ms": 4503.089122474194
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.0050334930419921875,
+        "max_abs_quadtree_vs_chain": 0.0050754547119140625,
+        "max_abs_chain_vs_cudss": 0.001628875732421875
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.286897135711691,
+        "quadtree_vs_chain": 0.4608662637913126,
+        "quadtree_vs_cpu": 521.7192317760843,
+        "cudss_vs_cpu": 121.70089816943339,
+        "chain_vs_cpu": 1132.0404047025813
+      }
+    },
+    {
+      "label": "2D_39x77",
+      "key": "3k",
+      "width": 39,
+      "length": 77,
+      "sites": 3003,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 256,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 14.669104013592005,
+        "samples_ms": [
+          15.768976998515427,
+          14.669104013592005,
+          14.655661070719361
+        ],
+        "build_s": 0.013537805993109941,
+        "stats": {
+          "points": 256,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "devices": 256,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 7,
+          "contacts": 78,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.013537805993109941,
+          "fallbacks": 0,
+          "reduce_s": 0.012896567932330072
+        },
+        "depth": 7,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 7.62829405721277,
+        "samples_ms": [
+          7.6674779411405325,
+          7.609289023093879,
+          7.62829405721277
+        ],
+        "stats": {
+          "points": 256,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 256,
+          "param_points": 1,
+          "chunk_samples": 580,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": false,
+          "precision": "float32",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 57.13663692586124,
+        "samples_ms": [
+          57.891762000508606,
+          57.13663692586124,
+          56.85927206650376
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 70.36076753865927,
+        "total_ms": 18012.356489896774
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.005741119384765625,
+        "max_abs_quadtree_vs_chain": 0.0006685256958007812,
+        "max_abs_chain_vs_cudss": 0.005734443664550781
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.895032503206736,
+        "quadtree_vs_chain": 0.5200245393409573,
+        "quadtree_vs_cpu": 1227.9111575735642,
+        "cudss_vs_cpu": 315.2505547932242,
+        "chain_vs_cpu": 2361.25618058281
+      }
+    },
+    {
+      "label": "2D_71x141",
+      "key": "10k",
+      "width": 71,
+      "length": 141,
+      "sites": 10011,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 24.115234962664545,
+        "samples_ms": [
+          24.216906051151454,
+          24.09581607207656,
+          24.115234962664545
+        ],
+        "build_s": 0.03786913491785526,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "leaf_max": 48,
+          "depth": 8,
+          "contacts": 142,
+          "batched_solver": "dense_batched",
+          "build_s": 0.03786913491785526,
+          "fallbacks": 0,
+          "reduce_s": 0.021482158917933702
+        },
+        "depth": 8,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 26.095431996509433,
+        "samples_ms": [
+          26.24397596810013,
+          26.095431996509433,
+          26.050630025565624
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 138.79671704489738,
+        "samples_ms": [
+          138.08743190020323,
+          138.79671704489738,
+          139.582809060812
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          183.9207779848948,
+          238.65170706994832
+        ],
+        "per_point_ms": 211.28624252742156,
+        "total_ms": 13522.31952175498
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 3.090860900556436e-12,
+        "max_abs_quadtree_vs_chain": 2.842170943040401e-14,
+        "max_abs_chain_vs_cudss": 3.105071755271638e-12
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 5.755561463936963,
+        "quadtree_vs_chain": 1.0821139431944433,
+        "quadtree_vs_cpu": 560.7376226145163,
+        "cudss_vs_cpu": 97.42535565434763,
+        "chain_vs_cpu": 518.187226161412
+      }
+    },
+    {
+      "label": "2D_71x141",
+      "key": "10k",
+      "width": 71,
+      "length": 141,
+      "sites": 10011,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 128,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 39.44790398236364,
+        "samples_ms": [
+          39.44790398236364,
+          39.40230596344918,
+          39.78216997347772
+        ],
+        "build_s": 0.03818119107745588,
+        "stats": {
+          "points": 128,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "devices": 128,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 8,
+          "contacts": 142,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.03818119107745588,
+          "fallbacks": 0,
+          "reduce_s": 0.036486244993284345
+        },
+        "depth": 8,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 69.58128907717764,
+        "samples_ms": [
+          69.78738901671022,
+          69.58128907717764,
+          69.54278901685029
+        ],
+        "stats": {
+          "points": 128,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 128,
+          "param_points": 1,
+          "chunk_samples": 47,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float64",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 155.5252829566598,
+        "samples_ms": [
+          160.45503690838814,
+          155.51345993299037,
+          155.5252829566598
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 211.28624252742156,
+        "total_ms": 27044.63904350996
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 4.3357317736081313e-11,
+        "max_abs_quadtree_vs_chain": 2.920330643974012e-11,
+        "max_abs_chain_vs_cudss": 3.874589538099826e-11
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.9425487099692798,
+        "quadtree_vs_chain": 1.7638779770982516,
+        "quadtree_vs_cpu": 685.5786065490595,
+        "cudss_vs_cpu": 173.8922349432181,
+        "chain_vs_cpu": 388.67689004026346
+      }
+    },
+    {
+      "label": "2D_71x141",
+      "key": "10k",
+      "width": 71,
+      "length": 141,
+      "sites": 10011,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 16.74250396899879,
+        "samples_ms": [
+          16.76149503327906,
+          16.69976906850934,
+          16.74250396899879
+        ],
+        "build_s": 0.03805933694820851,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "leaf_max": 48,
+          "depth": 8,
+          "contacts": 142,
+          "batched_solver": "dense_batched",
+          "build_s": 0.03805933694820851,
+          "fallbacks": 0,
+          "reduce_s": 0.014671458979137242
+        },
+        "depth": 8,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 13.239065068773925,
+        "samples_ms": [
+          13.307321001775563,
+          13.239065068773925,
+          13.213812024332583
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 119.49441896285862,
+        "samples_ms": [
+          119.49441896285862,
+          119.63507800828665,
+          119.08133502583951
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          183.9207779848948,
+          238.65170706994832
+        ],
+        "per_point_ms": 211.28624252742156,
+        "total_ms": 13522.31952175498
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.00270843505859375,
+        "max_abs_quadtree_vs_chain": 0.002216339111328125,
+        "max_abs_chain_vs_cudss": 0.002716064453125
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 7.137189227138314,
+        "quadtree_vs_chain": 0.7907458223266963,
+        "quadtree_vs_cpu": 807.6641072801025,
+        "cudss_vs_cpu": 113.16277060569666,
+        "chain_vs_cpu": 1021.3953516739749
+      }
+    },
+    {
+      "label": "2D_71x141",
+      "key": "10k",
+      "width": 71,
+      "length": 141,
+      "sites": 10011,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 128,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 25.524945929646492,
+        "samples_ms": [
+          25.536888046190143,
+          25.524945929646492,
+          25.50462505314499
+        ],
+        "build_s": 0.038982723955996335,
+        "stats": {
+          "points": 128,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "devices": 128,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 8,
+          "contacts": 142,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.038982723955996335,
+          "fallbacks": 0,
+          "reduce_s": 0.023383707972243428
+        },
+        "depth": 8,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 39.7854590555653,
+        "samples_ms": [
+          39.867779007181525,
+          39.7854590555653,
+          39.71712803468108
+        ],
+        "stats": {
+          "points": 128,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 128,
+          "param_points": 1,
+          "chunk_samples": 95,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float32",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 105.68441997747868,
+        "samples_ms": [
+          106.13490000832826,
+          105.34126800484955,
+          105.68441997747868
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 211.28624252742156,
+        "total_ms": 27044.63904350996
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.013448715209960938,
+        "max_abs_quadtree_vs_chain": 0.036220550537109375,
+        "max_abs_chain_vs_cudss": 0.03586006164550781
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.140436585792304,
+        "quadtree_vs_chain": 1.5586892589400407,
+        "quadtree_vs_cpu": 1059.5375644693684,
+        "cudss_vs_cpu": 255.89996187965232,
+        "chain_vs_cpu": 679.7618950616804
+      }
+    },
+    {
+      "label": "2D_122x246",
+      "key": "30k",
+      "width": 122,
+      "length": 246,
+      "sites": 30012,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 81.5487529616803,
+        "samples_ms": [
+          81.56929700635374,
+          81.5487529616803,
+          81.52519597206265
+        ],
+        "build_s": 0.1431442389730364,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "leaf_max": 48,
+          "depth": 10,
+          "contacts": 244,
+          "batched_solver": "dense_batched",
+          "build_s": 0.1431442389730364,
+          "fallbacks": 0,
+          "reduce_s": 0.07621783099602908
+        },
+        "depth": 10,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 188.05259198416024,
+        "samples_ms": [
+          188.05259198416024,
+          188.00653400830925,
+          188.98570502642542
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 493.72603406663984,
+        "samples_ms": [
+          493.72603406663984,
+          486.79198895115405,
+          504.85004496295005
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          702.9141309903935,
+          979.4419429963455
+        ],
+        "per_point_ms": 841.1780369933695,
+        "total_ms": 53835.394367575645
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 1.2022383089060895e-11,
+        "max_abs_quadtree_vs_chain": 1.0516032489249483e-12,
+        "max_abs_chain_vs_cudss": 1.2008172234345693e-11
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 6.054366451178492,
+        "quadtree_vs_chain": 2.306014318484135,
+        "quadtree_vs_cpu": 660.1620798894726,
+        "cudss_vs_cpu": 109.03900271199656,
+        "chain_vs_cpu": 286.27839584423396
+      }
+    },
+    {
+      "label": "2D_122x246",
+      "key": "30k",
+      "width": 122,
+      "length": 246,
+      "sites": 30012,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 50.258285948075354,
+        "samples_ms": [
+          50.33372400794178,
+          50.258285948075354,
+          50.25191500317305
+        ],
+        "build_s": 0.14414108800701797,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 10,
+          "contacts": 244,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.14414108800701797,
+          "fallbacks": 0,
+          "reduce_s": 0.04598935600370169
+        },
+        "depth": 10,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 142.19582302030176,
+        "samples_ms": [
+          142.33546901959926,
+          142.19582302030176,
+          141.8240750208497
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 9,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float64",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 153.4033219795674,
+        "samples_ms": [
+          153.72731897514313,
+          153.32687506452203,
+          153.4033219795674
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 841.1780369933695,
+        "total_ms": 26917.697183787823
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 9.540457313050865e-11,
+        "max_abs_quadtree_vs_chain": 1.9596768652263563e-11,
+        "max_abs_chain_vs_cudss": 9.767830988494097e-11
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.052299120150197,
+        "quadtree_vs_chain": 2.8293010861375616,
+        "quadtree_vs_cpu": 535.5872504605112,
+        "cudss_vs_cpu": 175.47010609961322,
+        "chain_vs_cpu": 189.30019611015365
+      }
+    },
+    {
+      "label": "2D_122x246",
+      "key": "30k",
+      "width": 122,
+      "length": 246,
+      "sites": 30012,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 54.81769400648773,
+        "samples_ms": [
+          54.8897460103035,
+          54.81769400648773,
+          54.813478025607765
+        ],
+        "build_s": 0.15827534697018564,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "leaf_max": 48,
+          "depth": 10,
+          "contacts": 244,
+          "batched_solver": "dense_batched",
+          "build_s": 0.15827534697018564,
+          "fallbacks": 0,
+          "reduce_s": 0.05046924005728215
+        },
+        "depth": 10,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 90.24230507202446,
+        "samples_ms": [
+          90.37858597002923,
+          90.11663997080177,
+          90.24230507202446
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 64,
+          "compiled_leads": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 411.7009040201083,
+        "samples_ms": [
+          410.2069470100105,
+          412.77441603597254,
+          411.7009040201083
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          702.9141309903935,
+          979.4419429963455
+        ],
+        "per_point_ms": 841.1780369933695,
+        "total_ms": 53835.394367575645
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.038845062255859375,
+        "max_abs_quadtree_vs_chain": 0.00518798828125,
+        "max_abs_chain_vs_cudss": 0.04154205322265625
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 7.510365247603868,
+        "quadtree_vs_chain": 1.6462258529398226,
+        "quadtree_vs_cpu": 982.0806099797663,
+        "cudss_vs_cpu": 130.76336204728426,
+        "chain_vs_cpu": 596.5649295483795
+      }
+    },
+    {
+      "label": "2D_122x246",
+      "key": "30k",
+      "width": 122,
+      "length": 246,
+      "sites": 30012,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 3,
+      "quadtree": {
+        "median_ms": 34.67934008222073,
+        "samples_ms": [
+          34.74483790341765,
+          34.67934008222073,
+          34.67803599778563
+        ],
+        "build_s": 0.18047409795690328,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 10,
+          "contacts": 244,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.18047409795690328,
+          "fallbacks": 0,
+          "reduce_s": 0.03140297799836844
+        },
+        "depth": 10,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 68.08903091587126,
+        "samples_ms": [
+          68.08903091587126,
+          68.08942602947354,
+          68.0367189925164
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 18,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float32",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 113.20147104561329,
+        "samples_ms": [
+          114.94407092686743,
+          113.20147104561329,
+          113.07007202412933
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 841.1780369933695,
+        "total_ms": 26917.697183787823
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.037952423095703125,
+        "max_abs_quadtree_vs_chain": 0.00951385498046875,
+        "max_abs_chain_vs_cudss": 0.038188934326171875
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.264233713133687,
+        "quadtree_vs_chain": 1.9633888867100697,
+        "quadtree_vs_cpu": 776.1882757852097,
+        "cudss_vs_cpu": 237.78575432947892,
+        "chain_vs_cpu": 395.3308898910092
+      }
+    },
+    {
+      "label": "2D_180x360",
+      "key": "65k",
+      "width": 180,
+      "length": 360,
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 260.0615690462291,
+        "samples_ms": [
+          261.28923799842596,
+          258.8339000940323
+        ],
+        "build_s": 0.3335340820485726,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 0,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "leaf_max": 48,
+          "depth": 11,
+          "contacts": 360,
+          "batched_solver": "dense_batched",
+          "build_s": 0.3335340820485726,
+          "fallbacks": 0,
+          "reduce_s": 0.1938843260286376
+        },
+        "depth": 11,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 1193.7734184321016,
+        "samples_ms": [
+          1194.6181629318744,
+          1192.9286739323288
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 1236.6916544851847,
+        "samples_ms": [
+          1230.9672510018572,
+          1242.4160579685122
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          1950.077516026795,
+          2894.6735000936314
+        ],
+        "per_point_ms": 2422.375508060213,
+        "total_ms": 155032.03251585364
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 2.5728752461873228e-11,
+        "max_abs_quadtree_vs_chain": 1.2789769243681803e-13,
+        "max_abs_chain_vs_cudss": 2.573585788923083e-11
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.755380270221117,
+        "quadtree_vs_chain": 4.590349211574178,
+        "quadtree_vs_cpu": 596.1358807625082,
+        "cudss_vs_cpu": 125.36029652467498,
+        "chain_vs_cpu": 129.86721778364964
+      }
+    },
+    {
+      "label": "2D_180x360",
+      "key": "65k",
+      "width": 180,
+      "length": 360,
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 122.48039251426235,
+        "samples_ms": [
+          122.53895599860698,
+          122.42182902991772
+        ],
+        "build_s": 0.32338569301646203,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 11,
+          "contacts": 360,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.32338569301646203,
+          "fallbacks": 0,
+          "reduce_s": 0.11540907307062298
+        },
+        "depth": 11,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 823.1061300029978,
+        "samples_ms": [
+          823.0350950034335,
+          823.1771650025621
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 2,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float64",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 368.6486579827033,
+        "samples_ms": [
+          368.6073509743437,
+          368.6899649910629
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 2422.375508060213,
+        "total_ms": 77516.01625792682
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 1.5076295767357806e-10,
+        "max_abs_quadtree_vs_chain": 1.687769568547992e-07,
+        "max_abs_chain_vs_cudss": 1.687956938667412e-07
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 3.0098585611552124,
+        "quadtree_vs_chain": 6.720309374475187,
+        "quadtree_vs_cpu": 632.885106478577,
+        "cudss_vs_cpu": 210.27071326423712,
+        "chain_vs_cpu": 94.17499570516442
+      }
+    },
+    {
+      "label": "2D_180x360",
+      "key": "65k",
+      "width": 180,
+      "length": 360,
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 197.01868848642334,
+        "samples_ms": [
+          197.1148899756372,
+          196.9224869972095
+        ],
+        "build_s": 0.3228715219302103,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 64,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "leaf_max": 48,
+          "depth": 11,
+          "contacts": 360,
+          "batched_solver": "dense_batched",
+          "build_s": 0.3228715219302103,
+          "fallbacks": 0,
+          "reduce_s": 0.12632524606306106
+        },
+        "depth": 11,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 593.4080265578814,
+        "samples_ms": [
+          594.5874201133847,
+          592.228633002378
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 1034.7422634949908,
+        "samples_ms": [
+          1022.8281759191304,
+          1046.656351070851
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          1950.077516026795,
+          2894.6735000936314
+        ],
+        "per_point_ms": 2422.375508060213,
+        "total_ms": 155032.03251585364
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.0128326416015625,
+        "max_abs_quadtree_vs_chain": 1.7733230590820312,
+        "max_abs_chain_vs_cudss": 1.77362060546875
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 5.252000566262502,
+        "quadtree_vs_chain": 3.0119377563452487,
+        "quadtree_vs_cpu": 786.8899834166593,
+        "cudss_vs_cpu": 149.82671336165458,
+        "chain_vs_cpu": 261.25705345634
+      }
+    },
+    {
+      "label": "2D_180x360",
+      "key": "65k",
+      "width": 180,
+      "length": 360,
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 113.40171546908095,
+        "samples_ms": [
+          114.11131895147264,
+          112.69211198668927
+        ],
+        "build_s": 0.3270204529399052,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 11,
+          "contacts": 360,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.3270204529399052,
+          "fallbacks": 0,
+          "reduce_s": 0.07673137402161956
+        },
+        "depth": 11,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 368.20821301080287,
+        "samples_ms": [
+          368.28053498174995,
+          368.1358910398558
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 5,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float32",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 282.0276600541547,
+        "samples_ms": [
+          282.2295940713957,
+          281.8257260369137
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 2422.375508060213,
+        "total_ms": 77516.01625792682
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.7803764343261719,
+        "max_abs_quadtree_vs_chain": 6.5292510986328125,
+        "max_abs_chain_vs_cudss": 6.527492523193359
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 2.4869787805904022,
+        "quadtree_vs_chain": 3.2469368870455497,
+        "quadtree_vs_cpu": 683.5524130943294,
+        "cudss_vs_cpu": 274.85253128378355,
+        "chain_vs_cpu": 210.5222358406562
+      }
+    },
+    {
+      "label": "2D_224x448",
+      "key": "100k",
+      "width": 224,
+      "length": 448,
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float64",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 416.9730800203979,
+        "samples_ms": [
+          417.4490530276671,
+          416.4971070131287
+        ],
+        "build_s": 0.6196952849859372,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 0,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "leaf_max": 48,
+          "depth": 12,
+          "contacts": 448,
+          "batched_solver": "dense_batched",
+          "build_s": 0.6196952849859372,
+          "fallbacks": 0,
+          "reduce_s": 0.31733288906980306
+        },
+        "depth": 12,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 3079.8025489784777,
+        "samples_ms": [
+          3080.1239530555904,
+          3079.481144901365
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float64"
+        }
+      },
+      "cudss": {
+        "median_ms": 2477.94774902286,
+        "samples_ms": [
+          2490.7232290133834,
+          2465.1722690323368
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          3426.2466330546886,
+          5369.1492300713435
+        ],
+        "per_point_ms": 4397.697931563016,
+        "total_ms": 281452.667620033
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 1.5988632640073774e-10,
+        "max_abs_quadtree_vs_chain": 1.6484591469634324e-12,
+        "max_abs_chain_vs_cudss": 1.5990053725545295e-10
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 5.942704380104446,
+        "quadtree_vs_chain": 7.386094442422558,
+        "quadtree_vs_cpu": 674.9900199942515,
+        "cudss_vs_cpu": 113.58297112238121,
+        "chain_vs_cpu": 91.38659480406835
+      }
+    },
+    {
+      "label": "2D_224x448",
+      "key": "100k",
+      "width": 224,
+      "length": 448,
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 198.49167653592303,
+        "samples_ms": [
+          198.47941305488348,
+          198.5039400169626
+        ],
+        "build_s": 0.586016564979218,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float64",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 12,
+          "contacts": 448,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.586016564979218,
+          "fallbacks": 0,
+          "reduce_s": 0.18828917003702372
+        },
+        "depth": 12,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 2237.4444545130245,
+        "samples_ms": [
+          2236.544920015149,
+          2238.3439890109003
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 1,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float64",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 823.7756545422599,
+        "samples_ms": [
+          1010.0346100516617,
+          637.516699032858
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float64"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 4397.697931563016,
+        "total_ms": 140726.3338100165
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 6.821920806032722e-11,
+        "max_abs_quadtree_vs_chain": 1.2778400559909642e-10,
+        "max_abs_chain_vs_cudss": 1.5318590840252e-10
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.150177321884693,
+        "quadtree_vs_chain": 11.272233141262685,
+        "quadtree_vs_cpu": 708.978513688698,
+        "cudss_vs_cpu": 170.83089677882344,
+        "chain_vs_cpu": 62.896012245651626
+      }
+    },
+    {
+      "label": "2D_224x448",
+      "key": "100k",
+      "width": 224,
+      "length": 448,
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float32",
+      "n_points": 64,
+      "batch_size": null,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 371.10522494185716,
+        "samples_ms": [
+          371.7656099470332,
+          370.4448399366811
+        ],
+        "build_s": 0.6192704769782722,
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "quadtree",
+          "reused_lead_groups": 0,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "leaf_max": 48,
+          "depth": 12,
+          "contacts": 448,
+          "batched_solver": "dense_batched",
+          "build_s": 0.6192704769782722,
+          "fallbacks": 0,
+          "reduce_s": 0.21001334907487035
+        },
+        "depth": 12,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 1709.9201914388686,
+        "samples_ms": [
+          1710.7070989441127,
+          1709.1332839336246
+        ],
+        "stats": {
+          "points": 64,
+          "lead_groups": 64,
+          "lead_fallbacks": 0,
+          "blocks": 128,
+          "unique_blocks": 64,
+          "spectral_blocks": 64,
+          "reduction": "chain",
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda",
+          "precision": "float32"
+        }
+      },
+      "cudss": {
+        "median_ms": 1783.1141049973667,
+        "samples_ms": [
+          1780.5487150326371,
+          1785.6794949620962
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "probe_energies": [
+          0.5,
+          1.5158730158730158
+        ],
+        "probe_ms": [
+          3426.2466330546886,
+          5369.1492300713435
+        ],
+        "per_point_ms": 4397.697931563016,
+        "total_ms": 281452.667620033
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 1.916534423828125,
+        "max_abs_quadtree_vs_chain": 1.9017791748046875,
+        "max_abs_chain_vs_cudss": 0.058441162109375
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 4.804874696325647,
+        "quadtree_vs_chain": 4.607642459646776,
+        "quadtree_vs_cpu": 758.4174210000131,
+        "cudss_vs_cpu": 157.84332972928206,
+        "chain_vs_cpu": 164.59988543862707
+      }
+    },
+    {
+      "label": "2D_224x448",
+      "key": "100k",
+      "width": 224,
+      "length": 448,
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 32,
+      "energy": 1.5,
+      "repeats": 2,
+      "quadtree": {
+        "median_ms": 171.00181197747588,
+        "samples_ms": [
+          171.25313193537295,
+          170.75049201957881
+        ],
+        "build_s": 0.5810298140859231,
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 2,
+          "unique_blocks": 1,
+          "spectral_blocks": 1,
+          "reduction": "quadtree",
+          "reused_lead_groups": 1,
+          "method": "quadtree",
+          "backend": "cuda",
+          "precision": "float32",
+          "devices": 32,
+          "param_points": 1,
+          "leaf_max": 48,
+          "depth": 12,
+          "contacts": 448,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "batched_solver": "dense_batched",
+          "build_s": 0.5810298140859231,
+          "fallbacks": 0,
+          "reduce_s": 0.12795816897414625
+        },
+        "depth": 12,
+        "leaf_max": 48
+      },
+      "chain": {
+        "median_ms": 1064.4988244748674,
+        "samples_ms": [
+          1064.8874609032646,
+          1064.1101880464703
+        ],
+        "stats": {
+          "points": 32,
+          "lead_groups": 1,
+          "lead_fallbacks": 0,
+          "blocks": 0,
+          "unique_blocks": 0,
+          "spectral_blocks": 0,
+          "reduction": "chain",
+          "reused_lead_groups": 1,
+          "compiled_leads": 0,
+          "devices": 32,
+          "param_points": 1,
+          "chunk_samples": 2,
+          "delta_mode": "scalar_site",
+          "hermitian_shortcut": true,
+          "precision": "float32",
+          "fp32_fp64_retries": 0,
+          "method": "surface",
+          "compiled": true,
+          "coefficient_count": 0,
+          "backend": "cuda"
+        }
+      },
+      "cudss": {
+        "median_ms": 476.12113098148257,
+        "samples_ms": [
+          476.43824096303433,
+          475.8040209999308
+        ],
+        "stats": {
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "precision": "float32"
+        }
+      },
+      "base_kwant_cpu": {
+        "per_device_ms": 4397.697931563016,
+        "total_ms": 140726.3338100165
+      },
+      "accuracy": {
+        "max_abs_quadtree_vs_cudss": 0.15847015380859375,
+        "max_abs_quadtree_vs_chain": 0.17724990844726562,
+        "max_abs_chain_vs_cudss": 0.11634063720703125
+      },
+      "speedups": {
+        "quadtree_vs_cudss": 2.7843045958144383,
+        "quadtree_vs_chain": 6.225073361299129,
+        "quadtree_vs_cpu": 822.9522961344572,
+        "cudss_vs_cpu": 295.56834312293876,
+        "chain_vs_cpu": 132.1996141042606
+      }
+    }
+  ],
+  "vram_records": [
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float64",
+      "method": "quadtree",
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 876.1731020640582,
+      "peak_used_mb": 16047.0,
+      "baseline_used_mb": 969.0,
+      "peak_incremental_mb": 15078.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float64",
+      "method": "cudss",
+      "note": "includes solver session cache + workspace",
+      "call_ms": 20255.35916595254,
+      "peak_used_mb": 20347.0,
+      "baseline_used_mb": 1097.0,
+      "peak_incremental_mb": 19250.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "method": "quadtree",
+      "batch_size": 32,
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 834.5008470350876,
+      "peak_used_mb": 27561.0,
+      "baseline_used_mb": 20047.0,
+      "peak_incremental_mb": 7514.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "method": "cudss",
+      "batch_size": 32,
+      "note": "includes solver session cache + workspace",
+      "call_ms": 919.2895549349487,
+      "peak_used_mb": 8813.0,
+      "baseline_used_mb": 1053.0,
+      "peak_incremental_mb": 7760.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float32",
+      "method": "quadtree",
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 848.5402639489621,
+      "peak_used_mb": 16297.0,
+      "baseline_used_mb": 8739.0,
+      "peak_incremental_mb": 7558.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "sweep64",
+      "precision": "float32",
+      "method": "cudss",
+      "note": "includes solver session cache + workspace",
+      "call_ms": 20026.50274510961,
+      "peak_used_mb": 11929.0,
+      "baseline_used_mb": 1131.0,
+      "peak_incremental_mb": 10798.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "method": "quadtree",
+      "batch_size": 32,
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 810.5151399504393,
+      "peak_used_mb": 15403.0,
+      "baseline_used_mb": 11749.0,
+      "peak_incremental_mb": 3654.0
+    },
+    {
+      "label": "2D_180x360",
+      "sites": 64800,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "method": "cudss",
+      "batch_size": 32,
+      "note": "includes solver session cache + workspace",
+      "call_ms": 797.6796299917623,
+      "peak_used_mb": 5533.0,
+      "baseline_used_mb": 1067.0,
+      "peak_incremental_mb": 4466.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float64",
+      "method": "quadtree",
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 1486.8310480378568,
+      "peak_used_mb": 26187.0,
+      "baseline_used_mb": 5437.0,
+      "peak_incremental_mb": 20750.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float64",
+      "method": "cudss",
+      "note": "includes solver session cache + workspace",
+      "call_ms": 31674.86290296074,
+      "peak_used_mb": 35671.0,
+      "baseline_used_mb": 1231.0,
+      "peak_incremental_mb": 34440.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "method": "quadtree",
+      "batch_size": 32,
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 1380.2734860219061,
+      "peak_used_mb": 45485.0,
+      "baseline_used_mb": 35331.0,
+      "peak_incremental_mb": 10154.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "method": "cudss",
+      "batch_size": 32,
+      "note": "includes solver session cache + workspace",
+      "call_ms": 1490.651756990701,
+      "peak_used_mb": 14915.0,
+      "baseline_used_mb": 1231.0,
+      "peak_incremental_mb": 13684.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float32",
+      "method": "quadtree",
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 1429.0094969328493,
+      "peak_used_mb": 25101.0,
+      "baseline_used_mb": 14801.0,
+      "peak_incremental_mb": 10300.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "sweep64",
+      "precision": "float32",
+      "method": "cudss",
+      "note": "includes solver session cache + workspace",
+      "call_ms": 31268.244931008667,
+      "peak_used_mb": 19915.0,
+      "baseline_used_mb": 1133.0,
+      "peak_incremental_mb": 18782.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "method": "quadtree",
+      "batch_size": 32,
+      "note": "includes lazy plan GPU maps + lead cache",
+      "call_ms": 1368.0003830231726,
+      "peak_used_mb": 24621.0,
+      "baseline_used_mb": 19539.0,
+      "peak_incremental_mb": 5082.0
+    },
+    {
+      "label": "2D_224x448",
+      "sites": 100352,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "method": "cudss",
+      "batch_size": 32,
+      "note": "includes solver session cache + workspace",
+      "call_ms": 1313.1065039196983,
+      "peak_used_mb": 8737.0,
+      "baseline_used_mb": 1133.0,
+      "peak_incremental_mb": 7604.0
+    }
+  ]
+}

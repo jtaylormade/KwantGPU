@@ -1,0 +1,163 @@
+=== KwantGPU Paper Suite: mode=full backend=cuda out=results/paper-a100 ===
+[qpc] size=medium sites=2048 orbitals=2048 leads=2 points=24
+  stock 1-core: 1.193 s
+  stock 12-core: 0.473 s (max |ΔT|=4.87e-13)
+  scan fp64 (cuda, chain): cold=0.447s cached=6.51ms fresh=10.41ms max|ΔT|=4.79e-13
+  scan fp32 (cuda, chain): cold=0.227s cached=7.87ms fresh=11.78ms max|ΔT|=1.44e-04
+[rtd] size=medium sites=320 orbitals=320 leads=2 points=48
+  stock 1-core: 0.844 s
+  stock 12-core: 0.360 s (max |ΔT|=4.66e-14)
+  scan fp64 (cuda, chain): cold=0.047s cached=3.64ms fresh=7.41ms max|ΔT|=3.33e-14
+  scan fp32 (cuda, chain): cold=0.031s cached=6.87ms fresh=10.73ms max|ΔT|=3.93e-06
+[ab_ring] size=medium sites=420 orbitals=420 leads=2 points=32
+  stock 1-core: 0.533 s
+  stock 12-core: 0.299 s (max |ΔT|=9.99e-15)
+  scan fp64 (cuda, chain): cold=0.212s cached=5.47ms fresh=8.34ms max|ΔT|=5.05e-14
+  scan fp32 (cuda, chain): cold=0.175s cached=9.08ms fresh=11.89ms max|ΔT|=5.11e-06
+[graphene] size=medium sites=610 orbitals=610 leads=2 points=32
+  stock 1-core: 0.819 s
+  stock 12-core: 0.369 s (max |ΔT|=1.94e-13)
+  scan fp64 (cuda, chain): cold=0.094s cached=3.67ms fresh=18.00ms max|ΔT|=4.45e-13
+  scan fp32 (cuda, chain): cold=0.076s cached=7.51ms fresh=22.24ms max|ΔT|=1.10e-04
+[hall6] size=medium sites=1440 orbitals=1440 leads=6 points=24
+  stock 1-core: 1.638 s
+  stock 12-core: 0.538 s (max |ΔT|=2.76e-13)
+  scan fp64 (cuda, chain): cold=0.557s cached=42.87ms fresh=128.46ms max|ΔT|=6.96e-10
+  scan fp32 (cuda, chain): cold=0.482s cached=44.88ms fresh=130.99ms max|ΔT|=4.54e-04
+[rashba_spin] size=medium sites=384 orbitals=768 leads=2 points=32
+  stock 1-core: 1.467 s
+  stock 12-core: 0.489 s (max |ΔT|=1.99e-12)
+  scan fp64 (cuda, chain): cold=0.201s cached=5.38ms fresh=9.55ms max|ΔT|=1.97e-12
+  scan fp32 (cuda, chain): cold=0.200s cached=7.23ms fresh=11.64ms max|ΔT|=2.48e-04
+[majorana_1d] size=medium sites=120 orbitals=480 leads=2 points=48
+  stock 1-core: 1.436 s
+  stock 12-core: 0.452 s (max |ΔT|=1.15e-13)
+  scan fp64 (cuda, chain): cold=0.172s cached=12.33ms fresh=12.47ms max|ΔT|=1.59e-12
+  scan fp32 (cuda, chain): cold=0.141s cached=10.46ms fresh=10.45ms max|ΔT|=8.62e-04
+[planar_jj] size=medium sites=264 orbitals=1056 leads=2 points=24
+  stock 1-core: 1.631 s
+  stock 12-core: 0.515 s (max |ΔT|=4.48e-13)
+  scan fp64 (cuda, chain): cold=0.243s cached=14.91ms fresh=38.04ms max|ΔT|=1.84e-09
+  scan fp32 (cuda, chain): cold=0.222s cached=13.61ms fresh=36.41ms max|ΔT|=7.79e-04
+[majorana_3d] size=medium sites=180 orbitals=720 leads=2 points=16
+  stock 1-core: 0.755 s
+  stock 12-core: 0.375 s (max |ΔT|=4.71e-14)
+  scan fp64 (cuda, chain): cold=0.164s cached=13.01ms fresh=37.16ms max|ΔT|=5.74e-12
+  scan fp32 (cuda, chain): cold=0.138s cached=11.40ms fresh=35.36ms max|ΔT|=4.01e-06
+
+Saved results to results/paper-a100/runner/{results.json,results.csv,summary.md}
+[qpc] size=large sites=8192 orbitals=8192 leads=2 points=48
+  stock 1-core: 7.825 s
+  stock 12-core: 2.357 s (max |ΔT|=1.31e-11)
+  scan fp64 (cuda, chain): cold=0.809s cached=32.74ms fresh=40.56ms max|ΔT|=1.32e-11
+  scan fp32 (cuda, chain): cold=0.786s cached=19.40ms fresh=26.60ms max|ΔT|=2.10e-03
+[rtd] size=large sites=1280 orbitals=1280 leads=2 points=96
+  stock 1-core: 3.014 s
+  stock 12-core: 0.952 s (max |ΔT|=4.20e-13)
+  scan fp64 (cuda, chain): cold=0.074s cached=5.55ms fresh=11.11ms max|ΔT|=5.11e-13
+  scan fp32 (cuda, chain): cold=0.049s cached=8.64ms fresh=14.24ms max|ΔT|=1.09e-04
+[ab_ring] size=large sites=956 orbitals=956 leads=2 points=64
+  stock 1-core: 1.510 s
+  stock 12-core: 0.563 s (max |ΔT|=3.41e-13)
+  scan fp64 (cuda, chain): cold=0.832s cached=8.68ms fresh=11.11ms max|ΔT|=3.66e-13
+  scan fp32 (cuda, chain): cold=0.778s cached=10.78ms fresh=13.71ms max|ΔT|=2.82e-04
+[graphene] size=large sites=1502 orbitals=1502 leads=2 points=64
+  stock 1-core: 2.668 s
+  stock 12-core: 0.805 s (max |ΔT|=1.60e-12)
+  scan fp64 (cuda, chain): cold=0.162s cached=6.61ms fresh=26.76ms max|ΔT|=1.30e-12
+  scan fp32 (cuda, chain): cold=0.159s cached=9.54ms fresh=30.81ms max|ΔT|=3.61e-04
+[hall6] size=large sites=5760 orbitals=5760 leads=6 points=48
+  stock 1-core: 8.282 s
+  stock 12-core: 2.085 s (max |ΔT|=8.36e-13)
+  scan fp64 (cuda, chain): cold=1.278s cached=82.50ms fresh=170.28ms max|ΔT|=1.90e-11
+  scan fp32 (cuda, chain): cold=1.228s cached=80.42ms fresh=164.91ms max|ΔT|=1.42e-02
+[rashba_spin] size=large sites=1536 orbitals=3072 leads=2 points=64
+  stock 1-core: 6.753 s
+  stock 12-core: 1.676 s (max |ΔT|=1.86e-10)
+  scan fp64 (cuda, chain): cold=0.744s cached=24.21ms fresh=30.59ms max|ΔT|=2.32e-12
+  scan fp32 (cuda, chain): cold=0.729s cached=19.26ms fresh=24.82ms max|ΔT|=8.02e-04
+[majorana_1d] size=large sites=300 orbitals=1200 leads=2 points=101
+  stock 1-core: 3.763 s
+  stock 12-core: 0.901 s (max |ΔT|=2.43e-13)
+  scan fp64 (cuda, chain): cold=0.295s cached=11.83ms fresh=11.82ms max|ΔT|=3.55e-13
+  scan fp32 (cuda, chain): cold=0.334s cached=12.13ms fresh=11.98ms max|ΔT|=8.60e-04
+[planar_jj] size=large sites=680 orbitals=2720 leads=2 points=48
+  stock 1-core: 6.506 s
+  stock 12-core: 1.596 s (max |ΔT|=5.88e-12)
+  scan fp64 (cuda, chain): cold=0.538s cached=27.39ms fresh=46.51ms max|ΔT|=1.45e-09
+  scan fp32 (cuda, chain): cold=0.508s cached=20.36ms fresh=42.90ms max|ΔT|=1.01e-03
+[majorana_3d] size=large sites=1000 orbitals=4000 leads=2 points=24
+  stock 1-core: 5.544 s
+  stock 12-core: 1.805 s (max |ΔT|=1.05e-12)
+  scan fp64 (cuda, general): cold=4.035s cached=3369.30ms fresh=3377.42ms max|ΔT|=7.15e-13
+  scan fp32 (cuda, general): cold=3.745s cached=3353.60ms fresh=3343.93ms max|ΔT|=7.16e-13
+
+Saved results to results/paper-a100/runner_large/{results.json,results.csv,summary.md}
+[validation:qpc] n=1112 sites=512 orbs=512 backend=cuda
+  fp64 max=2.20e-12 p99=2.24e-13 fails=0/1112 | fp32 max=1.58e-03 p99=8.78e-05 fails=1/1112
+[validation:rtd] n=1111 sites=21 orbs=21 backend=cuda
+  fp64 max=1.53e-12 p99=1.37e-14 fails=0/1111 | fp32 max=5.81e-05 p99=6.03e-06 fails=0/1111
+[validation:ab_ring] n=1111 sites=164 orbs=164 backend=cuda
+  fp64 max=2.10e-12 p99=6.32e-14 fails=0/1111 | fp32 max=3.85e-04 p99=3.04e-05 fails=0/1111
+[validation:graphene] n=1111 sites=276 orbs=276 backend=cuda
+  fp64 max=1.02e-10 p99=6.38e-13 fails=0/1111 | fp32 max=7.29e-02 p99=1.80e-04 fails=4/1111
+[validation:hall6] n=1111 sites=384 orbs=384 backend=cuda
+  fp64 max=3.07e-11 p99=4.62e-13 fails=0/1111 | fp32 max=1.10e-02 p99=1.13e-04 fails=15/1111
+[validation:rashba_spin] n=1111 sites=108 orbs=216 backend=cuda
+  fp64 max=1.04e-11 p99=7.51e-14 fails=0/1111 | fp32 max=8.56e-03 p99=3.22e-05 fails=1/1111
+[validation:majorana_1d] n=1111 sites=40 orbs=160 backend=cuda
+  fp64 max=7.59e-13 p99=2.62e-14 fails=0/1111 | fp32 max=3.21e-04 p99=4.71e-05 fails=0/1111
+[validation:planar_jj] n=1111 sites=84 orbs=336 backend=cuda
+  fp64 max=8.38e-10 p99=3.50e-12 fails=0/1111 | fp32 max=7.75e-03 p99=5.13e-05 fails=3/1111
+[validation:majorana_3d] n=1111 sites=32 orbs=128 backend=cuda
+  fp64 max=2.79e-09 p99=2.42e-10 fails=0/1111 | fp32 max=1.01e-05 p99=3.51e-06 fails=0/1111
+[validation] auditing greens_function / wave_function / ldos ...
+[validation] running edge-case compatibility audit ...
+  [edge:singular_intercell_hopping] status=pass
+  [edge:degenerate_modes] status=pass
+  [edge:band_edge] status=pass
+  [edge:zero_propagating_modes] status=pass
+  [edge:narrow_resonance] status=pass
+  [edge:strong_disorder] status=pass
+  [edge:disconnected_region] status=pass
+  [edge:different_lead_widths] status=pass
+  [edge:conservation_law_spin] status=pass
+  [edge:conservation_law_bdg] status=pass
+Saved validation results to results/paper-a100/validation/{validation.json,validation.csv,validation_summary.md}
+[size-scaling] dim=1D target_sites=100 ...
+  sites=100 orbs=400 red=chain cpu=0.233s fp64=53.11ms fp32=53.20ms
+[size-scaling] dim=1D target_sites=300 ...
+  sites=300 orbs=1200 red=chain cpu=0.301s fp64=55.29ms fp32=55.14ms
+[size-scaling] dim=1D target_sites=1000 ...
+  sites=1000 orbs=4000 red=chain cpu=0.516s fp64=54.91ms fp32=53.50ms
+[size-scaling] dim=1D target_sites=3000 ...
+  sites=3000 orbs=12000 red=general cpu=1.109s fp64=3340.80ms fp32=3329.83ms
+[size-scaling] dim=1D target_sites=10000 ...
+  sites=10000 orbs=40000 red=general cpu=3.279s fp64=9429.74ms fp32=9359.76ms
+[size-scaling] dim=1D target_sites=30000 ...
+  sites=30000 orbs=120000 red=general cpu=skip fp64=26719.22ms fp32=26889.59ms
+[size-scaling] dim=1D target_sites=100000 ...
+  sites=100000 orbs=400000 red=general cpu=skip fp64=87998.67ms fp32=87818.41ms
+[size-scaling] dim=2D target_sites=100 ...
+  sites=98 orbs=98 red=chain cpu=0.112s fp64=18.53ms fp32=31.85ms
+[size-scaling] dim=2D target_sites=300 ...
+  sites=300 orbs=300 red=chain cpu=0.170s fp64=18.89ms fp32=37.42ms
+[size-scaling] dim=2D target_sites=1000 ...
+  sites=990 orbs=990 red=chain cpu=0.249s fp64=31.53ms fp32=55.01ms
+[size-scaling] dim=2D target_sites=3000 ...
+  sites=3003 orbs=3003 red=chain cpu=0.570s fp64=65.84ms fp32=57.02ms
+[size-scaling] dim=2D target_sites=10000 ...
+  sites=10011 orbs=10011 red=chain cpu=skip fp64=78.93ms fp32=76.53ms
+[size-scaling] dim=2D target_sites=30000 ...
+  sites=30012 orbs=30012 red=general cpu=skip fp64=7249.35ms fp32=7370.09ms
+[size-scaling] dim=2D target_sites=100000 ...
+  sites=99904 orbs=99904 red=general cpu=skip fp64=24432.11ms fp32=24257.59ms
+[size-scaling] dim=3D target_sites=100 ...
+  sites=99 orbs=396 red=chain cpu=0.325s fp64=96.03ms fp32=86.62ms
+[size-scaling] dim=3D target_sites=300 ...
+  sites=304 orbs=1216 red=chain cpu=0.698s fp64=102.71ms fp32=101.32ms
+[size-scaling] dim=3D target_sites=1000 ...
+  sites=1008 orbs=4032 red=general cpu=2.988s fp64=3721.24ms fp32=3692.24ms
+[size-scaling] dim=3D target_sites=3000 ...
+  sites=2997 orbs=11988 red=general cpu=14.533s fp64=12166.14ms fp32=12053.72ms
+[size-scaling] dim=3D target_sites=10000 ...

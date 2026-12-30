@@ -1,0 +1,266 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "cc": "8.6",
+  "ozaki_gemm_min_w": 33,
+  "mixed_solve_min_w": 48,
+  "gemm": [
+    {
+      "w": 32,
+      "batch": 1525,
+      "native_us": 2.1735166550659746,
+      "gemm3m_us": 2.118447169539381,
+      "ozaki6_us": 1.4768530935293338,
+      "ozaki6_rel_err": 4.603317090853205e-12,
+      "ozaki6_speedup": 1.4717216387933192,
+      "ozaki7_us": 1.802318042418996,
+      "ozaki7_rel_err": 4.490419386864094e-14,
+      "ozaki7_speedup": 1.2059562207726506,
+      "ozaki8_us": 2.0127881654217594,
+      "ozaki8_rel_err": 6.013282827037855e-16,
+      "ozaki8_speedup": 1.0798536539539598
+    },
+    {
+      "w": 36,
+      "batch": 1205,
+      "native_us": 5.875130211045633,
+      "gemm3m_us": 7.6768108299659,
+      "ozaki6_us": 2.214573401014835,
+      "ozaki6_rel_err": 5.077433739508074e-12,
+      "ozaki6_speedup": 2.6529399334216417,
+      "ozaki7_us": 2.750200876401915,
+      "ozaki7_rel_err": 4.759189561779385e-14,
+      "ozaki7_speedup": 2.1362549410325475,
+      "ozaki8_us": 2.982082131368985,
+      "ozaki8_rel_err": 6.923594782019657e-16,
+      "ozaki8_speedup": 1.9701436621225907
+    },
+    {
+      "w": 40,
+      "batch": 976,
+      "native_us": 5.8908974961759375,
+      "gemm3m_us": 7.793859680771034,
+      "ozaki6_us": 2.6195860404872384,
+      "ozaki6_rel_err": 5.146505719858156e-12,
+      "ozaki6_speedup": 2.248789467163385,
+      "ozaki7_us": 3.1693820883596286,
+      "ozaki7_rel_err": 7.342437828525483e-14,
+      "ozaki7_speedup": 1.858689590570911,
+      "ozaki8_us": 3.5000604063990055,
+      "ozaki8_rel_err": 7.809513495761832e-16,
+      "ozaki8_speedup": 1.683084522028783
+    },
+    {
+      "w": 48,
+      "batch": 678,
+      "native_us": 7.079408543904183,
+      "gemm3m_us": 8.214438014051115,
+      "ozaki6_us": 3.588848107200457,
+      "ozaki6_rel_err": 6.485927304770465e-12,
+      "ozaki6_speedup": 1.972613031379196,
+      "ozaki7_us": 4.386989664901762,
+      "ozaki7_rel_err": 5.362162437820943e-14,
+      "ozaki7_speedup": 1.6137281107688026,
+      "ozaki8_us": 4.808715328980775,
+      "ozaki8_rel_err": 7.639899127662557e-16,
+      "ozaki8_speedup": 1.4722037092190876
+    },
+    {
+      "w": 64,
+      "batch": 381,
+      "native_us": 16.802018373872194,
+      "gemm3m_us": 14.634307026569768,
+      "ozaki6_us": 6.028651162062887,
+      "ozaki6_rel_err": 5.702657435903851e-12,
+      "ozaki6_speedup": 2.7870277981257208,
+      "ozaki7_us": 7.322926460484195,
+      "ozaki7_rel_err": 4.7562495584223886e-14,
+      "ozaki7_speedup": 2.2944404077439335,
+      "ozaki8_us": 8.41160618951862,
+      "ozaki8_rel_err": 1.1915482133890838e-15,
+      "ozaki8_speedup": 1.9974803854712726
+    },
+    {
+      "w": 96,
+      "batch": 169,
+      "native_us": 55.55730147739134,
+      "gemm3m_us": 46.89217773789661,
+      "ozaki6_us": 13.48623077346552,
+      "ozaki6_rel_err": 8.82521796332344e-12,
+      "ozaki6_speedup": 4.119557377492135,
+      "ozaki7_us": 16.146905709212348,
+      "ozaki7_rel_err": 5.880427569621935e-14,
+      "ozaki7_speedup": 3.4407398221006544,
+      "ozaki8_us": 18.651420167873244,
+      "ozaki8_rel_err": 1.2137466877798244e-15,
+      "ozaki8_speedup": 2.978716954384409
+    },
+    {
+      "w": 100,
+      "batch": 156,
+      "native_us": 81.5957371229067,
+      "gemm3m_us": 79.94796107642543,
+      "ozaki6_us": 16.383173015828316,
+      "ozaki6_rel_err": 7.063843557677594e-12,
+      "ozaki6_speedup": 4.980459953885271,
+      "ozaki7_us": 21.12805780668098,
+      "ozaki7_rel_err": 5.886145818632386e-14,
+      "ozaki7_speedup": 3.8619610884018414,
+      "ozaki8_us": 23.410654065605158,
+      "ozaki8_rel_err": 1.6224055405354406e-15,
+      "ozaki8_speedup": 3.4854103987973084
+    },
+    {
+      "w": 128,
+      "batch": 95,
+      "native_us": 132.47998921494735,
+      "gemm3m_us": 108.14509403548743,
+      "ozaki6_us": 24.571979271346017,
+      "ozaki6_rel_err": 6.918962278148368e-12,
+      "ozaki6_speedup": 5.391506632493194,
+      "ozaki7_us": 30.614663601705903,
+      "ozaki7_rel_err": 5.6095076123946607e-14,
+      "ozaki7_speedup": 4.327337740453412,
+      "ozaki8_us": 32.853379257415476,
+      "ozaki8_rel_err": 1.1170013714516267e-15,
+      "ozaki8_speedup": 4.032461567406182
+    }
+  ],
+  "solve": [
+    {
+      "w": 32,
+      "batch": 1525,
+      "native_us": 3.6184459191853886,
+      "mixed_us": 3.6694294940985617,
+      "speedup": 0.9861058578737734,
+      "rel_err": 1.4707284293652577e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 36,
+      "batch": 1205,
+      "native_us": 5.629122802114338,
+      "mixed_us": 5.515385032689423,
+      "speedup": 1.0206219092140978,
+      "rel_err": 1.3216590481996861e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 40,
+      "batch": 976,
+      "native_us": 6.618648557542044,
+      "mixed_us": 6.281452770650265,
+      "speedup": 1.053681178415813,
+      "rel_err": 1.41125542114618e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 48,
+      "batch": 678,
+      "native_us": 9.915379018888185,
+      "mixed_us": 9.053203539653602,
+      "speedup": 1.0952342975012326,
+      "rel_err": 1.162493467049807e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 64,
+      "batch": 381,
+      "native_us": 20.046288812449912,
+      "mixed_us": 16.742404256984006,
+      "speedup": 1.1973363266561736,
+      "rel_err": 1.2237612802591232e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 96,
+      "batch": 169,
+      "native_us": 57.8307804304379,
+      "mixed_us": 42.17019525064519,
+      "speedup": 1.3713662003865894,
+      "rel_err": 1.61183534629569e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 100,
+      "batch": 156,
+      "native_us": 74.5362694709538,
+      "mixed_us": 50.98817293914274,
+      "speedup": 1.4618344838501476,
+      "rel_err": 1.7241587470109136e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    },
+    {
+      "w": 128,
+      "batch": 95,
+      "native_us": 131.31702098211176,
+      "mixed_us": 83.10432619366206,
+      "speedup": 1.580146630105601,
+      "rel_err": 2.572398157280723e-15,
+      "fallback_slices": 0,
+      "retry_slices": 0
+    }
+  ],
+  "pair_reduce_fp32": [
+    {
+      "w": 24,
+      "generic_us_per_pair": 2.7729117954593328,
+      "copyfree_us_per_pair": 0.9155793656920275,
+      "shipped_us_per_pair": 0.6549007449639104,
+      "shipped_speedup_vs_generic": 4.234094733870153,
+      "shipped_rel_err_vs_fp64": 1.2057748476809116e-07,
+      "generic_rel_err_vs_fp64": 1.2339445704259413e-07
+    },
+    {
+      "w": 36,
+      "generic_us_per_pair": 3.122651717618167,
+      "copyfree_us_per_pair": 1.607187432310884,
+      "shipped_us_per_pair": 1.2796130798210108,
+      "shipped_speedup_vs_generic": 2.440309314480402,
+      "shipped_rel_err_vs_fp64": 1.2416733585932819e-07,
+      "generic_rel_err_vs_fp64": 1.233380321543585e-07
+    },
+    {
+      "w": 44,
+      "generic_us_per_pair": 3.5990734532889395,
+      "copyfree_us_per_pair": 2.1716160330152703,
+      "shipped_us_per_pair": 2.0426379041820173,
+      "shipped_speedup_vs_generic": 1.7619733022286213,
+      "shipped_rel_err_vs_fp64": 1.616502144818581e-07,
+      "generic_rel_err_vs_fp64": 1.402243253616952e-07
+    },
+    {
+      "w": 48,
+      "generic_us_per_pair": 3.857706259522173,
+      "copyfree_us_per_pair": 2.394733157762814,
+      "shipped_us_per_pair": 2.3952797785150035,
+      "shipped_speedup_vs_generic": 1.610545162249826,
+      "shipped_rel_err_vs_fp64": 1.8236056128631196e-06,
+      "generic_rel_err_vs_fp64": 1.8236056128631196e-06
+    },
+    {
+      "w": 64,
+      "generic_us_per_pair": 6.079577447269999,
+      "copyfree_us_per_pair": 4.8575347468685655,
+      "shipped_us_per_pair": 4.863985172022016,
+      "shipped_speedup_vs_generic": 1.2499169368854484,
+      "shipped_rel_err_vs_fp64": 0.00015196323171237365,
+      "generic_rel_err_vs_fp64": 0.00015196323171237365
+    },
+    {
+      "w": 96,
+      "generic_us_per_pair": 17.309463319612576,
+      "copyfree_us_per_pair": 15.54157931841762,
+      "shipped_us_per_pair": 15.414797604852726,
+      "shipped_speedup_vs_generic": 1.122912136982155,
+      "shipped_rel_err_vs_fp64": 0.0048272826575352125,
+      "generic_rel_err_vs_fp64": 0.0048272826575352125
+    }
+  ]
+}

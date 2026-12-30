@@ -1,0 +1,166 @@
+....s.......ssssssssssssssssssssssssssssssssssssssssssssssssssssssss.... [ 10%]
+............................ssss........................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+.....F.F..F........F.F.FF..FFFFFFFFFFFFF.FFF.....................F.FF..F [ 50%]
+.F.F.F.F.F...F.......................................................... [ 60%]
+........................................................................ [ 70%]
+...F.F.FFF.F.ss......................................................... [ 81%]
+........................................................................ [ 91%]
+........................................s.....................           [100%]
+=================================== FAILURES ===================================
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+E   OSError: /content/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+/usr/lib/python3.13/ctypes/__init__.py:403: OSError: /content/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+E   OSError: /content/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+/usr/lib/python3.13/ctypes/__init__.py:403: OSError: /content/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+E   ModuleNotFoundError: No module named 'mumps'
+/content/KwantGPU/_kwantgpu/reuse.py:69: ModuleNotFoundError: No module named 'mumps'
+=============================== warnings summary ===============================
+test_wire_edges.py::test_resonance_energy_dense_oracle[0]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.24e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[0.5]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.16e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-0.5]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.72e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[2]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.14e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-2]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.22e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.13e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /content/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.04e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_pipeline.py::test_assembly_runs_ahead - ModuleNotFoundError: No m...
+FAILED test_pipeline.py::test_prepared_pipeline[mumps-1] - ModuleNotFoundErro...
+FAILED test_pipeline.py::test_cancel_before_assembly_and_restart - ModuleNotF...
+FAILED test_pipeline_kwant.py::test_changing_energies_and_parameters[mumps]
+FAILED test_pipeline_kwant.py::test_many_in_flight_futures_each_get_their_own_result[mumps]
+FAILED test_pipeline_kwant.py::test_energy_sweep_at_fixed_params[mumps--0.5]
+FAILED test_pipeline_kwant.py::test_energy_sweep_at_fixed_params[mumps-0.5]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-None-None]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads1-None]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-None-out_leads2]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads3-out_leads3]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads4-out_leads4]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads5-out_leads5]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads6-out_leads6]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads7-out_leads7]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--0.5-params0-in_leads8-out_leads8]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-None-None]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-in_leads1-None]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-None-out_leads2]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-in_leads3-out_leads3]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-in_leads5-out_leads5]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-in_leads6-out_leads6]
+FAILED test_pipeline_kwant.py::test_lead_selections[mumps--1.5-params1-in_leads7-out_leads7]
+FAILED test_pipeline_kwant.py::test_changing_lead_selection_between_submits[mumps]
+FAILED test_pipeline_kwant.py::test_check_hermiticity_flag_is_accepted[mumps-True]
+FAILED test_pipeline_kwant.py::test_check_hermiticity_flag_is_accepted[mumps-False]
+FAILED test_pipeline_kwant.py::test_optional_arguments_default_to_none[mumps]
+FAILED test_pipeline_kwant.py::test_complex_hopping_matters[mumps] - ModuleNo...
+FAILED test_pipeline_kwant.py::test_lead_parameters_are_not_stale[mumps] - Mo...
+FAILED test_pipeline_kwant.py::test_submit_snapshots_params_dict_and_lead_lists[mumps]
+FAILED test_pipeline_kwant.py::test_params_dict_mutated_between_submits[mumps]
+FAILED test_pipeline_kwant.py::test_queue_drains_on_exit[mumps] - ModuleNotFo...
+FAILED test_pipeline_kwant.py::test_pipeline_is_reusable_across_instances[mumps]
+FAILED test_transport.py::test_smatrix_reuse_and_mode_changes[mumps] - Module...
+FAILED test_transport.py::test_same_nnz_different_pattern[mumps] - ModuleNotF...
+FAILED test_transport.py::test_sweep_shift_matches_fresh_kwant - ModuleNotFou...
+FAILED test_transport.py::test_fresh_ballistic_wire[mumps-cpu] - OSError: /co...
+FAILED test_transport.py::test_fresh_ballistic_wire[mumps-gpu] - OSError: /co...
+FAILED test_transport.py::test_uniform_gate[False-0.37] - ModuleNotFoundError...
+39 failed, 607 passed, 64 skipped, 13 warnings in 153.05s (0:02:33)

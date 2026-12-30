@@ -1,0 +1,61 @@
+{
+ "key": "batch-qpc-512-cupy",
+ "valid": true,
+ "samples_ms": [
+  53.83825511671603,
+  53.91418491490185,
+  53.81635809317231,
+  53.826985880732536,
+  53.824327886104584
+ ],
+ "median_ms": 53.826985880732536,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 160.02598986960948,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 53.820217959582806,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 53.83825511671603,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 53.91418491490185,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 53.81635809317231,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 53.826985880732536,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 53.824327886104584,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

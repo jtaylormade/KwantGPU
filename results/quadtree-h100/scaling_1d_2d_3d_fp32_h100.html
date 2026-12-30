@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    align-items: center;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .leg-line {
+    width: 16px;
+    height: 2.5px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .leg-sep {
+    color: var(--border);
+    user-select: none;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 620px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 14px 14px 10px 14px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .panel-tag {
+    font-size: 10.5px;
+    font-family: var(--font-mono, monospace);
+    color: var(--muted-foreground);
+  }
+  svg.chart {
+    width: 100%;
+    height: 270px;
+    display: block;
+    overflow: visible;
+  }
+  .axis-label {
+    font-size: 10px;
+    fill: var(--muted-foreground);
+  }
+  .tick-label {
+    font-size: 9.5px;
+    font-family: var(--font-mono, monospace);
+    fill: var(--muted-foreground);
+  }
+  .gridline {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    opacity: 0.7;
+  }
+  .axis-line {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .pt-label {
+    font-size: 9px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 600;
+  }
+  .trans-label {
+    font-size: 8.5px;
+    font-family: var(--font-mono, monospace);
+    font-weight: 600;
+  }
+  .summary-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  @media (max-width: 540px) {
+    .summary-row { grid-template-columns: 1fr; }
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 10px 12px;
+  }
+  .stat-k {
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-v {
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+  }
+  .stat-sub {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">NVIDIA H100 80GB — Hardened FP32 Speedup vs. Stock Kwant (1-core CPU)</div>
+      <div class="subtitle">Unitarity-gated IR + automatic FP64 retry keeps max |ΔT| ≤ 2.2e-3 everywhere (0 silent breakdowns)</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-1)"></span>1D Wire</span>
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-2)"></span>2D Conductor</span>
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-3)"></span>3D Cube</span>
+    <span class="leg-sep">|</span>
+    <span class="leg-item">● Chain</span>
+    <span class="leg-item">◆ Quadtree</span>
+    <span class="leg-item">■ Batched cuDSS</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Energy Sweep (Single Device)</span>
+        <span class="panel-tag">hardened FP32</span>
+      </div>
+      <svg id="chart-sweep" class="chart" viewBox="0 0 340 270"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">Batched Disordered Devices</span>
+        <span class="panel-tag">B = 8–512, FP32</span>
+      </div>
+      <svg id="chart-batch" class="chart" viewBox="0 0 340 270"></svg>
+    </div>
+  </div>
+
+  <div class="summary-row">
+    <div class="stat-card">
+      <div class="stat-k"><span class="dot" style="background: var(--chart-1)"></span>1D Wire (● Chain)</div>
+      <div class="stat-v">566× → 4,597×</div>
+      <div class="stat-sub">Sweep 1.45× faster than FP64 at 10k · Batch 9,172× at 3k</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-k"><span class="dot" style="background: var(--chart-2)"></span>2D (● Chain → ◆ Quadtree)</div>
+      <div class="stat-v">397× – 510× flat</div>
+      <div class="stat-sub">acc ≤ 7.3e-4 (was 1.92!) · On H100 direct FP64 (675×) wins</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-k"><span class="dot" style="background: var(--chart-3)"></span>3D (● Chain → ■ cuDSS)</div>
+      <div class="stat-v">110× → 255× (to 28³)</div>
+      <div class="stat-sub">0 retries ≤ 28³ · At 32³ auto-retries to FP64 (105×/136×)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const sweepSeries = [
+  {
+    name: "1D",
+    color: "var(--chart-1)",
+    pts: [
+      [100, 566.4, "chain"],
+      [300, 865.6, "chain"],
+      [1000, 1570.4, "chain"],
+      [3000, 3167.9, "chain"],
+      [10000, 4597.1, "chain", "4,597×", 0, -9]
+    ]
+  },
+  {
+    name: "2D",
+    color: "var(--chart-2)",
+    pts: [
+      [98, 289.1, "chain"],
+      [300, 338.0, "chain"],
+      [990, 438.1, "chain"],
+      [3003, 818.1, "chain"],
+      [10011, 396.5, "quadtree"],
+      [30012, 510.1, "quadtree"],
+      [64800, 507.0, "quadtree"],
+      [100352, 499.8, "quadtree", "500×", -16, -9]
+    ]
+  },
+  {
+    name: "3D",
+    color: "var(--chart-3)",
+    pts: [
+      [64, 147.2, "chain"],
+      [216, 345.3, "chain"],
+      [512, 499.6, "chain"],
+      [1000, 436.8, "chain"],
+      [1728, 72.7, "chain"],
+      [4096, 110.1, "cudss"],
+      [8000, 146.9, "cudss"],
+      [13824, 181.7, "cudss"],
+      [21952, 234.7, "cudss", "235×", -4, -10],
+      [32768, 104.5, "cudss", "105×", 10, 13]
+    ]
+  }
+];
+
+const sweepTransitions = [
+  { x: 10011, y: 396.5, color: "var(--chart-2)", text: "→ Quadtree", dx: 12, dy: -22, lx: 4, ly: -15 },
+  { x: 4096,  y: 110.1, color: "var(--chart-3)", text: "→ cuDSS",    dx: 4,  dy: 25,  lx: 2, ly: 16 }
+];
+
+const batchSeries = [
+  {
+    name: "1D",
+    color: "var(--chart-1)",
+    pts: [
+      [100, 4411.4, "chain"],
+      [300, 5304.2, "chain"],
+      [1000, 6743.6, "chain"],
+      [3000, 9171.6, "chain", "9,172×", -4, -9]
+    ]
+  },
+  {
+    name: "2D",
+    color: "var(--chart-2)",
+    pts: [
+      [98, 2573.1, "chain"],
+      [300, 3052.8, "chain"],
+      [990, 2633.7, "chain"],
+      [3003, 1728.9, "chain"],
+      [10011, 399.8, "quadtree"],
+      [30012, 294.9, "quadtree"],
+      [64800, 312.4, "quadtree"],
+      [100352, 362.0, "quadtree", "362×", -16, -9]
+    ]
+  },
+  {
+    name: "3D",
+    color: "var(--chart-3)",
+    pts: [
+      [64, 1026.1, "chain"],
+      [216, 2076.0, "chain"],
+      [512, 1431.2, "chain"],
+      [1000, 692.6, "chain"],
+      [1728, 162.4, "cudss"],
+      [4096, 205.6, "cudss"],
+      [8000, 245.9, "cudss"],
+      [13824, 255.0, "cudss"],
+      [21952, 254.7, "cudss", "255×", -8, -10],
+      [32768, 136.1, "cudss", "136×", 10, 13]
+    ]
+  }
+];
+
+const batchTransitions = [
+  { x: 10011, y: 399.8, color: "var(--chart-2)", text: "→ Quadtree", dx: 12, dy: -20, lx: 4, ly: -13 },
+  { x: 1728,  y: 162.4, color: "var(--chart-3)", text: "→ cuDSS",    dx: -2, dy: 24,  lx: 0, ly: 15 }
+];
+
+function drawMarker(svg, el, cx, cy, solver, color) {
+  if (solver === "quadtree") {
+    const r = 4.4;
+    const pts = `${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}`;
+    svg.appendChild(el("polygon", { points: pts, fill: color }));
+  } else if (solver === "cudss") {
+    const r = 3.5;
+    svg.appendChild(el("rect", {
+      x: (cx - r).toFixed(1), y: (cy - r).toFixed(1),
+      width: (2 * r).toFixed(1), height: (2 * r).toFixed(1),
+      rx: "0.8", fill: color
+    }));
+  } else {
+    svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 3.3, fill: color }));
+  }
+}
+
+function renderChart(svgId, seriesList, transitions, yMin, yMax, yTicks) {
+  const svg = document.getElementById(svgId);
+  const W = 340, H = 270;
+  const pad = { l: 42, r: 16, t: 16, b: 36 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+
+  const xMin = 50, xMax = 140000;
+  const lxMin = Math.log10(xMin), lxMax = Math.log10(xMax);
+  const lyMin = Math.log10(yMin), lyMax = Math.log10(yMax);
+
+  const sx = x => pad.l + ((Math.log10(x) - lxMin) / (lxMax - lxMin)) * pw;
+  const sy = y => pad.t + (1 - (Math.log10(y) - lyMin) / (lyMax - lyMin)) * ph;
+
+  const ns = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, text) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+
+  yTicks.forEach(yv => {
+    const y = sy(yv);
+    svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+    const lbl = yv >= 1000 ? (yv / 1000) + "k×" : yv + "×";
+    svg.appendChild(el("text", { x: pad.l - 6, y: y + 3, "text-anchor": "end", class: "tick-label" }, lbl));
+  });
+
+  [[100, "10²"], [1000, "10³"], [10000, "10⁴"], [100000, "10⁵"]].forEach(([xv, label]) => {
+    const x = sx(xv);
+    svg.appendChild(el("line", { x1: x, x2: x, y1: pad.t, y2: H - pad.b, class: "gridline" }));
+    svg.appendChild(el("text", { x: x, y: H - pad.b + 14, "text-anchor": "middle", class: "tick-label" }, label));
+  });
+
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: H - pad.b, y2: H - pad.b, class: "axis-line" }));
+  svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: H - pad.b, class: "axis-line" }));
+
+  svg.appendChild(el("text", {
+    x: pad.l + pw / 2, y: H - 4, "text-anchor": "middle", class: "axis-label"
+  }, "System size N (sites)"));
+  svg.appendChild(el("text", {
+    x: 11, y: pad.t + ph / 2, "text-anchor": "middle", class: "axis-label",
+    transform: `rotate(-90 11 ${pad.t + ph / 2})`
+  }, "Speedup vs. 1-core CPU"));
+
+  seriesList.forEach(s => {
+    const d = s.pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2.2 }));
+    s.pts.forEach(p => {
+      const cx = sx(p[0]), cy = sy(p[1]);
+      drawMarker(svg, el, cx, cy, p[2], s.color);
+      if (p[3]) {
+        svg.appendChild(el("text", {
+          x: (cx + (p[4] || 0)).toFixed(1),
+          y: (cy + (p[5] || -8)).toFixed(1),
+          "text-anchor": "middle",
+          fill: s.color,
+          class: "pt-label"
+        }, p[3]));
+      }
+    });
+  });
+
+  transitions.forEach(tr => {
+    const cx = sx(tr.x), cy = sy(tr.y);
+    svg.appendChild(el("circle", {
+      cx: cx.toFixed(1), cy: cy.toFixed(1), r: "7.2",
+      fill: "none", stroke: tr.color, "stroke-width": "1.3", "stroke-dasharray": "2 2"
+    }));
+    svg.appendChild(el("line", {
+      x1: cx.toFixed(1), y1: (cy + (tr.ly > 0 ? 7.5 : -7.5)).toFixed(1),
+      x2: (cx + tr.lx).toFixed(1), y2: (cy + tr.ly).toFixed(1),
+      stroke: tr.color, "stroke-width": "1", opacity: "0.85"
+    }));
+    svg.appendChild(el("text", {
+      x: (cx + tr.dx).toFixed(1),
+      y: (cy + tr.dy).toFixed(1),
+      "text-anchor": "middle",
+      fill: tr.color,
+      class: "trans-label"
+    }, tr.text));
+  });
+}
+
+renderChart("chart-sweep", sweepSeries, sweepTransitions, 40, 8000, [50, 100, 250, 500, 1000, 2500, 5000]);
+renderChart("chart-batch", batchSeries, batchTransitions, 40, 15000, [50, 100, 300, 1000, 3000, 10000]);
+</script>
+</body>
+</html>

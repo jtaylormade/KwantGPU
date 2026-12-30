@@ -1,0 +1,92 @@
+{
+  "case": "hall",
+  "points": 96,
+  "sites": 1152,
+  "orbitals": 1152,
+  "method": "compile",
+  "trial": 1,
+  "setup_s": 0.023636781028471887,
+  "runs": [
+    {
+      "wall_s": 0.8944927029078826,
+      "total_s": 0.9181294839363545,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 288,
+      "unique_blocks": 288,
+      "spectral_blocks": 96,
+      "wide_blocks": 192,
+      "reduction": "chain",
+      "compiled_leads": 3,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 48,
+      "backend": "cuda",
+      "min_t": [
+        3.824778550861943,
+        0.208489570410298
+      ],
+      "max_t": [
+        4.800110370229504,
+        1.8207426497401213
+      ],
+      "max_abs_t": 2.1400659022674517e-11
+    },
+    {
+      "wall_s": 0.05762824299745262,
+      "total_s": 0.05762824299745262,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 288,
+      "unique_blocks": 288,
+      "spectral_blocks": 96,
+      "wide_blocks": 192,
+      "reduction": "chain",
+      "compiled_leads": 3,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 48,
+      "backend": "cuda",
+      "min_t": [
+        3.824778550861943,
+        0.208489570410298
+      ],
+      "max_t": [
+        4.800110370229504,
+        1.8207426497401213
+      ],
+      "max_abs_t": 2.1400659022674517e-11
+    },
+    {
+      "wall_s": 0.06587318400852382,
+      "total_s": 0.06587318400852382,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 288,
+      "unique_blocks": 288,
+      "spectral_blocks": 96,
+      "wide_blocks": 192,
+      "reduction": "chain",
+      "compiled_leads": 3,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 48,
+      "backend": "cuda",
+      "min_t": [
+        3.824778550861943,
+        0.208489570410298
+      ],
+      "max_t": [
+        4.800110370229504,
+        1.8207426497401213
+      ],
+      "max_abs_t": 2.1400659022674517e-11
+    }
+  ],
+  "affine": false,
+  "direct": true,
+  "fresh_leads": true
+}

@@ -1,0 +1,25 @@
+{
+  "width": 256,
+  "points": 12,
+  "serial_s": 1.3750692419707775,
+  "streams": {
+    "1": {
+      "submit_s": 0.00019477400928735733,
+      "completed_at_submit": 0,
+      "full_s": 1.342487346031703,
+      "max_error": 1.3086300328878869e-11,
+      "cpu_work_s": 0.2766598779708147,
+      "completed_during_cpu_work": 1,
+      "concurrent_s": 1.42548534902744
+    },
+    "2": {
+      "submit_s": 0.00010010204277932644,
+      "completed_at_submit": 0,
+      "full_s": 1.1622317159781232,
+      "max_error": 1.3530257725842408e-11,
+      "cpu_work_s": 0.2861369919264689,
+      "completed_during_cpu_work": 2,
+      "concurrent_s": 1.1975196789717302
+    }
+  }
+}

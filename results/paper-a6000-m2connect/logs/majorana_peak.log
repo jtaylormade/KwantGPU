@@ -1,0 +1,5 @@
+[batch:majorana_1d] mixed B=8192 out=cupy  lat=  24.41ms thru= 335534.5 dev/s spd1=6140.5x
+[batch:majorana_1d] mixed B=8192 out=numpy lat=  24.96ms thru= 328170.0 dev/s spd1=6005.7x
+[batch:majorana_1d] float32 B=8192 out=cupy  lat=  20.36ms thru= 402259.8 dev/s spd1=7361.6x
+[batch:majorana_1d] float32 B=8192 out=numpy lat=  21.11ms thru= 388100.4 dev/s spd1=7102.4x
+Saved out_a6000/majorana/majorana_batch_peak.{json,md}

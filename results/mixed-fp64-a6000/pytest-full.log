@@ -1,0 +1,48 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+........................................................................ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+...................................                                      [100%]
+=============================== warnings summary ===============================
+test_wire_edges.py::test_resonance_energy_dense_oracle[0]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.24e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[0.5]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.16e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-0.5]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.72e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[2]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.14e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-2]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.22e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.13e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /home/jrtaylo/KwantGPU-test/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.04e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+755 passed, 13 warnings in 106.86s (0:01:46)

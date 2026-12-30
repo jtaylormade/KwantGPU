@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+  .title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+  .subtitle { font-size: 11px; color: var(--muted-foreground); margin-top: 2px; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 13px; font-size: 10.5px;
+    color: var(--muted-foreground); align-items: center;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-line { width: 15px; height: 2.5px; border-radius: 2px; display: inline-block; }
+  .leg-dash { width: 15px; height: 0; border-top: 2px dashed var(--muted-foreground); display: inline-block; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius, 8px); padding: 13px 13px 10px 13px;
+  }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .panel-title { font-size: 12px; font-weight: 700; }
+  .panel-tag { font-size: 10px; font-family: var(--font-mono, monospace); color: var(--muted-foreground); }
+  svg.chart { width: 100%; height: 260px; display: block; overflow: visible; }
+  .gridline { stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+  .axis-line { stroke: var(--border); stroke-width: 1; }
+  .tick-label { font-size: 9px; font-family: var(--font-mono, monospace); fill: var(--muted-foreground); }
+  .axis-label { font-size: 10px; fill: var(--muted-foreground); }
+  .pt-label { font-size: 8.5px; font-family: var(--font-mono, monospace); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="title">Fixed-Size Batch Scaling (B = 1 → 8,192) — Exact FP64 Speedup vs. 1-Core CPU</div>
+    <div class="subtitle">Free linear scaling up to B ≈ 512 (constant ~2–10 ms latency), then saturates into the GPU compute plateau · Beats 64-core CPU by B = 8!</div>
+  </div>
+
+  <div class="legend">
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-1)"></span>majorana_1d (100 sites)</span>
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-2)"></span>strip_16×64 (1,024 sites)</span>
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-3)"></span>rashba12 (spinful 2D)</span>
+    <span class="leg-item"><span class="leg-line" style="background: var(--chart-4)"></span>hall24 (6-lead Hall)</span>
+    <span class="leg-item"><span class="leg-dash"></span>64-Core CPU ceiling (~35×)</span>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">NVIDIA H100-80GB (Exact FP64)</span>
+        <span class="panel-tag">out="cupy"</span>
+      </div>
+      <svg id="b-h100" class="chart" viewBox="0 0 340 260"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <span class="panel-title">NVIDIA A100-40GB (Exact FP64)</span>
+        <span class="panel-tag">out="cupy"</span>
+      </div>
+      <svg id="b-a100" class="chart" viewBox="0 0 340 260"></svg>
+    </div>
+  </div>
+</div>
+
+<script>
+const Bs = [1, 8, 32, 128, 512, 2048, 8192];
+const h100 = [
+  { name: "majorana_1d", color: "var(--chart-1)", dy: -7, vals: [8.7, 68.3, 274.2, 1085.0, 4292.4, 13466.9, 28838.2], end: "28,838×" },
+  { name: "strip_16x64", color: "var(--chart-2)", dy: -6, vals: [5.4, 40.0, 160.1,  614.1, 2123.2,  5255.2,  5677.5], end: "5,678×"  },
+  { name: "rashba12",    color: "var(--chart-3)", dy: 3,  vals: [13.5,103.0,413.4, 1381.3, 2842.7,  3322.7,  3375.2], end: "3,375×"  },
+  { name: "hall24",      color: "var(--chart-4)", dy: 12, vals: [4.0, 35.2, 140.6,  551.3, 1819.4,  2619.4,  2732.8], end: "2,733×"  }
+];
+const a100 = [
+  { name: "majorana_1d", color: "var(--chart-1)", dy: -7, vals: [10.2,79.3, 317.0, 1260.7, 4567.2, 14207.7, 27856.2], end: "27,856×" },
+  { name: "strip_16x64", color: "var(--chart-2)", dy: -6, vals: [6.2, 46.8, 185.1,  699.6, 2246.9,  5025.3,  5698.5], end: "5,699×"  },
+  { name: "rashba12",    color: "var(--chart-3)", dy: 3,  vals: [13.1,99.4, 395.4, 1321.3, 2512.7,  2780.8,  2804.4], end: "2,804×"  },
+  { name: "hall24",      color: "var(--chart-4)", dy: 12, vals: [3.4, 29.4, 116.2,  452.7, 1476.3,  2166.4,  2265.7], end: "2,266×"  }
+];
+
+const ns = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, text) => {
+  const n = document.createElementNS(ns, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+};
+
+function drawBatch(id, list) {
+  const svg = document.getElementById(id);
+  const W = 340, H = 260, pad = { l: 50, r: 46, t: 16, b: 34 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b, baseY = H - pad.b;
+  const lxMin = Math.log10(0.8), lxMax = Math.log10(11000);
+  const lyMin = Math.log10(2), lyMax = Math.log10(60000);
+  const sx = x => pad.l + ((Math.log10(x) - lxMin) / (lxMax - lxMin)) * pw;
+  const sy = y => pad.t + (1 - (Math.log10(y) - lyMin) / (lyMax - lyMin)) * ph;
+
+  [[10,"10×"],[100,"100×"],[1000,"1,000×"],[10000,"10,000×"]].forEach(([yv,lbl]) => {
+    const y = sy(yv);
+    svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: y, y2: y, class: "gridline" }));
+    svg.appendChild(el("text", { x: pad.l - 5, y: y + 3, "text-anchor": "end", class: "tick-label" }, lbl));
+  });
+  [[1,"1"],[8,"8"],[32,"32"],[128,"128"],[512,"512"],[2048,"2,048"],[8192,"8,192"]].forEach(([xv,lbl]) => {
+    const x = sx(xv);
+    svg.appendChild(el("line", { x1: x, x2: x, y1: pad.t, y2: baseY, class: "gridline" }));
+    svg.appendChild(el("text", { x: x, y: baseY + 13, "text-anchor": "middle", class: "tick-label" }, lbl));
+  });
+
+  // 64-core CPU reference line (~35x)
+  const y64 = sy(35);
+  svg.appendChild(el("line", {
+    x1: pad.l, x2: W - pad.r, y1: y64, y2: y64,
+    stroke: "var(--muted-foreground)", "stroke-width": 1.3, "stroke-dasharray": "4 3", opacity: 0.8
+  }));
+  svg.appendChild(el("text", {
+    x: W - pad.r + 3, y: y64 + 3, "text-anchor": "start",
+    fill: "var(--muted-foreground)", class: "tick-label"
+  }, "64c"));
+
+  svg.appendChild(el("line", { x1: pad.l, x2: W - pad.r, y1: baseY, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("line", { x1: pad.l, x2: pad.l, y1: pad.t, y2: baseY, class: "axis-line" }));
+  svg.appendChild(el("text", { x: pad.l + pw / 2, y: H - 3, "text-anchor": "middle", class: "axis-label" }, "Batch Size B (devices in parallel)"));
+  svg.appendChild(el("text", {
+    x: 11, y: pad.t + ph / 2, "text-anchor": "middle", class: "axis-label",
+    transform: `rotate(-90 11 ${pad.t + ph / 2})`
+  }, "Speedup vs. 1-Core CPU"));
+
+  list.forEach(s => {
+    const d = Bs.map((b, i) => `${i === 0 ? "M" : "L"}${sx(b).toFixed(1)},${sy(s.vals[i]).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2.2 }));
+    Bs.forEach((b, i) => {
+      svg.appendChild(el("circle", { cx: sx(b).toFixed(1), cy: sy(s.vals[i]).toFixed(1), r: 3.1, fill: s.color }));
+    });
+    const lastX = sx(8192), lastY = sy(s.vals[s.vals.length - 1]);
+    svg.appendChild(el("text", {
+      x: (lastX + 4).toFixed(1), y: (lastY + s.dy).toFixed(1),
+      "text-anchor": "start", fill: s.color, class: "pt-label"
+    }, s.end));
+  });
+}
+
+drawBatch("b-h100", h100);
+drawBatch("b-a100", a100);
+</script>
+</body>
+</html>

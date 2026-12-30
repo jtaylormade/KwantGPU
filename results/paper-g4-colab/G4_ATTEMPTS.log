@@ -1,0 +1,201 @@
+Colab G4 allocation attempts (Phase 2)
+Command: /home/jacob/.local/bin/colab new -s kwantgpu-g4-bench --gpu G4
+Baseline: 0 active sessions confirmed after stopping L4 at 2026-12-20 ~22:17Z.
+Per-attempt local timeout: 120 s for attempt 1, 220 s for attempts 2-8.
+Pause between failed attempts: >=120 s, with `colab sessions` checked between attempts.
+
+Attempt 1
+  start UTC: 2026-12-20T22:17:30Z
+  stdout: [colab] Creating session 'kwantgpu-g4-bench'...
+  result: local `timeout 120` expired (rc=124) before backend response; no session created
+  end UTC: 2026-12-20T22:19:30Z
+  colab sessions: No active sessions found on server.
+
+Attempt 2 (after 120 s pause)
+  start UTC: 2026-12-20T22:21:30Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1, HTTP 503
+  end UTC: 2026-12-20T22:24:42Z
+  colab sessions: No active sessions found on server.
+
+Attempt 3 (after >=120 s pause)
+  start UTC: 2026-12-20T22:26:45Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:29:57Z
+  colab sessions: No active sessions found on server.
+
+Attempt 4 (after >=120 s pause)
+  start UTC: 2026-12-20T22:32:00Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:35:12Z
+  colab sessions: No active sessions found on server.
+
+Attempt 5 (after >=120 s pause)
+  start UTC: 2026-12-20T22:37:15Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:40:27Z
+  colab sessions: No active sessions found on server.
+
+Attempt 6 (after >=120 s pause)
+  start UTC: 2026-12-20T22:42:30Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:45:43Z
+  colab sessions: No active sessions found on server.
+
+Attempt 7 (after >=120 s pause)
+  start UTC: 2026-12-20T22:47:45Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:50:57Z
+  colab sessions: No active sessions found on server.
+
+Attempt 8 (after >=120 s pause)
+  start UTC: 2026-12-20T22:53:00Z
+  result: rc=1, HTTP 503 (same message as Attempt 2)
+  end UTC: 2026-12-20T22:56:13Z
+  colab sessions: No active sessions found on server.
+
+Final status: all 8 attempts exhausted (1 client-side 120 s timeout + 7 backend HTTP 503s).
+Final `colab sessions`: No active sessions found on server.
+
+Phase 3: renewed G4 allocation loop (started 2026-12-21T00:46:55Z)
+Command: /home/jacob/.local/bin/colab new -s kwantgpu-g4-bench --gpu G4
+Per-attempt timeout: 300 s; pause between failed attempts: 180 s; max attempts: 15
+
+Attempt 1 (Phase 3)
+  start UTC: 2026-12-21T00:46:55Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T00:50:08Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 2 (Phase 3)
+  start UTC: 2026-12-21T00:53:09Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T00:56:22Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 3 (Phase 3)
+  start UTC: 2026-12-21T00:59:23Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:02:36Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 4 (Phase 3)
+  start UTC: 2026-12-21T01:05:38Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:08:51Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 5 (Phase 3)
+  start UTC: 2026-12-21T01:11:52Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:15:05Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 6 (Phase 3)
+  start UTC: 2026-12-21T01:18:07Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:21:20Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 7 (Phase 3)
+  start UTC: 2026-12-21T01:24:21Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:27:34Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 8 (Phase 3)
+  start UTC: 2026-12-21T01:30:35Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:33:48Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 9 (Phase 3)
+  start UTC: 2026-12-21T01:36:49Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:40:02Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 10 (Phase 3)
+  start UTC: 2026-12-21T01:43:04Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:46:18Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 11 (Phase 3)
+  start UTC: 2026-12-21T01:49:19Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:52:33Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 12 (Phase 3)
+  start UTC: 2026-12-21T01:55:35Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T01:58:48Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 13 (Phase 3)
+  start UTC: 2026-12-21T02:01:49Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T02:05:02Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 14 (Phase 3)
+  start UTC: 2026-12-21T02:08:03Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T02:11:16Z
+  colab sessions: [colab] No active sessions found on server.
+
+Attempt 15 (Phase 3)
+  start UTC: 2026-12-21T02:14:17Z
+  stdout:
+    [colab] Creating session 'kwantgpu-g4-bench'...
+    [colab] Backend returned HTTP 503 while allocating G4. If this is a newly entitled or first-time Colab account, open https://colab.research.google.com/ once in a browser to accept the Colab Terms of Service. Otherwise, capacity for this runtime may be temporarily unavailable; wait and retry, try another accelerator, or check `colab sessions`.
+  result: rc=1
+  end UTC: 2026-12-21T02:17:30Z
+  colab sessions: [colab] No active sessions found on server.
+Final status: all 15 Phase 3 attempts exhausted.
+Final `colab sessions`: [colab] No active sessions found on server.

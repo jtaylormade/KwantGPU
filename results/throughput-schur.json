@@ -1,0 +1,82 @@
+{
+  "reference": "pipeline-reference.npz",
+  "streams": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "points": 12,
+  "schur": true,
+  "nd_levels": null,
+  "repeats": 3,
+  "width": 256,
+  "indices": [
+    0,
+    4,
+    9,
+    13,
+    17,
+    21,
+    26,
+    30,
+    34,
+    38,
+    43,
+    47
+  ],
+  "results": [
+    {
+      "streams": 1,
+      "sweep_s": [
+        0.6666856739902869,
+        0.637230699067004,
+        0.6414547999156639
+      ],
+      "median_ms_per_point": 53.45456665963866,
+      "max_error_s": 4.002233617808862e-12,
+      "max_error_t": 7.58859641791787e-12,
+      "free_before_bytes": 50498633728,
+      "min_free_after_batches_bytes": 50114854912
+    },
+    {
+      "streams": 2,
+      "sweep_s": [
+        0.527176346979104,
+        0.5144169279374182,
+        0.5136969039449468
+      ],
+      "median_ms_per_point": 42.86807732811818,
+      "max_error_s": 3.765045769125082e-12,
+      "max_error_t": 7.16227077646181e-12,
+      "free_before_bytes": 50169380864,
+      "min_free_after_batches_bytes": 49749950464
+    },
+    {
+      "streams": 3,
+      "sweep_s": [
+        0.5117114670574665,
+        0.5085690249688923,
+        0.5017865470144898
+      ],
+      "median_ms_per_point": 42.380752080741026,
+      "max_error_s": 4.537706173239761e-12,
+      "max_error_t": 1.3965717471364769e-11,
+      "free_before_bytes": 49812865024,
+      "min_free_after_batches_bytes": 49322131456
+    },
+    {
+      "streams": 4,
+      "sweep_s": [
+        0.511182319954969,
+        0.4997841069707647,
+        0.4991668099537492
+      ],
+      "median_ms_per_point": 41.648675580897056,
+      "max_error_s": 5.181495968005654e-12,
+      "max_error_t": 9.965361869035405e-12,
+      "free_before_bytes": 49393434624,
+      "min_free_after_batches_bytes": 48864952320
+    }
+  ]
+}

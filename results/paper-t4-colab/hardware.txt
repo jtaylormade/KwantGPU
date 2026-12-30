@@ -1,0 +1,174 @@
+$ nvidia-smi
+Sun Dec 20 23:00:21 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   38C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+
+$ nvidia-smi --query-gpu=name,driver_version,memory.total,memory.free,compute_cap --format=csv,noheader
+Tesla T4, 580.82.07, 15360 MiB, 14913 MiB, 7.5
+
+
+$ lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           46 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU @ 2.00GHz
+CPU family:                              6
+Model:                                   85
+Thread(s) per core:                      2
+Core(s) per socket:                      1
+Socket(s):                               1
+Stepping:                                3
+BogoMIPS:                                4000.29
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat md_clear arch_capabilities
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               32 KiB (1 instance)
+L1i cache:                               32 KiB (1 instance)
+L2 cache:                                1 MiB (1 instance)
+L3 cache:                                38.5 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Vulnerable
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Mitigation; PTE Inversion
+Vulnerability Mds:                       Vulnerable; SMT Host state unknown
+Vulnerability Meltdown:                  Vulnerable
+Vulnerability Mmio stale data:           Vulnerable
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Vulnerable
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Vulnerable
+Vulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+Vulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Vulnerable
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Vulnerable
+Vulnerability Vmscape:                   Not affected
+
+
+$ python --version && pip list
+Python 3.13.18
+Package                                  Version
+---------------------------------------- --------------------
+absl-py                                  2.0.0
+accelerate                               1.16.0
+access                                   1.1.10.post3
+affine                                   3.0.1
+aiofiles                                 25.1.0
+aiohappyeyeballs                         2.7.1
+aiohttp                                  3.14.5
+aiosignal                                1.4.0
+aiosqlite                                0.22.1
+alabaster                                1.0.0
+albucore                                 0.0.24
+albumentations                           2.0.8
+ale-py                                   0.12.1
+altair                                   6.4.0
+annotated-doc                            0.0.7
+annotated-types                          0.8.0
+anyio                                    4.16.0
+anywidget                                0.9.21
+apsw                                     3.55.0.0
+argon2-cffi                              25.1.0
+argon2-cffi-bindings                     26.2.0
+array_record                             0.10.0
+arrow                                    1.4.0
+arviz                                    0.22.0
+astropy                                  7.2.4
+astropy-iers-data                        0.2026.12.14.0.39.43
+astunparse                               1.6.3
+atpublic                                 5.1
+attrs                                    26.1.0
+audioop-lts                              0.2.2
+audioread                                3.1.0
+Authlib                                  1.9.12
+autograd                                 1.9.1
+babel                                    2.19.0
+backcall                                 0.2.0
+beartype                                 0.23.1
+beautifulsoup4                           4.13.5
+betterproto                              2.0.0b7
+bigframes                                2.55.0
+bigquery-magics                          0.14.0
+bleach                                   6.4.0
+blinker                                  1.9.0
+blis                                     1.3.4
+blobfile                                 4.0.0
+blosc2                                   4.17.0
+bokeh                                    3.8.2
+Bottleneck                               1.4.2
+bqplot                                   0.12.47
+branca                                   0.8.2
+brotli                                   1.2.1
+CacheControl                             0.15.0
+cachetools                               6.2.6
+catalogue                                2.0.10
+certifi                                  2026.11.20
+cffi                                     2.1.1
+chardet                                  5.2.0
+charset-normalizer                       3.4.9
+clarabel                                 0.11.1
+click                                    8.5.1
+cligj                                    0.7.2
+cloudpathlib                             0.26.0
+cloudpickle                              3.1.3
+cmake                                    3.31.10
+cmdstanpy                                2.0.0
+colorcet                                 3.2.1
+colorlover                               0.3.0
+community                                1.0.0b1
+confection                               1.3.4
+cons                                     0.4.7
+contourpy                                1.4.0
+cpsat-logutils                           1.0.0
+cramjam                                  2.15.0
+cryptography                             51.0.1
+cucim-cu13                               26.6.0
+cuda-bindings                            13.0.3
+cuda-core                                0.7.0
+cuda-pathfinder                          1.10.0
+cuda-python                              13.0.3
+cuda-toolkit                             13.0.3.0
+cudf-cu13                                26.6.0
+cudf-polars-cu13                         26.6.0
+cufflinks                                0.17.3
+cuml-cu13                                26.6.0
+cupy-cuda13x                             14.0.1
+curl_cffi                                0.17.1
+cuvs-cu13                                26.6.0
+cvxopt                                   1.3.2
+cvxpy                                    1.6.7
+cwevals                                  0.0.1b3
+cycler                                   0.12.1
+cyipopt                                  1.5.0
+cymem                                    2.0.16
+Cython                                   3.0.12
+dask                                     2026.1.1
+dask-cuda                                26.6.0
+dask-cudf-cu13                           26.6.0
+datasets                                 5.0.1
+db-dtypes                                1.9.0
+

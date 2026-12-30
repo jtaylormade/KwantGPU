@@ -1,0 +1,82 @@
+{
+  "case": "graphene",
+  "points": 96,
+  "sites": 616,
+  "orbitals": 616,
+  "method": "full",
+  "trial": 1,
+  "setup_s": 0.031296945991925895,
+  "runs": [
+    {
+      "wall_s": 0.552208567969501,
+      "total_s": 0.5835055139614269,
+      "method": "chain",
+      "orbitals": 616,
+      "retained": 22,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 1,
+      "mode_misses": 1,
+      "leads_s": 0.010489337961189449,
+      "reduce_s": 0.24674132408108562,
+      "finish_s": 0.010486974031664431,
+      "backend": "cuda",
+      "min_t": [
+        0.34913865016756895
+      ],
+      "max_t": [
+        3.9510031580177722
+      ],
+      "max_abs_t": 6.320499679191016e-13,
+      "max_abs_s": 3.386879762554642e-12
+    },
+    {
+      "wall_s": 0.01760360400658101,
+      "total_s": 0.01760360400658101,
+      "method": "chain",
+      "orbitals": 616,
+      "retained": 22,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 1,
+      "mode_misses": 0,
+      "leads_s": 3.847060725092888e-06,
+      "reduce_s": 0.006560079986229539,
+      "finish_s": 0.009990599006414413,
+      "backend": "cuda",
+      "min_t": [
+        0.34913865016756895
+      ],
+      "max_t": [
+        3.9510031580177722
+      ],
+      "max_abs_t": 6.320499679191016e-13,
+      "max_abs_s": 3.386879762554642e-12
+    },
+    {
+      "wall_s": 0.018149144016206264,
+      "total_s": 0.018149144016206264,
+      "method": "chain",
+      "orbitals": 616,
+      "retained": 22,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 1,
+      "mode_misses": 0,
+      "leads_s": 2.7150381356477737e-06,
+      "reduce_s": 0.006547444965690374,
+      "finish_s": 0.010297158965840936,
+      "backend": "cuda",
+      "min_t": [
+        0.34913865016756895
+      ],
+      "max_t": [
+        3.9510031580177722
+      ],
+      "max_abs_t": 6.320499679191016e-13,
+      "max_abs_s": 3.386879762554642e-12
+    }
+  ],
+  "affine": true,
+  "direct": false
+}

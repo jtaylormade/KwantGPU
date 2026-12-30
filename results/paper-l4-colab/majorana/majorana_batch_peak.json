@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T22:16:31Z",
+    "hostname": "da12293d5249",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "kwant": "1.5.0",
+    "cupy": "13.6.0",
+    "cuda_runtime": 12090,
+    "repo_commit": "b187804ae139e932a35523e71693b44f04b21228",
+    "gpu_name": "NVIDIA L4",
+    "gpu_total_mb": 22563.125,
+    "cc": "8.9",
+    "description": "Peak B=8,192 majorana_1d batch_devices point (100-site majorana_1d scaling target, float64 & float32, out=cupy/numpy), using benchmarks.paper_scaling._run_batch_scaling."
+  },
+  "target": "majorana_1d",
+  "batch": 8192,
+  "rows": [
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float64",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "status": "ok",
+      "latency_ms": 29.801284999848576,
+      "devices_per_s": 274887.4754911281,
+      "stock_1core_s_per_dev": 0.03317078750001201,
+      "speedup_vs_1core": 9118.234035930971,
+      "speedup_vs_multicore": 1139.7792544913714,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 825466880,
+      "gpu_mem": {
+        "pool_used_bytes": 8152064,
+        "pool_total_bytes": 1468568064,
+        "vram_used_bytes": 1684013056,
+        "vram_total_bytes": 23659151360
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float64",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "status": "ok",
+      "latency_ms": 31.828608000068925,
+      "devices_per_s": 257378.5193490793,
+      "stock_1core_s_per_dev": 0.03317078750001201,
+      "speedup_vs_1core": 8537.448172396038,
+      "speedup_vs_multicore": 1067.1810215495047,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 833855488,
+      "gpu_mem": {
+        "pool_used_bytes": 812032,
+        "pool_total_bytes": 1469628416,
+        "vram_used_bytes": 1684013056,
+        "vram_total_bytes": 23659151360
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "status": "ok",
+      "latency_ms": 16.622407999875577,
+      "devices_per_s": 492828.7165169643,
+      "stock_1core_s_per_dev": 0.03317078750001201,
+      "speedup_vs_1core": 16347.516629487884,
+      "speedup_vs_multicore": 2043.4395786859855,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 833855488,
+      "gpu_mem": {
+        "pool_used_bytes": 7222272,
+        "pool_total_bytes": 740450816,
+        "vram_used_bytes": 956301312,
+        "vram_total_bytes": 23659151360
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "status": "ok",
+      "latency_ms": 18.14228200009893,
+      "devices_per_s": 451541.87328558386,
+      "stock_1core_s_per_dev": 0.03317078750001201,
+      "speedup_vs_1core": 14977.999526113452,
+      "speedup_vs_multicore": 1872.2499407641815,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 836214784,
+      "gpu_mem": {
+        "pool_used_bytes": 406528,
+        "pool_total_bytes": 741236736,
+        "vram_used_bytes": 958398464,
+        "vram_total_bytes": 23659151360
+      }
+    }
+  ],
+  "accuracy_peak_batch": {
+    "max_abs_fp32_vs_fp64": 0.0020090642271157755,
+    "shape": [
+      8192,
+      4,
+      4
+    ],
+    "n_elements": 131072
+  }
+}

@@ -1,0 +1,18 @@
+
+=== Majorana peak batch B=8192 (majorana_1d scaling target) ===
+[batch:majorana_1d] float64 B=8192 out=cupy  lat= 104.43ms thru=  78447.1 dev/s spd1=2583.6x
+[batch:majorana_1d] float64 B=8192 out=numpy lat= 104.96ms thru=  78046.1 dev/s spd1=2570.4x
+[batch:majorana_1d] float32 B=8192 out=cupy  lat=  88.19ms thru=  92885.7 dev/s spd1=3059.2x
+[batch:majorana_1d] float32 B=8192 out=numpy lat=  89.49ms thru=  91542.4 dev/s spd1=3014.9x
+peak B=8192 accuracy max|T_fp32-T_fp64|=2.009e-03
+Saved out/majorana/majorana_batch_peak.json and .md
+
+=== Majorana 524,288-eval ML dataset demo (float64 & float32) ===
+[majorana] grid=32x16x32x32=524,288 L=100 backend=cuda
+  fp64: 12.963s (40,444 evals/s)
+  fp32: 17.048s (30,753 evals/s)
+  val (64 pts): fp64 max=1.81e-13 fp32 max=1.87e-04
+Saved Majorana dataset results to /content/out/majorana/{majorana_demo.json,majorana_demo.md,majorana_phase_slice.json}
+Saved Majorana demo into out/majorana
+
+MAJORANA DONE (46.3s)

@@ -1,0 +1,87 @@
+{
+  "case": "rashba12",
+  "points": 96,
+  "sites": 144,
+  "orbitals": 576,
+  "method": "compile",
+  "trial": 3,
+  "setup_s": 0.011900009936653078,
+  "runs": [
+    {
+      "wall_s": 0.022535420954227448,
+      "total_s": 0.022535420954227448,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 0,
+      "unique_blocks": 0,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "reused_lead_groups": 96,
+      "compiled_leads": 2,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591962
+      ],
+      "max_t": [
+        4.42937616762047
+      ],
+      "max_abs_t": 1.1079137607339362e-11
+    },
+    {
+      "wall_s": 0.02204327203799039,
+      "total_s": 0.02204327203799039,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 0,
+      "unique_blocks": 0,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "reused_lead_groups": 96,
+      "compiled_leads": 2,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591962
+      ],
+      "max_t": [
+        4.42937616762047
+      ],
+      "max_abs_t": 1.1079137607339362e-11
+    },
+    {
+      "wall_s": 0.021739937947131693,
+      "total_s": 0.021739937947131693,
+      "points": 96,
+      "lead_groups": 96,
+      "lead_fallbacks": 0,
+      "blocks": 0,
+      "unique_blocks": 0,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "reused_lead_groups": 96,
+      "compiled_leads": 2,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 2,
+      "backend": "cuda",
+      "min_t": [
+        3.0713002750591962
+      ],
+      "max_t": [
+        4.42937616762047
+      ],
+      "max_abs_t": 1.1079137607339362e-11
+    }
+  ],
+  "affine": false,
+  "direct": true,
+  "prime_s": 0.7807355559198186,
+  "gate_offset": -0.25
+}

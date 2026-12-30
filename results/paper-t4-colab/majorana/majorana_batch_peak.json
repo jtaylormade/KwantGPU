@@ -1,0 +1,119 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T23:18:39Z",
+    "hostname": "eb602a429c18",
+    "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "kwant": "1.5.0",
+    "cupy": "13.6.0",
+    "cuda_runtime": 12090,
+    "repo_commit": "cf2ce0cc2f5f1f61df62a15aa948f6d26d01c7f8",
+    "gpu_name": "Tesla T4",
+    "gpu_total_mb": 14912.6875,
+    "cc": "7.5",
+    "description": "Peak B=8,192 majorana_1d batch_devices point (100-site majorana_1d scaling target, float64 & float32, out=cupy/numpy), using benchmarks.paper_scaling._run_batch_scaling."
+  },
+  "target": "majorana_1d",
+  "batch": 8192,
+  "rows": [
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float64",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "status": "ok",
+      "latency_ms": 104.42707299989706,
+      "devices_per_s": 78447.09005688663,
+      "stock_1core_s_per_dev": 0.03293457099994157,
+      "speedup_vs_1core": 2583.621257217343,
+      "speedup_vs_multicore": 322.9526571521679,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 775725056,
+      "gpu_mem": {
+        "pool_used_bytes": 8152064,
+        "pool_total_bytes": 1468568064,
+        "vram_used_bytes": 1590558720,
+        "vram_total_bytes": 15637086208
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float64",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "status": "ok",
+      "latency_ms": 104.96366999996098,
+      "devices_per_s": 78046.05155291392,
+      "stock_1core_s_per_dev": 0.03293457099994157,
+      "speedup_vs_1core": 2570.4132261345435,
+      "speedup_vs_multicore": 321.30165326681794,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 784113664,
+      "gpu_mem": {
+        "pool_used_bytes": 812032,
+        "pool_total_bytes": 1469628416,
+        "vram_used_bytes": 1590558720,
+        "vram_total_bytes": 15637086208
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "cupy",
+      "status": "ok",
+      "latency_ms": 88.19437100009964,
+      "devices_per_s": 92885.7466423877,
+      "stock_1core_s_per_dev": 0.03293457099994157,
+      "speedup_vs_1core": 3059.1522176763024,
+      "speedup_vs_multicore": 382.3940272095378,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 784113664,
+      "gpu_mem": {
+        "pool_used_bytes": 7222272,
+        "pool_total_bytes": 740450816,
+        "vram_used_bytes": 862846976,
+        "vram_total_bytes": 15637086208
+      }
+    },
+    {
+      "target": "majorana_1d",
+      "sites": 100,
+      "precision": "float32",
+      "backend": "cuda",
+      "batch": 8192,
+      "out_mode": "numpy",
+      "status": "ok",
+      "latency_ms": 89.48862200008989,
+      "devices_per_s": 91542.36389953319,
+      "stock_1core_s_per_dev": 0.03293457099994157,
+      "speedup_vs_1core": 3014.9084833516636,
+      "speedup_vs_multicore": 376.86356041895795,
+      "cpu_workers": 8,
+      "cpu_rss_bytes": 787333120,
+      "gpu_mem": {
+        "pool_used_bytes": 406528,
+        "pool_total_bytes": 741236736,
+        "vram_used_bytes": 864944128,
+        "vram_total_bytes": 15637086208
+      }
+    }
+  ],
+  "accuracy_peak_batch": {
+    "max_abs_fp32_vs_fp64": 0.0020090642271157755,
+    "shape": [
+      8192,
+      4,
+      4
+    ],
+    "n_elements": 131072
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "rashba12_fresh": {
+    "files": 3,
+    "cold_median_ms": 782.03,
+    "warm_median_ms": 52.95,
+    "warm_min_ms": 49.67,
+    "warm_max_ms": 57.55,
+    "max_abs_t": 3.148858951362854e-11,
+    "max_fallbacks": 0
+  },
+  "rashba_fresh": {
+    "files": 3,
+    "cold_median_ms": 1560.31,
+    "warm_median_ms": 295.19,
+    "warm_min_ms": 290.71,
+    "warm_max_ms": 298.29,
+    "max_abs_t": 8.08686451136964e-12,
+    "max_fallbacks": 0
+  },
+  "rashba_map_fresh": {
+    "files": 3,
+    "cold_median_ms": 2735.37,
+    "warm_median_ms": 1451.26,
+    "warm_min_ms": 1448.62,
+    "warm_max_ms": 1461.61,
+    "max_abs_t": 2.3887558597834868e-11,
+    "max_fallbacks": 0
+  },
+  "qpc": {
+    "files": 3,
+    "cold_median_ms": 570.6,
+    "warm_median_ms": 18.22,
+    "warm_min_ms": 17.94,
+    "warm_max_ms": 18.54,
+    "max_abs_t": 1.7474910407599964e-13,
+    "max_fallbacks": 0
+  },
+  "etched": {
+    "files": 3,
+    "cold_median_ms": 541.81,
+    "warm_median_ms": 19.24,
+    "warm_min_ms": 19.07,
+    "warm_max_ms": 19.74,
+    "max_abs_t": 1.028066520802895e-13,
+    "max_fallbacks": 0
+  },
+  "energy": {
+    "files": 3,
+    "cold_median_ms": 831.08,
+    "warm_median_ms": 15.7,
+    "warm_min_ms": 15.2,
+    "warm_max_ms": 16.15,
+    "max_abs_t": 1.6139090064370976e-11,
+    "max_fallbacks": 0
+  }
+}

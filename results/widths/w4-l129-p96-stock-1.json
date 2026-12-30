@@ -1,0 +1,15 @@
+{
+  "method": "stock",
+  "trial": 1,
+  "width": 4,
+  "length": 129,
+  "points": 96,
+  "setup_s": 0.012483209953643382,
+  "runs": [
+    {
+      "wall_s": 1.4854300000006333,
+      "total_s": 1.4979132099542767,
+      "max_abs_error": 0.0
+    }
+  ]
+}

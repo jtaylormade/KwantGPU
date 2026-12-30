@@ -1,0 +1,16 @@
+
+=== 2D_71x141 N=10011 repeats=3 (mixed only) ===
+  [sweep64 mixed] median=498.403 ms MIXED_STATS={'solves': 18, 'slices': 3264, 'fallback_slices': 0, 'retry_slices': 123, 'cooldown_solves': 0} per_call={'solves': 6.0, 'slices': 1088.0, 'fallback_slices': 0.0, 'retry_slices': 41.0, 'cooldown_solves': 0.0} fallbacks=0 max|T_mixed-T_stock|=9.17e-13 PASS
+  [batch B=32 mixed] median=257.783 ms MIXED_STATS={'solves': 18, 'slices': 1632, 'fallback_slices': 3, 'retry_slices': 105, 'cooldown_solves': 0} per_call={'solves': 6.0, 'slices': 544.0, 'fallback_slices': 1.0, 'retry_slices': 35.0, 'cooldown_solves': 0.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=1.07e-12 PASS
+
+=== 2D_122x246 N=30012 repeats=3 (mixed only) ===
+  [sweep64 mixed] median=1909.982 ms MIXED_STATS={'solves': 24, 'slices': 12480, 'fallback_slices': 96, 'retry_slices': 585, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 4160.0, 'fallback_slices': 32.0, 'retry_slices': 195.0, 'cooldown_solves': 0.0} fallbacks=0 max|T_mixed-T_stock|=1.98e-12 PASS
+  [batch B=32 mixed] median=996.936 ms MIXED_STATS={'solves': 24, 'slices': 6240, 'fallback_slices': 30, 'retry_slices': 270, 'cooldown_solves': 0} per_call={'solves': 8.0, 'slices': 2080.0, 'fallback_slices': 10.0, 'retry_slices': 90.0, 'cooldown_solves': 0.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=1.39e-11 PASS
+
+=== 2D_180x360 N=64800 repeats=2 (mixed only) ===
+  [sweep64 mixed] median=5614.336 ms MIXED_STATS={'solves': 69, 'slices': 8174, 'fallback_slices': 46, 'retry_slices': 578, 'cooldown_solves': 7} per_call={'solves': 34.5, 'slices': 4087.0, 'fallback_slices': 23.0, 'retry_slices': 289.0, 'cooldown_solves': 3.5} fallbacks=0 max|T_mixed-T_stock|=2.09e-12 PASS
+  [batch B=32 mixed] median=2729.018 ms MIXED_STATS={'solves': 24, 'slices': 4032, 'fallback_slices': 24, 'retry_slices': 250, 'cooldown_solves': 4} per_call={'solves': 12.0, 'slices': 2016.0, 'fallback_slices': 12.0, 'retry_slices': 125.0, 'cooldown_solves': 2.0} devices=32 fallbacks=0 max|T_mixed-T_stock|=1.45e-11 PASS
+
+SAVED /content/KwantGPU/out/quadtree_t4_mixed.json
+
+[JOB EXIT CODE] 0

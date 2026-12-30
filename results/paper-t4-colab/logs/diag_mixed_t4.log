@@ -1,0 +1,9 @@
+zgemm_ozaki m=33 max_abs=3.756e+01 rel=9.912e-01
+zgemm_ozaki m=48 max_abs=1.855e-14 rel=4.514e-16
+zgemm_ozaki m=64 max_abs=2.586e-14 rel=5.260e-16
+zgemm_ozaki m=96 max_abs=3.553e-14 rel=5.705e-16
+solve_mixed m=64 max_abs=6.127e-14 rel=1.454e-14
+MIXED_STATS {'solves': 1, 'slices': 4, 'fallback_slices': 0, 'retry_slices': 0, 'cooldown_solves': 0}
+
+
+RC 0

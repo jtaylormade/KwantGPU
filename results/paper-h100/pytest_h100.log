@@ -1,0 +1,206 @@
+....s.......ssssssssssssssssssssssssssssssssssssssssssssssssssssssss.... [  9%]
+............................ssss.....................................F.. [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 66%]
+.....................................................FF...ss............ [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 95%]
+.............s.....................                                      [100%]
+=================================== FAILURES ===================================
+_____________________ test_fp32_hall48_decimate_end_to_end _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x152068d60ad0>
+
+    @cuda
+    def test_fp32_hall48_decimate_end_to_end(monkeypatch):
+        monkeypatch.setenv("KWANTGPU_BACKEND", "cuda")
+        sys, calls = sm.make_case("hall", 48, 96)
+        es = [c["energy"] for c in calls]
+        pts = [c["params"] for c in calls]
+        s64 = kg.Scan(sys, compile=True, precision="float64")
+        s32 = kg.Scan(sys, compile=True, precision="float32")
+        t64 = s64.transmissions(es, params=pts)
+        t32 = s32.transmissions(es, params=pts)
+        assert t32.dtype == np.float32
+        assert np.isfinite(t32).all()
+        assert s32.stats["lead_fallbacks"] == 0
+>       assert np.max(np.abs(t32 - t64)) < 5e-2
+E       AssertionError: assert 0.06784889824503537 < 0.05
+E        +  where 0.06784889824503537 = <function max at 0x152085697e30>(array([[[4.00826109e-05, 1.88714111e-04, 7.04867852e-05],\n        [2.69586600e-04, 1.17396263e-04, 1.30862291e-04],\n  ...,\n        [5.25484478e-05, 3.45241242e-05, 1.38071357e-06],\n        [7.90907109e-05, 2.53720617e-06, 1.57086156e-06]]]))
+E        +    where <function max at 0x152085697e30> = np.max
+E        +    and   array([[[4.00826109e-05, 1.88714111e-04, 7.04867852e-05],\n        [2.69586600e-04, 1.17396263e-04, 1.30862291e-04],\n  ...,\n        [5.25484478e-05, 3.45241242e-05, 1.38071357e-06],\n        [7.90907109e-05, 2.53720617e-06, 1.57086156e-06]]]) = <ufunc 'absolute'>((array([[[1.27378197e+01, 5.94754028e+00, 6.79043770e+00],\n        [1.09988689e+01, 1.20621548e+01, 1.06380367e+00],\n  ...828623e+00, 5.03540707e+00, 1.71402432e-02],\n        [9.54243064e-01, 5.02233028e+00, 5.97664833e+00]]], dtype=float32) - array([[[1.27378598e+01, 5.94735157e+00, 6.79050819e+00],\n        [1.09985994e+01, 1.20622722e+01, 1.06367281e+00],\n  ...,\n        [5.01823368e+00, 5.03537254e+00, 1.71388625e-02],\n        [9.54322155e-01, 5.02232775e+00, 5.97664990e+00]]])))
+E        +      where <ufunc 'absolute'> = np.abs
+
+test_fp32.py:340: AssertionError
+_____________________ test_fresh_ballistic_wire[mumps-cpu] _____________________
+
+backend = 'mumps-cpu'
+
+    @gpu
+    @pytest.mark.parametrize("backend", ["mumps-cpu", "mumps-gpu", "cudss"])
+    def test_fresh_ballistic_wire(backend):
+        sample = wire(12, 24, disorder=0)
+>       s = TransportSolver(backend).smatrix(sample, 0.37, in_leads=[0], out_leads=[1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_transport.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+solvers.py:22: in __init__
+    self.native = CDLL(str(Path(__file__).with_name("libtransport.so"))).transport_solve
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <CDLL '/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so', handle 0 at 0x151e343de5a0>
+name = '/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so'
+mode = 0, handle = None, use_errno = False, use_last_error = False
+winmode = None
+
+    def __init__(self, name, mode=DEFAULT_MODE, handle=None,
+                 use_errno=False,
+                 use_last_error=False,
+                 winmode=None):
+        if name:
+            name = _os.fspath(name)
+        self._name = name
+        flags = self._func_flags_
+        if use_errno:
+            flags |= _FUNCFLAG_USE_ERRNO
+        if use_last_error:
+            flags |= _FUNCFLAG_USE_LASTERROR
+        if _sys.platform.startswith("aix"):
+            """When the name contains ".a(" and ends with ")",
+               e.g., "libFOO.a(libFOO.so)" - this is taken to be an
+               archive(member) syntax for dlopen(), and the mode is adjusted.
+               Otherwise, name is presented to dlopen() as a file argument.
+            """
+            if name and name.endswith(")") and ".a(" in name:
+                mode |= ( _os.RTLD_MEMBER | _os.RTLD_NOW )
+        if _os.name == "nt":
+            if winmode is not None:
+                mode = winmode
+            else:
+                import nt
+                mode = nt._LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+                if '/' in name or '\\' in name:
+                    self._name = nt._getfullpathname(self._name)
+                    mode |= nt._LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+    
+        class _FuncPtr(_CFuncPtr):
+            _flags_ = flags
+            _restype_ = self._func_restype_
+        self._FuncPtr = _FuncPtr
+    
+        if handle is None:
+>           self._handle = _dlopen(self._name, mode)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OSError: /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+
+../cenv/lib/python3.12/ctypes/__init__.py:379: OSError
+_____________________ test_fresh_ballistic_wire[mumps-gpu] _____________________
+
+backend = 'mumps-gpu'
+
+    @gpu
+    @pytest.mark.parametrize("backend", ["mumps-cpu", "mumps-gpu", "cudss"])
+    def test_fresh_ballistic_wire(backend):
+        sample = wire(12, 24, disorder=0)
+>       s = TransportSolver(backend).smatrix(sample, 0.37, in_leads=[0], out_leads=[1])
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_transport.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+solvers.py:22: in __init__
+    self.native = CDLL(str(Path(__file__).with_name("libtransport.so"))).transport_solve
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <CDLL '/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so', handle 0 at 0x151df083abd0>
+name = '/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so'
+mode = 0, handle = None, use_errno = False, use_last_error = False
+winmode = None
+
+    def __init__(self, name, mode=DEFAULT_MODE, handle=None,
+                 use_errno=False,
+                 use_last_error=False,
+                 winmode=None):
+        if name:
+            name = _os.fspath(name)
+        self._name = name
+        flags = self._func_flags_
+        if use_errno:
+            flags |= _FUNCFLAG_USE_ERRNO
+        if use_last_error:
+            flags |= _FUNCFLAG_USE_LASTERROR
+        if _sys.platform.startswith("aix"):
+            """When the name contains ".a(" and ends with ")",
+               e.g., "libFOO.a(libFOO.so)" - this is taken to be an
+               archive(member) syntax for dlopen(), and the mode is adjusted.
+               Otherwise, name is presented to dlopen() as a file argument.
+            """
+            if name and name.endswith(")") and ".a(" in name:
+                mode |= ( _os.RTLD_MEMBER | _os.RTLD_NOW )
+        if _os.name == "nt":
+            if winmode is not None:
+                mode = winmode
+            else:
+                import nt
+                mode = nt._LOAD_LIBRARY_SEARCH_DEFAULT_DIRS
+                if '/' in name or '\\' in name:
+                    self._name = nt._getfullpathname(self._name)
+                    mode |= nt._LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
+    
+        class _FuncPtr(_CFuncPtr):
+            _flags_ = flags
+            _restype_ = self._func_restype_
+        self._FuncPtr = _FuncPtr
+    
+        if handle is None:
+>           self._handle = _dlopen(self._name, mode)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OSError: /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/libtransport.so: cannot open shared object file: No such file or directory
+
+../cenv/lib/python3.12/ctypes/__init__.py:379: OSError
+=============================== warnings summary ===============================
+test_wire_edges.py::test_resonance_energy_dense_oracle[0]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.24e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[0.5]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.16e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-0.5]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.72e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[2]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.14e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_energy_dense_oracle[-2]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=2.22e-08). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=7.13e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[cpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+test_wire_edges.py::test_resonance_gate_sweep[gpu-True]
+  /scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/KwantGPU/_kwantgpu/wire_split.py:82: WireConditionWarning: Sensitive contact solve (rcond=5.04e-09). Check against full Kwant near narrow resonances.
+    internal = solve_contact(center, self.rhs, overwrite=True)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED test_fp32.py::test_fp32_hall48_decimate_end_to_end - AssertionError: a...
+FAILED test_transport.py::test_fresh_ballistic_wire[mumps-cpu] - OSError: /sc...
+FAILED test_transport.py::test_fresh_ballistic_wire[mumps-gpu] - OSError: /sc...
+3 failed, 688 passed, 64 skipped, 13 warnings in 303.04s (0:05:03)

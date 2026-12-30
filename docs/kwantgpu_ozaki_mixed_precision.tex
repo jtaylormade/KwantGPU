@@ -1,0 +1,227 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!60!black,
+}
+
+\definecolor{accent}{RGB}{13, 148, 136}
+\definecolor{slate}{RGB}{51, 65, 85}
+\definecolor{softbg}{RGB}{241, 245, 249}
+
+\newsavebox{\keyboxsave}
+\newenvironment{keybox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\keyboxsave}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+  \textbf{\color{accent}#1}\par\smallskip\small
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{accent}{softbg}{\usebox{\keyboxsave}}%
+  \par\medskip
+}
+
+\title{\textbf{Exact FP64 Quantum Transport on Low-FP64 GPUs}\\[4pt]
+\large Mathematical \& Roofline Guide to KwantGPU's Ozaki INT8 Scheme\\
+and FP32-LU + FP64 Iterative Refinement (\texttt{precision="mixed"})}
+\author{KwantGPU Technical Note}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern AI and workstation GPUs (e.g., NVIDIA T4, L4, RTX~A6000, RTX~PRO~6000 Blackwell) deliver $30\text{--}125$~TFLOPS of FP32 and hundreds of TOPS of INT8 Tensor-Core throughput, while capping native IEEE-754 FP64 hardware at a $1{:}32$ or $1{:}64$ ratio ($0.25\text{--}1.9$~TFLOPS). This note derives the exact mathematical conversion used by \texttt{kwantgpu.Scan(..., precision="mixed")} across all three solver engines (\texttt{chain}, 2D \texttt{quadtree}, and 3D \texttt{cuDSS}) to recover full $\sim 10^{-12}\text{--}10^{-14}$ FP64 accuracy using INT8 Tensor Cores and FP32 LU factorizations, and explains via a quantitative Roofline analysis why memory-bus bandwidth ($300$~GB/s GDDR6 vs.\ $1{,}555\text{--}3{,}350$~GB/s HBM) governs where the conversion wins.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+
+% =========================================================================
+\section{Hardware Motivation \& Roofline Physics}
+% =========================================================================
+
+In quantum transport (Landauer--B\"uttiker scattering matrices $S(E,\theta)$), the Schur-complement elimination in \texttt{chain} and 2D \texttt{quadtree} consists of batched dense \texttt{complex128} linear solves and matrix multiplications:
+\[
+  S_{bb} \leftarrow S_{bb} - S_{bi}\, S_{ii}^{-1}\, S_{ib}, \qquad S_{ii} \in \mathbb{C}^{W\times W}.
+\]
+In 3D \texttt{cuDSS}, the bottleneck is sparse multifrontal LU factorization $A = LU$ of a $N\times N$ complex sparse matrix followed by triangular solves for $n_{\text{modes}}$ right-hand sides.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{GPU} & \textbf{FP64:FP32} & \textbf{Native FP64} & \textbf{FP32} & \textbf{INT8 Tensor} & \textbf{Memory BW} \\
+\midrule
+Colab T4 (70\,W, Turing) & $1{:}32$ & 0.25 TFLOPS & 8.1 TFLOPS & 130 TOPS & 300 GB/s (GDDR6) \\
+Colab L4 (72\,W, Ada) & $1{:}64$ & 0.47 TFLOPS & 30.3 TFLOPS & 485 TOPS & 300 GB/s (GDDR6) \\
+RTX A6000 (300\,W, Ampere) & $1{:}32$ & 1.21 TFLOPS & 38.7 TFLOPS & 619 TOPS & 768 GB/s (GDDR6) \\
+Colab G4 (RTX PRO 6000) & $1{:}64$ & $\sim 1.9$ TFLOPS & $\sim 125$ TFLOPS & $\sim 2{,}000$ TOPS & 1,800 GB/s (GDDR7) \\
+\midrule
+Zaratan V100 (300\,W) & $1{:}2$ & 7.8 TFLOPS & 15.7 TFLOPS & --- & 900 GB/s (HBM2) \\
+Zaratan A100 (400\,W) & $1{:}2$ & 19.5 TFLOPS & 19.5 TFLOPS & 624 TOPS & 1,555 GB/s (HBM2e) \\
+Zaratan H100 (700\,W) & $1{:}2$ & 67.0 TFLOPS & 67.0 TFLOPS & 1,979 TOPS & 3,350 GB/s (HBM3) \\
+\bottomrule
+\end{tabular}
+\caption{Hardware balance across tested GPU tiers. Datacenter HBM GPUs have $5\times\text{--}11\times$ higher memory bandwidth and $40\times\text{--}140\times$ higher native FP64 throughput than T4/L4.}
+\end{table}
+
+\subsection{Arithmetic Intensity of Complex128 Block Updates}
+A batched complex128 GEMM $C = A B$ of size $W\times W$ performs $8 W^3$ real FLOPs and moves $3 \times 16 W^2 = 48 W^2$ bytes (reading $A, B$, writing $C$), giving an arithmetic intensity of:
+\[
+  I_{\text{FP64}}(W) = \frac{8 W^3}{48 W^2} = \frac{W}{6}\;\text{FLOPs/byte}.
+\]
+The hardware \emph{ridge point} (where compute balances memory bandwidth) is $I^* = \text{Peak FLOPs} / \text{BW}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{H100 (native FP64):} $I^* = 67\text{ TFLOPS} / 3.35\text{ TB/s} = 20\text{ FLOPs/B} \implies$ memory-bound for $W < 120$.
+  \item \textbf{L4 (native FP64):} $I^* = 0.47\text{ TFLOPS} / 0.30\text{ TB/s} = 1.57\text{ FLOPs/B} \implies$ \emph{compute-bound} even at $W = 10$!
+  \item \textbf{L4 (Ozaki INT8):} INT8 Tensor Cores have $485\text{ TOPS} / 0.30\text{ TB/s} = 1{,}617\text{ Ops/B}$, so once native FP64 is replaced by Ozaki INT8, the kernel flips immediately from FP64-compute-bound to \textbf{GDDR6 memory-bus bound}!
+\end{itemize}
+
+\begin{keybox}{Why L4/T4 Looked Slow on Medium-Width Exact FP64}
+On a 300\,GB/s card (T4/L4), medium blocks ($W = 32\text{--}64$, e.g.\ \texttt{hall6}, \texttt{qpc}, \texttt{planar\_jj}) hit a double wall in exact FP64: native FP64 is FLOP-starved ($0.25\text{--}0.47$~TFLOPS), while Ozaki INT8 eliminates the FLOP wall only to run directly into the 300\,GB/s memory wall because 8 INT8 digit slices multiply memory traffic. By contrast, in \texttt{FP32} (1$\times$ traffic, 30\,TFLOPS), L4 immediately jumps $6.3\times\text{--}7.3\times$ and matches A100 FP64 on \texttt{planar\_jj}.
+\end{keybox}
+
+% =========================================================================
+\section{The Ozaki INT8 Scheme (\texttt{zgemm\_ozaki})}
+% =========================================================================
+
+Implemented in \texttt{\_kwantgpu/block\_cuda.py}, \texttt{zgemm\_ozaki} computes the exact complex double-precision product $C = A B$ ($A \in \mathbb{C}^{M\times K}$, $B \in \mathbb{C}^{K\times N}$) using only \textbf{exact INT8 Tensor-Core GEMMs with INT32 accumulation} (\texttt{cublasGemmStridedBatchedEx}, \texttt{CUDA\_R\_8I} $\to$ \texttt{CUDA\_R\_32I}).
+
+\subsection{Step 1: Exact Power-of-Two Row/Column Scaling}
+For each row $i$ of $A$ and each column $j$ of $B$, compute the maximum magnitude over real and imaginary parts:
+\[
+  m^A_i = \max_{k} \max(|\operatorname{Re} A_{ik}|, |\operatorname{Im} A_{ik}|), \qquad
+  m^B_j = \max_{k} \max(|\operatorname{Re} B_{kj}|, |\operatorname{Im} B_{kj}|).
+\]
+Using \texttt{frexp}/\texttt{ldexp}, extract exact powers of two $s^A_i = 2^{e^A_i}$ and $s^B_j = 2^{e^B_j}$ such that the scaled entries satisfy
+\[
+  \tilde{A}_{ik} = 2^{-e^A_i} A_{ik}, \qquad \tilde{B}_{kj} = 2^{-e^B_j} B_{kj}, \qquad
+  |\operatorname{Re}(\cdot)|, |\operatorname{Im}(\cdot)| \le 1.
+\]
+Because multiplying by $2^{-e}$ only shifts the IEEE-754 exponent, this normalization introduces \textbf{zero rounding error}.
+
+\subsection{Step 2: Balanced Base-128 ($\beta=7$-bit) Splitting into $S = 8$ INT8 Slices}
+Each normalized real scalar $r \in [-1, 1]$ is quantized to a signed $(7S)$-bit integer
+\[
+  m = \operatorname{rint}\!\left(r \cdot 2^{7S - 1}\right) \in \left[-2^{7S-1},\; 2^{7S-1}\right].
+\]
+With $S = 8$ slices, $7S = 56$ bits of significand precision are retained — \textbf{exceeding IEEE-754 FP64's 53-bit mantissa} by 3 guard bits. The integer $m$ is decomposed into $S$ \emph{balanced} base-128 digits $d_0, d_1, \dots, d_{S-1} \in \{-64, \dots, 63\} \subset \texttt{int8}$:
+\[
+  m = \sum_{s=0}^{S-1} 128^{S-1-s}\, d_s, \qquad
+  d_s = \big((m_{\text{rem}} + 64) \bmod 128\big) - 64, \quad
+  m_{\text{rem}} \leftarrow (m_{\text{rem}} - d_s) / 128.
+\]
+Using balanced signed digits ($|d_s| \le 64$) halves the dynamic range compared to unsigned digits and prevents carry bias. Each slice product $d_i d_j$ is bounded by $64^2 = 4{,}096$, so accumulating along $K$ inside \texttt{int32} (max $2^{31}-1 \approx 2.15\times 10^9$) is \textbf{exact with zero overflow} for any $K$ up to $>10^5$.
+
+\subsection{Step 3: Complex-to-Real Packing \& Diagonal Level Fusion}
+Rather than issuing 4 separate real GEMMs for $(A_r + i A_i)(B_r + i B_i)$, \texttt{zgemm\_ozaki} packs real and imaginary parts into a single $2K \times 2N$ real INT8 block product:
+\[
+  \underbrace{\begin{bmatrix} A_r & A_i \end{bmatrix}}_{M \times 2K}
+  \underbrace{\begin{bmatrix} B_r & B_i \\ -B_i & B_r \end{bmatrix}}_{2K \times 2N}
+  = \begin{bmatrix} A_r B_r - A_i B_i & A_r B_i + A_i B_r \end{bmatrix}
+  = \begin{bmatrix} \operatorname{Re}(AB) & \operatorname{Im}(AB) \end{bmatrix}.
+\]
+Furthermore, instead of computing all $S(S+1)/2 = 36$ individual slice products $A^{(i)} B^{(j)}$ ($i+j < S$) separately, slices of $A$ are laid out in ascending order $[A^{(0)}, A^{(1)}, \dots, A^{(S-1)}]$ along $K$, while slices of $B$ are laid out in \emph{reverse} order $[B^{(S-1)}, \dots, B^{(0)}]$. Then every diagonal level $d = i + j \in \{0, \dots, S-1\}$ is a \textbf{single contiguous INT8 GEMM of inner dimension $(d+1)\cdot 2K_p$}:
+\[
+  P_d = \sum_{i+j=d} A^{(i)} B^{(j)} \in \mathbb{Z}^{M \times 2N_p}.
+\]
+Finally, consecutive levels $(2j, 2j+1)$ are merged directly inside cuBLAS via $\alpha = 1, \beta = 128$ into $G = \lceil S/2 \rceil = 4$ \texttt{int32} accumulator slots:
+\[
+  Q_j = 128\, P_{2j} + P_{2j+1}.
+\]
+This cuts the total cuBLAS calls from 36 down to just \textbf{8 INT8 Tensor-Core GEMMs} (4 output slots).
+
+\subsection{Step 4: Exact FP64 Recombination \& 16-Byte Turing Alignment}
+The \texttt{combine} kernel sums the 4 integer slots from least-significant to most-significant in FP64 using exact power-of-two weights $2^{e_j}$ and restores the row/column scales:
+\[
+  C_{mn} = s^A_m\, s^B_n \sum_{j=G-1}^{0} 2^{e_j}\, \text{double}\!\big(Q_{j,mn}\big),
+  \qquad e_j = -12 - 14j - 7\,\mathbb{I}[2j+1 < S].
+\]
+\paragraph{Turing (\texttt{sm\_75}) 16-Byte Alignment Requirement.}
+In \texttt{\_OzakiShape}, $K$ and $N$ are padded to $K_p = \lceil K/8 \rceil \cdot 8$ and $N_p = \lceil N/8 \rceil \cdot 8$ so that $K_2 = 2K_p$ and $N_2 = 2N_p$ are guaranteed \textbf{16-byte aligned} (128-bit multiples). On Ampere/Ada, 4-byte alignment sufficed, but Turing's \texttt{IMMA} INT8 Tensor Cores (\texttt{T4}) silently corrupt unaligned strides: fixing \texttt{\_round\_up(K, 2)} $\to$ \texttt{\_round\_up(K, 8)} dropped $m=33$ relative error on T4 from $0.991$ directly to $3.38 \times 10^{-16}$.
+
+\subsection{Byte-Traffic Budget of Ozaki vs.\ Native FP64}
+For a batched $W\times W$ multiply with $S=8$, $G=4$, the intermediate buffers per matrix are:
+\[
+  \text{Bytes}_{\text{Ozaki}} \approx \underbrace{16 W^2}_{A_{\text{i8}}} + \underbrace{32 W^2}_{B_{\text{i8}}} + \underbrace{32 W^2}_{P_{\text{i32}}} + \underbrace{16 W^2}_{C_{\text{f64}}} \approx 96 W^2\;\text{bytes}
+\]
+plus reading/writing those buffers across 8 GEMMs ($\sim 4\text{--}8\times$ the byte traffic of a single FP32 GEMM). Consequently:
+\begin{itemize}[leftmargin=1.5em]
+  \item At \textbf{small/medium widths} ($W \le 64$) on 300\,GB/s cards (T4/L4), the extra byte traffic absorbs most of the INT8 compute gain ($\sim 1.0\times\text{--}1.23\times$ vs.\ native FP64).
+  \item At \textbf{large widths} ($W \ge 128$, e.g.\ 2D \texttt{quadtree} top merges) or higher bandwidth (RTX~A6000 768\,GB/s, G4 1,800\,GB/s), the $O(W^3)$ INT8 Tensor-Core FLOPs dominate the $O(W^2)$ split/recombine traffic and Ozaki pulls cleanly ahead.
+\end{itemize}
+
+% =========================================================================
+\section{FP32-LU + FP64 Iterative Refinement (\texttt{batched\_solve\_mixed} \& \texttt{cuDSS})}
+% =========================================================================
+
+Matrix inversion / linear solves $A X = B$ cannot be run purely in FP32 without losing 6--9 digits of precision. Instead, both our dense engines (\texttt{chain}/\texttt{quadtree}) and sparse engine (\texttt{cuDSS}) use \textbf{mixed-precision iterative refinement (IR)}:
+
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Factor in FP32 ($O(W^3)$ or $O(N^2)$ — 95\% of the work):} Cast $A_{64} \to A_{32}$ (\texttt{complex64}) and compute the LU factorization $A_{32} = P L_{32} U_{32}$ once (via cuBLAS batched \texttt{cgetrf} or cuDSS \texttt{FACTORIZATION}).
+  \item \textbf{Initial FP32 Solve:} Solve $L_{32} U_{32} X^{(0)}_{32} = P B_{32}$ and promote $X^{(0)} \leftarrow \text{cast}_{64}(X^{(0)}_{32})$.
+  \item \textbf{FP64 Residual + Cached FP32 Correction ($k = 0, 1, 2, 3$):}
+  \begin{align*}
+    R^{(k)}_{64} &= B_{64} - A_{64} X^{(k)}_{64} && \text{(exact FP64: \texttt{zgemm\_ozaki} in dense, \texttt{csr\_residual\_complex128} in cuDSS)}\\
+    \Delta X^{(k)}_{32} &= U_{32}^{-1} L_{32}^{-1} P\,\text{cast}_{32}\!\big(R^{(k)}_{64}\big) && \text{(reuses cached FP32 factors: } O(W^2)\text{ or } O(\text{nnz})\text{)}\\
+    X^{(k+1)}_{64} &= X^{(k)}_{64} + \text{cast}_{64}\!\big(\Delta X^{(k)}_{32}\big).
+  \end{align*}
+  Stop early once $\|R^{(k)}\| / \|B\| \le 5 \times 10^{-12}$.
+  \item \textbf{Per-Sample Safety Guard:} Any sample whose residual fails to converge ($\|R\|/\|B\| > 10^{-9}$), becomes non-finite, or violates S-matrix unitarity ($\|S^\dagger S - I\|_\infty > 10^{-8}$) is automatically retried in native FP64.
+\end{enumerate}
+
+\paragraph{Why 2--3 Steps Recover Full FP64 Precision.}
+Each refinement step multiplies the error by $\sim \kappa(A)\,\epsilon_{32}$, where $\epsilon_{32} \approx 6 \times 10^{-8}$. For typical mesoscopic systems with $\kappa(A) \sim 10^1\text{--}10^4$, each step gains $4\text{--}6$ decimal digits:
+\[
+  10^{-5} \xrightarrow{\text{step 1}} 10^{-10} \xrightarrow{\text{step 2}} 10^{-13}\text{--}10^{-14}.
+\]
+Because the FP64 residual in \texttt{cuDSS} is a sparse CSR SpMM ($O(\text{nnz})$) while the FP32 factorization is $O(N^2)$ fill-in, \textbf{3D \texttt{cuDSS} achieves nearly $2\times$ exact-FP64 speedup} on low-FP64 GPUs with zero fallbacks.
+
+% =========================================================================
+\section{Measured Accuracy \& Performance Summary}
+% =========================================================================
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{GPU} & \textbf{Workload} & \textbf{Native FP64} & \textbf{Mixed (Exact)} & \textbf{Speedup} & \textbf{Fallbacks} & \textbf{$\max |T_{\text{mixed}} - T_{\text{FP64}}|$} \\
+\midrule
+RTX A6000 (1:32) & 3D \texttt{cuDSS} $12^3$ ($B{=}16$) & 56.6 ms & \textbf{30.4 ms} & \textbf{1.86$\times$} & 0 & $2.38\times 10^{-13}$ \\
+RTX A6000 (1:32) & 3D \texttt{cuDSS} $16^3$ ($B{=}16$) & 204.7 ms & \textbf{105.0 ms} & \textbf{1.95$\times$} & 0 & $6.96\times 10^{-13}$ \\
+RTX A6000 (1:32) & 3D \texttt{cuDSS} $20^3$ ($B{=}8$) & 283.3 ms & \textbf{143.7 ms} & \textbf{1.97$\times$} & 0 & $5.61\times 10^{-13}$ \\
+RTX A6000 (1:32) & 2D \texttt{quadtree} 65k ($B{=}32$) & 1,138.4 ms & \textbf{901.9 ms} & \textbf{1.26$\times$} & 0 & $6.75\times 10^{-12}$ \\
+\midrule
+Colab L4 (1:64) & 3D \texttt{cuDSS} $16^3$ ($B{=}16$) & 241.7 ms & \textbf{125.7 ms} & \textbf{1.92$\times$} & 0 & $2.95\times 10^{-13}$ \\
+Colab L4 (1:64) & 3D \texttt{cuDSS} $20^3$ ($B{=}8$) & 343.6 ms & \textbf{211.6 ms} & \textbf{1.62$\times$} & 0 & $6.89\times 10^{-13}$ \\
+Colab L4 (1:64) & 9-dev \texttt{majorana\_3d} ($B{=}64$) & 603.7 ms & \textbf{491.9 ms} & \textbf{1.23$\times$} & 0 & $1.60\times 10^{-13}$ \\
+\midrule
+Colab T4 (1:32) & 3D \texttt{cuDSS} $16^3$ ($B{=}16$) & 386.7 ms & \textbf{254.5 ms} & \textbf{1.52$\times$} & 0 & $6.89\times 10^{-13}$ \\
+Colab T4 (1:32) & 2D \texttt{quadtree} 65k (sweep64) & 6,506.8 ms & \textbf{5,614.3 ms} & \textbf{1.16$\times$} & 23 & $2.09\times 10^{-12}$ \\
+Colab T4 (1:32) & 9-dev \texttt{majorana\_3d} ($B{=}64$) & 986.6 ms & \textbf{799.4 ms} & \textbf{1.23$\times$} & 0 & $1.59\times 10^{-13}$ \\
+\bottomrule
+\end{tabular}
+\caption{Measured exact-FP64 \texttt{precision="mixed"} performance across all three KwantGPU engines on low-FP64 GPUs. Every single run matches native FP64 / stock Kwant to $10^{-14}\text{--}10^{-12}$.}
+\end{table}
+
+\begin{keybox}{Practical Selection Rule (\texttt{precision="auto\_fp64"})}
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt]
+  \item \textbf{Datacenter HBM GPUs (V100, A100, H100, B200):} Use native \texttt{float64} — hardware FP64 Tensor Cores already run at $1{:}2$ of FP32.
+  \item \textbf{Low-FP64 Workstation/Cloud GPUs (T4, L4, A6000, G4):} Use \texttt{precision="mixed"} (selected automatically by \texttt{auto\_fp64}) for exact $10^{-12}$ physics, or \texttt{precision="float32"} (with unitarity-gated FP64 retry, $<10^{-3}$) for ML dataset generation where memory bandwidth is tight.
+\end{itemize}
+\end{keybox}
+
+\end{document}

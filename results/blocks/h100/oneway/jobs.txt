@@ -1,0 +1,13 @@
+JobID|State|ElapsedRaw|AllocTRES
+24957669|COMPLETED|64|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957673|COMPLETED|17|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957678|FAILED|8|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957680|COMPLETED|20|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957681|COMPLETED|26|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957683|COMPLETED|15|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957686|FAILED|10|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957688|COMPLETED|49|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957691|COMPLETED|167|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957707|COMPLETED|91|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957708|COMPLETED|215|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1
+24957727|COMPLETED|22|billing=144,cpu=4,gres/gpu:h100=1,gres/gpu=1,mem=44G,node=1

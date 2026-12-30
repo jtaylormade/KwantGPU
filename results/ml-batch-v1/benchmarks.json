@@ -1,0 +1,182 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "vram_bytes": 50887852032,
+  "python": "3.11.18",
+  "numpy": "1.26.4",
+  "cupy": "13.6.0",
+  "kwant": "1.5.0",
+  "repeats": 5,
+  "precision": "complex128",
+  "rows": [
+    {
+      "case": "majorana_L100",
+      "batch": 4096,
+      "sites": 100,
+      "width": 4,
+      "edges": 99,
+      "output_shape": [
+        4096,
+        4,
+        4
+      ],
+      "cold_s": 0.24465519899968058,
+      "cupy_s": 0.017320869024842978,
+      "cupy_dev_per_s": 236477.74220364974,
+      "cupy_nosync_s": 0.017563133966177702,
+      "cupy_nosync_dev_per_s": 233215.7807306995,
+      "numpy_s": 0.01838649809360504,
+      "numpy_dev_per_s": 222772.1657026478,
+      "stock_kwant_s_per_dev": 0.021448272978886962,
+      "speedup_cupy_vs_kwant": 5072.039168214737,
+      "speedup_numpy_vs_kwant": 4778.078222088229,
+      "max_abs_err": 1.709743457922741e-14,
+      "check_indices": [
+        1105,
+        2093,
+        2607,
+        3481
+      ],
+      "cupy_vs_numpy_max_diff": 0.0,
+      "chunk_samples": 21183,
+      "hermitian_shortcut": false,
+      "lead_groups": 1,
+      "delta_mode": "scalar_site"
+    },
+    {
+      "case": "strip_16x64",
+      "batch": 1024,
+      "sites": 1024,
+      "width": 16,
+      "edges": 63,
+      "output_shape": [
+        1024,
+        2,
+        2
+      ],
+      "cold_s": 0.09926888404879719,
+      "cupy_s": 0.06291052501183003,
+      "cupy_dev_per_s": 16277.085587943218,
+      "cupy_nosync_s": 0.06226992199663073,
+      "cupy_nosync_dev_per_s": 16444.536417685027,
+      "numpy_s": 0.06399398890789598,
+      "numpy_dev_per_s": 16001.502914184686,
+      "stock_kwant_s_per_dev": 0.024914866546168923,
+      "speedup_cupy_vs_kwant": 405.5414151841748,
+      "speedup_numpy_vs_kwant": 398.6753096450446,
+      "max_abs_err": 3.6615155352137663e-13,
+      "check_indices": [
+        276,
+        522,
+        650,
+        868
+      ],
+      "cupy_vs_numpy_max_diff": 0.0,
+      "chunk_samples": 2080,
+      "hermitian_shortcut": false,
+      "lead_groups": 1,
+      "delta_mode": "scalar_site"
+    },
+    {
+      "case": "rashba12",
+      "batch": 512,
+      "sites": 144,
+      "width": 48,
+      "edges": 11,
+      "output_shape": [
+        512,
+        2,
+        2
+      ],
+      "cold_s": 0.325495976023376,
+      "cupy_s": 0.0952002969570458,
+      "cupy_dev_per_s": 5378.134484507054,
+      "cupy_nosync_s": 0.09208355308510363,
+      "cupy_nosync_dev_per_s": 5560.1677264430655,
+      "numpy_s": 0.09240979992318898,
+      "numpy_dev_per_s": 5540.5379129223775,
+      "stock_kwant_s_per_dev": 0.06274337851209566,
+      "speedup_cupy_vs_kwant": 337.4423276503806,
+      "speedup_numpy_vs_kwant": 347.6320674311052,
+      "max_abs_err": 9.78364056436476e-11,
+      "check_indices": [
+        138,
+        261,
+        324,
+        432
+      ],
+      "cupy_vs_numpy_max_diff": 0.0,
+      "chunk_samples": 1106,
+      "hermitian_shortcut": false,
+      "lead_groups": 1,
+      "delta_mode": "scalar_site"
+    },
+    {
+      "case": "rashba24",
+      "batch": 128,
+      "sites": 576,
+      "width": 96,
+      "edges": 23,
+      "output_shape": [
+        128,
+        2,
+        2
+      ],
+      "cold_s": 0.9950652919942513,
+      "cupy_s": 0.2202456360682845,
+      "cupy_dev_per_s": 581.1692902751323,
+      "cupy_nosync_s": 0.22026464308146387,
+      "cupy_nosync_dev_per_s": 581.1191401820208,
+      "numpy_s": 0.22036580799613148,
+      "numpy_dev_per_s": 580.8523616433591,
+      "stock_kwant_s_per_dev": 0.22387598949717358,
+      "speedup_cupy_vs_kwant": 130.10984992571534,
+      "speedup_numpy_vs_kwant": 130.03889721467715,
+      "max_abs_err": 1.6857626405908377e-12,
+      "check_indices": [
+        34,
+        64,
+        80,
+        106
+      ],
+      "cupy_vs_numpy_max_diff": 0.0,
+      "chunk_samples": 144,
+      "hermitian_shortcut": true,
+      "lead_groups": 1,
+      "delta_mode": "scalar_site"
+    },
+    {
+      "case": "hall24",
+      "batch": 256,
+      "sites": 1152,
+      "width": 24,
+      "edges": 47,
+      "output_shape": [
+        256,
+        3,
+        3
+      ],
+      "cold_s": 0.2527574159903452,
+      "cupy_s": 0.049607385066337883,
+      "cupy_dev_per_s": 5160.521959737686,
+      "cupy_nosync_s": 0.04984947096090764,
+      "cupy_nosync_dev_per_s": 5135.4607193475995,
+      "numpy_s": 0.049698370043188334,
+      "numpy_dev_per_s": 5151.074366775684,
+      "stock_kwant_s_per_dev": 0.040786081459373236,
+      "speedup_cupy_vs_kwant": 210.47746902274568,
+      "speedup_numpy_vs_kwant": 210.09213872660246,
+      "max_abs_err": 1.936895088761048e-12,
+      "check_indices": [
+        69,
+        130,
+        161,
+        215
+      ],
+      "cupy_vs_numpy_max_diff": 0.0,
+      "chunk_samples": 1246,
+      "hermitian_shortcut": false,
+      "lead_groups": 1,
+      "delta_mode": "scalar_site"
+    }
+  ]
+}

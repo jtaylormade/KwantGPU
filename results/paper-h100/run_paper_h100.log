@@ -1,0 +1,286 @@
+=== KwantGPU Paper Suite: mode=full backend=cuda out=results/paper-h100 ===
+[qpc] size=medium sites=2048 orbitals=2048 leads=2 points=24
+  stock 1-core: 0.996 s
+  stock 8-core: 0.261 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=3.853s cached=3.59ms fresh=5.78ms max|ΔT|=2.82e-13
+  scan fp32 (cuda, chain): cold=0.166s cached=2.84ms fresh=5.01ms max|ΔT|=1.37e-04
+[rtd] size=medium sites=320 orbitals=320 leads=2 points=48
+  stock 1-core: 0.595 s
+  stock 8-core: 0.125 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.041s cached=2.02ms fresh=4.09ms max|ΔT|=6.97e-14
+  scan fp32 (cuda, chain): cold=0.025s cached=1.98ms fresh=4.06ms max|ΔT|=3.95e-06
+[ab_ring] size=medium sites=420 orbitals=420 leads=2 points=32
+  stock 1-core: 0.376 s
+  stock 8-core: 0.103 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.127s cached=3.06ms fresh=4.68ms max|ΔT|=6.23e-14
+  scan fp32 (cuda, chain): cold=0.492s cached=2.89ms fresh=4.47ms max|ΔT|=1.71e-05
+[graphene] size=medium sites=610 orbitals=610 leads=2 points=32
+  stock 1-core: 0.569 s
+  stock 8-core: 0.139 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.050s cached=2.10ms fresh=9.92ms max|ΔT|=4.38e-13
+  scan fp32 (cuda, chain): cold=0.045s cached=2.04ms fresh=9.86ms max|ΔT|=8.65e-05
+[hall6] size=medium sites=1440 orbitals=1440 leads=6 points=24
+  stock 1-core: 1.060 s
+  stock 8-core: 0.232 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.629s cached=20.58ms fresh=66.00ms max|ΔT|=6.96e-10
+  scan fp32 (cuda, chain): cold=0.262s cached=20.86ms fresh=66.35ms max|ΔT|=3.54e-04
+[rashba_spin] size=medium sites=384 orbitals=768 leads=2 points=32
+  stock 1-core: 0.931 s
+  stock 8-core: 0.174 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.096s cached=2.82ms fresh=5.08ms max|ΔT|=5.37e-13
+  scan fp32 (cuda, chain): cold=0.101s cached=2.64ms fresh=4.90ms max|ΔT|=4.83e-04
+[majorana_1d] size=medium sites=120 orbitals=480 leads=2 points=48
+  stock 1-core: 0.928 s
+  stock 8-core: 0.173 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.105s cached=5.67ms fresh=5.71ms max|ΔT|=1.68e-12
+  scan fp32 (cuda, chain): cold=0.069s cached=5.76ms fresh=5.75ms max|ΔT|=8.62e-04
+[planar_jj] size=medium sites=264 orbitals=1056 leads=2 points=24
+  stock 1-core: 1.067 s
+  stock 8-core: 0.202 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.129s cached=7.20ms fresh=18.94ms max|ΔT|=1.84e-09
+  scan fp32 (cuda, chain): cold=0.119s cached=5.70ms fresh=17.53ms max|ΔT|=9.18e-04
+[majorana_3d] size=medium sites=180 orbitals=720 leads=2 points=16
+  stock 1-core: 0.498 s
+  stock 8-core: 0.123 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.160s cached=6.36ms fresh=18.80ms max|ΔT|=5.73e-12
+  scan fp32 (cuda, chain): cold=0.079s cached=4.39ms fresh=16.93ms max|ΔT|=3.30e-06
+
+Saved results to results/paper-h100/runner/{results.json,results.csv,summary.md}
+[qpc] size=large sites=8192 orbitals=8192 leads=2 points=48
+  stock 1-core: 6.519 s
+  stock 8-core: 1.025 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.546s cached=15.58ms fresh=19.75ms max|ΔT|=1.14e-11
+  scan fp32 (cuda, chain): cold=0.393s cached=9.12ms fresh=13.34ms max|ΔT|=2.10e-03
+[rtd] size=large sites=1280 orbitals=1280 leads=2 points=96
+  stock 1-core: 2.169 s
+  stock 8-core: 0.355 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.041s cached=2.98ms fresh=6.01ms max|ΔT|=5.90e-13
+  scan fp32 (cuda, chain): cold=0.030s cached=2.72ms fresh=5.76ms max|ΔT|=9.85e-05
+[ab_ring] size=large sites=956 orbitals=956 leads=2 points=64
+  stock 1-core: 1.117 s
+  stock 8-core: 0.208 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.674s cached=4.22ms fresh=5.82ms max|ΔT|=1.04e-13
+  scan fp32 (cuda, chain): cold=0.392s cached=3.87ms fresh=5.52ms max|ΔT|=2.09e-04
+[graphene] size=large sites=1502 orbitals=1502 leads=2 points=64
+  stock 1-core: 2.030 s
+  stock 8-core: 0.360 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.084s cached=3.48ms fresh=14.43ms max|ΔT|=8.27e-13
+  scan fp32 (cuda, chain): cold=0.087s cached=4.86ms fresh=15.73ms max|ΔT|=3.46e-04
+[hall6] size=large sites=5760 orbitals=5760 leads=6 points=48
+  stock 1-core: 6.212 s
+  stock 8-core: 0.933 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.688s cached=40.60ms fresh=87.56ms max|ΔT|=2.09e-11
+  scan fp32 (cuda, chain): cold=0.669s cached=37.78ms fresh=85.28ms max|ΔT|=1.50e-02
+[rashba_spin] size=large sites=1536 orbitals=3072 leads=2 points=64
+  stock 1-core: 5.099 s
+  stock 8-core: 0.723 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.403s cached=11.60ms fresh=14.27ms max|ΔT|=7.14e-12
+  scan fp32 (cuda, chain): cold=0.357s cached=9.04ms fresh=11.71ms max|ΔT|=5.06e-04
+[majorana_1d] size=large sites=300 orbitals=1200 leads=2 points=101
+  stock 1-core: 2.619 s
+  stock 8-core: 0.411 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.171s cached=6.53ms fresh=6.51ms max|ΔT|=1.12e-12
+  scan fp32 (cuda, chain): cold=0.135s cached=6.56ms fresh=6.56ms max|ΔT|=8.61e-04
+[planar_jj] size=large sites=680 orbitals=2720 leads=2 points=48
+  stock 1-core: 4.559 s
+  stock 8-core: 0.664 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.269s cached=13.40ms fresh=25.30ms max|ΔT|=1.45e-09
+  scan fp32 (cuda, chain): cold=0.256s cached=10.73ms fresh=22.57ms max|ΔT|=3.80e-04
+[majorana_3d] size=large sites=1000 orbitals=4000 leads=2 points=24
+  stock 1-core: 3.680 s
+  stock 8-core: 0.555 s (max |ΔT|=0.00e+00)
+  scan fp64 (cuda, chain): cold=0.423s cached=17.82ms fresh=33.60ms max|ΔT|=1.18e-11
+  scan fp32 (cuda, chain): cold=0.376s cached=11.50ms fresh=28.00ms max|ΔT|=1.45e-05
+
+Saved results to results/paper-h100/runner_large/{results.json,results.csv,summary.md}
+[validation:qpc] n=1112 sites=512 orbs=512 backend=cuda
+  fp64 max=1.30e-12 p99=2.96e-13 fails=0/1112 | fp32 max=5.46e-03 p99=7.06e-05 fails=1/1112
+[validation:rtd] n=1111 sites=21 orbs=21 backend=cuda
+  fp64 max=1.53e-12 p99=1.49e-14 fails=0/1111 | fp32 max=5.81e-05 p99=6.03e-06 fails=0/1111
+[validation:ab_ring] n=1111 sites=164 orbs=164 backend=cuda
+  fp64 max=2.25e-12 p99=5.56e-14 fails=0/1111 | fp32 max=3.85e-04 p99=2.60e-05 fails=0/1111
+[validation:graphene] n=1111 sites=276 orbs=276 backend=cuda
+  fp64 max=5.02e-11 p99=7.37e-13 fails=0/1111 | fp32 max=1.06e-01 p99=2.72e-04 fails=6/1111
+[validation:hall6] n=1111 sites=384 orbs=384 backend=cuda
+  fp64 max=2.57e-11 p99=5.10e-13 fails=0/1111 | fp32 max=1.07e-02 p99=1.06e-04 fails=13/1111
+[validation:rashba_spin] n=1111 sites=108 orbs=216 backend=cuda
+  fp64 max=1.04e-11 p99=9.33e-14 fails=0/1111 | fp32 max=7.71e-03 p99=3.41e-05 fails=1/1111
+[validation:majorana_1d] n=1111 sites=40 orbs=160 backend=cuda
+  fp64 max=7.73e-13 p99=3.03e-14 fails=0/1111 | fp32 max=3.22e-04 p99=4.72e-05 fails=0/1111
+[validation:planar_jj] n=1111 sites=84 orbs=336 backend=cuda
+  fp64 max=3.17e-10 p99=3.97e-12 fails=0/1111 | fp32 max=1.14e-02 p99=4.77e-05 fails=1/1111
+[validation:majorana_3d] n=1111 sites=32 orbs=128 backend=cuda
+  fp64 max=2.79e-09 p99=2.42e-10 fails=0/1111 | fp32 max=1.01e-05 p99=3.74e-06 fails=0/1111
+[validation] auditing greens_function / wave_function / ldos ...
+[validation] running edge-case compatibility audit ...
+  [edge:singular_intercell_hopping] status=pass
+  [edge:degenerate_modes] status=pass
+  [edge:band_edge] status=pass
+  [edge:zero_propagating_modes] status=pass
+  [edge:narrow_resonance] status=pass
+  [edge:strong_disorder] status=pass
+  [edge:disconnected_region] status=pass
+  [edge:different_lead_widths] status=pass
+  [edge:conservation_law_spin] status=pass
+  [edge:conservation_law_bdg] status=pass
+Saved validation results to results/paper-h100/validation/{validation.json,validation.csv,validation_summary.md}
+[size-scaling] dim=1D target_sites=100 ...
+  sites=100 orbs=400 red=chain cpu=0.146s fp64=30.30ms fp32=31.38ms
+[size-scaling] dim=1D target_sites=300 ...
+  sites=300 orbs=1200 red=chain cpu=0.206s fp64=30.95ms fp32=35.59ms
+[size-scaling] dim=1D target_sites=1000 ...
+  sites=1000 orbs=4000 red=chain cpu=0.410s fp64=31.03ms fp32=32.69ms
+[size-scaling] dim=1D target_sites=3000 ...
+  sites=3000 orbs=12000 red=general cpu=1.032s fp64=1610.75ms fp32=1603.67ms
+[size-scaling] dim=1D target_sites=10000 ...
+  sites=10000 orbs=40000 red=general cpu=3.220s fp64=4431.65ms fp32=4435.44ms
+[size-scaling] dim=1D target_sites=30000 ...
+  sites=30000 orbs=120000 red=general cpu=skip fp64=12666.32ms fp32=12720.28ms
+[size-scaling] dim=1D target_sites=100000 ...
+  sites=100000 orbs=400000 red=general cpu=skip fp64=42058.76ms fp32=42009.57ms
+[size-scaling] dim=2D target_sites=100 ...
+  sites=98 orbs=98 red=chain cpu=0.084s fp64=10.89ms fp32=10.86ms
+[size-scaling] dim=2D target_sites=300 ...
+  sites=300 orbs=300 red=chain cpu=0.096s fp64=11.07ms fp32=10.99ms
+[size-scaling] dim=2D target_sites=1000 ...
+  sites=990 orbs=990 red=chain cpu=0.170s fp64=18.45ms fp32=17.96ms
+[size-scaling] dim=2D target_sites=3000 ...
+  sites=3003 orbs=3003 red=chain cpu=0.448s fp64=39.09ms fp32=18.18ms
+[size-scaling] dim=2D target_sites=10000 ...
+  sites=10011 orbs=10011 red=chain cpu=skip fp64=45.71ms fp32=40.51ms
+[size-scaling] dim=2D target_sites=30000 ...
+  sites=30012 orbs=30012 red=general cpu=skip fp64=3003.03ms fp32=3000.07ms
+[size-scaling] dim=2D target_sites=100000 ...
+  sites=99904 orbs=99904 red=general cpu=skip fp64=9935.69ms fp32=9978.20ms
+[size-scaling] dim=3D target_sites=100 ...
+  sites=99 orbs=396 red=chain cpu=0.206s fp64=53.86ms fp32=38.32ms
+[size-scaling] dim=3D target_sites=300 ...
+  sites=304 orbs=1216 red=chain cpu=0.444s fp64=58.76ms fp32=52.64ms
+[size-scaling] dim=3D target_sites=1000 ...
+  sites=1008 orbs=4032 red=chain cpu=1.868s fp64=71.34ms fp32=59.86ms
+[size-scaling] dim=3D target_sites=3000 ...
+  sites=2997 orbs=11988 red=general cpu=10.580s fp64=6311.44ms fp32=6303.75ms
+[batch:majorana_1d] float64 B=   1 out=cupy  lat=   5.41ms thru=    185.0 dev/s spd1=3.5x
+[batch:majorana_1d] float64 B=   1 out=numpy lat=   5.48ms thru=    182.6 dev/s spd1=3.4x
+[batch:majorana_1d] float64 B=   8 out=cupy  lat=   5.45ms thru=   1467.9 dev/s spd1=27.5x
+[batch:majorana_1d] float64 B=   8 out=numpy lat=   5.49ms thru=   1457.2 dev/s spd1=27.3x
+[batch:majorana_1d] float64 B=  32 out=cupy  lat=   5.50ms thru=   5818.9 dev/s spd1=109.0x
+[batch:majorana_1d] float64 B=  32 out=numpy lat=   5.62ms thru=   5697.3 dev/s spd1=106.7x
+[batch:majorana_1d] float64 B= 128 out=cupy  lat=   5.50ms thru=  23274.3 dev/s spd1=435.9x
+[batch:majorana_1d] float64 B= 128 out=numpy lat=   5.58ms thru=  22944.7 dev/s spd1=429.7x
+[batch:majorana_1d] float64 B= 512 out=cupy  lat=   5.50ms thru=  93094.7 dev/s spd1=1743.4x
+[batch:majorana_1d] float64 B= 512 out=numpy lat=   5.67ms thru=  90350.2 dev/s spd1=1692.0x
+[batch:majorana_1d] float64 B=2048 out=cupy  lat=   6.19ms thru= 330674.1 dev/s spd1=6192.7x
+[batch:majorana_1d] float64 B=2048 out=numpy lat=   6.49ms thru= 315557.5 dev/s spd1=5909.6x
+[batch:majorana_1d] float64 B=8192 out=cupy  lat=   8.78ms thru= 932553.1 dev/s spd1=17464.4x
+[batch:majorana_1d] float64 B=8192 out=numpy lat=   9.46ms thru= 865590.5 dev/s spd1=16210.4x
+[batch:majorana_1d] float32 B=   1 out=cupy  lat=   5.59ms thru=    178.9 dev/s spd1=3.4x
+[batch:majorana_1d] float32 B=   1 out=numpy lat=   5.64ms thru=    177.2 dev/s spd1=3.3x
+[batch:majorana_1d] float32 B=   8 out=cupy  lat=   5.54ms thru=   1443.1 dev/s spd1=27.0x
+[batch:majorana_1d] float32 B=   8 out=numpy lat=   5.64ms thru=   1417.5 dev/s spd1=26.5x
+[batch:majorana_1d] float32 B=  32 out=cupy  lat=   5.58ms thru=   5739.9 dev/s spd1=107.5x
+[batch:majorana_1d] float32 B=  32 out=numpy lat=   5.67ms thru=   5639.2 dev/s spd1=105.6x
+[batch:majorana_1d] float32 B= 128 out=cupy  lat=   5.59ms thru=  22890.6 dev/s spd1=428.7x
+[batch:majorana_1d] float32 B= 128 out=numpy lat=   5.71ms thru=  22427.8 dev/s spd1=420.0x
+[batch:majorana_1d] float32 B= 512 out=cupy  lat=   7.29ms thru=  70204.7 dev/s spd1=1314.8x
+[batch:majorana_1d] float32 B= 512 out=numpy lat=   5.77ms thru=  88758.7 dev/s spd1=1662.2x
+[batch:majorana_1d] float32 B=2048 out=cupy  lat=   6.11ms thru= 335087.9 dev/s spd1=6275.4x
+[batch:majorana_1d] float32 B=2048 out=numpy lat=   6.41ms thru= 319583.3 dev/s spd1=5985.0x
+[batch:majorana_1d] float32 B=8192 out=cupy  lat=   8.41ms thru= 974271.2 dev/s spd1=18245.7x
+[batch:majorana_1d] float32 B=8192 out=numpy lat=   9.07ms thru= 903077.9 dev/s spd1=16912.4x
+[batch:strip_16x64] float64 B=   1 out=cupy  lat=   4.17ms thru=    240.0 dev/s spd1=5.3x
+[batch:strip_16x64] float64 B=   1 out=numpy lat=   4.21ms thru=    237.4 dev/s spd1=5.2x
+[batch:strip_16x64] float64 B=   8 out=cupy  lat=   4.53ms thru=   1767.4 dev/s spd1=38.8x
+[batch:strip_16x64] float64 B=   8 out=numpy lat=   4.59ms thru=   1742.8 dev/s spd1=38.2x
+[batch:strip_16x64] float64 B=  32 out=cupy  lat=   4.57ms thru=   7001.3 dev/s spd1=153.5x
+[batch:strip_16x64] float64 B=  32 out=numpy lat=   4.62ms thru=   6924.9 dev/s spd1=151.8x
+[batch:strip_16x64] float64 B= 128 out=cupy  lat=   4.69ms thru=  27272.8 dev/s spd1=598.0x
+[batch:strip_16x64] float64 B= 128 out=numpy lat=   4.87ms thru=  26307.9 dev/s spd1=576.8x
+[batch:strip_16x64] float64 B= 512 out=cupy  lat=   5.42ms thru=  94386.3 dev/s spd1=2069.6x
+[batch:strip_16x64] float64 B= 512 out=numpy lat=   5.91ms thru=  86700.0 dev/s spd1=1901.0x
+[batch:strip_16x64] float64 B=2048 out=cupy  lat=   8.73ms thru= 234677.5 dev/s spd1=5145.7x
+[batch:strip_16x64] float64 B=2048 out=numpy lat=  10.15ms thru= 201729.9 dev/s spd1=4423.2x
+[batch:strip_16x64] float64 B=8192 out=cupy  lat=  32.54ms thru= 251734.6 dev/s spd1=5519.7x
+[batch:strip_16x64] float64 B=8192 out=numpy lat=  38.57ms thru= 212403.6 dev/s spd1=4657.3x
+[batch:strip_16x64] float32 B=   1 out=cupy  lat=   4.17ms thru=    239.6 dev/s spd1=5.3x
+[batch:strip_16x64] float32 B=   1 out=numpy lat=   4.21ms thru=    237.4 dev/s spd1=5.2x
+[batch:strip_16x64] float32 B=   8 out=cupy  lat=   4.42ms thru=   1810.5 dev/s spd1=39.7x
+[batch:strip_16x64] float32 B=   8 out=numpy lat=   4.50ms thru=   1777.8 dev/s spd1=39.0x
+[batch:strip_16x64] float32 B=  32 out=cupy  lat=   4.47ms thru=   7163.5 dev/s spd1=157.1x
+[batch:strip_16x64] float32 B=  32 out=numpy lat=   5.33ms thru=   6001.5 dev/s spd1=131.6x
+[batch:strip_16x64] float32 B= 128 out=cupy  lat=   4.54ms thru=  28180.9 dev/s spd1=617.9x
+[batch:strip_16x64] float32 B= 128 out=numpy lat=   4.78ms thru=  26801.4 dev/s spd1=587.7x
+[batch:strip_16x64] float32 B= 512 out=cupy  lat=   5.20ms thru=  98482.6 dev/s spd1=2159.4x
+[batch:strip_16x64] float32 B= 512 out=numpy lat=   5.58ms thru=  91726.3 dev/s spd1=2011.2x
+[batch:strip_16x64] float32 B=2048 out=cupy  lat=  12.05ms thru= 169992.2 dev/s spd1=3727.3x
+[batch:strip_16x64] float32 B=2048 out=numpy lat=  13.42ms thru= 152607.9 dev/s spd1=3346.2x
+[batch:strip_16x64] float32 B=8192 out=cupy  lat=  27.33ms thru= 299796.0 dev/s spd1=6573.5x
+[batch:strip_16x64] float32 B=8192 out=numpy lat=  33.29ms thru= 246048.0 dev/s spd1=5395.0x
+[batch:rashba12] float64 B=   1 out=cupy  lat=   3.92ms thru=    255.2 dev/s spd1=12.7x
+[batch:rashba12] float64 B=   1 out=numpy lat=   3.94ms thru=    254.0 dev/s spd1=12.6x
+[batch:rashba12] float64 B=   8 out=cupy  lat=   4.04ms thru=   1981.6 dev/s spd1=98.7x
+[batch:rashba12] float64 B=   8 out=numpy lat=   4.09ms thru=   1954.4 dev/s spd1=97.3x
+[batch:rashba12] float64 B=  32 out=cupy  lat=   4.06ms thru=   7872.6 dev/s spd1=392.0x
+[batch:rashba12] float64 B=  32 out=numpy lat=   4.12ms thru=   7759.8 dev/s spd1=386.4x
+[batch:rashba12] float64 B= 128 out=cupy  lat=   4.77ms thru=  26816.2 dev/s spd1=1335.2x
+[batch:rashba12] float64 B= 128 out=numpy lat=   4.88ms thru=  26248.0 dev/s spd1=1306.9x
+[batch:rashba12] float64 B= 512 out=cupy  lat=   9.21ms thru=  55595.8 dev/s spd1=2768.2x
+[batch:rashba12] float64 B= 512 out=numpy lat=   9.38ms thru=  54612.7 dev/s spd1=2719.3x
+[batch:rashba12] float64 B=2048 out=cupy  lat=  30.99ms thru=  66078.2 dev/s spd1=3290.2x
+[batch:rashba12] float64 B=2048 out=numpy lat=  31.74ms thru=  64526.2 dev/s spd1=3212.9x
+[batch:rashba12] float64 B=8192 out=cupy  lat= 121.52ms thru=  67410.7 dev/s spd1=3356.5x
+[batch:rashba12] float64 B=8192 out=numpy lat= 122.36ms thru=  66948.5 dev/s spd1=3333.5x
+[batch:rashba12] float32 B=   1 out=cupy  lat=   3.55ms thru=    281.9 dev/s spd1=14.0x
+[batch:rashba12] float32 B=   1 out=numpy lat=   3.58ms thru=    279.6 dev/s spd1=13.9x
+[batch:rashba12] float32 B=   8 out=cupy  lat=   3.79ms thru=   2108.5 dev/s spd1=105.0x
+[batch:rashba12] float32 B=   8 out=numpy lat=   3.85ms thru=   2078.9 dev/s spd1=103.5x
+[batch:rashba12] float32 B=  32 out=cupy  lat=   3.84ms thru=   8325.5 dev/s spd1=414.5x
+[batch:rashba12] float32 B=  32 out=numpy lat=   3.90ms thru=   8208.5 dev/s spd1=408.7x
+[batch:rashba12] float32 B= 128 out=cupy  lat=   4.09ms thru=  31261.8 dev/s spd1=1556.6x
+[batch:rashba12] float32 B= 128 out=numpy lat=   4.16ms thru=  30788.7 dev/s spd1=1533.0x
+[batch:rashba12] float32 B= 512 out=cupy  lat=   8.82ms thru=  58046.9 dev/s spd1=2890.3x
+[batch:rashba12] float32 B= 512 out=numpy lat=   6.61ms thru=  77470.3 dev/s spd1=3857.4x
+[batch:rashba12] float32 B=2048 out=cupy  lat=  17.82ms thru= 114936.3 dev/s spd1=5722.9x
+[batch:rashba12] float32 B=2048 out=numpy lat=  18.15ms thru= 112854.9 dev/s spd1=5619.3x
+[batch:rashba12] float32 B=8192 out=cupy  lat=  68.89ms thru= 118922.0 dev/s spd1=5921.3x
+[batch:rashba12] float32 B=8192 out=numpy lat=  69.70ms thru= 117539.6 dev/s spd1=5852.5x
+[batch:hall24] float64 B=   1 out=cupy  lat=   9.90ms thru=    101.0 dev/s spd1=3.6x
+[batch:hall24] float64 B=   1 out=numpy lat=  10.01ms thru=     99.9 dev/s spd1=3.6x
+[batch:hall24] float64 B=   8 out=cupy  lat=   9.25ms thru=    864.4 dev/s spd1=31.0x
+[batch:hall24] float64 B=   8 out=numpy lat=   9.39ms thru=    852.3 dev/s spd1=30.5x
+[batch:hall24] float64 B=  32 out=cupy  lat=   9.30ms thru=   3441.0 dev/s spd1=123.2x
+[batch:hall24] float64 B=  32 out=numpy lat=   9.42ms thru=   3397.1 dev/s spd1=121.7x
+[batch:hall24] float64 B= 128 out=cupy  lat=   9.53ms thru=  13429.4 dev/s spd1=481.0x
+[batch:hall24] float64 B= 128 out=numpy lat=   9.77ms thru=  13106.2 dev/s spd1=469.4x
+[batch:hall24] float64 B= 512 out=cupy  lat=  11.36ms thru=  45063.8 dev/s spd1=1614.0x
+[batch:hall24] float64 B= 512 out=numpy lat=  11.77ms thru=  43496.4 dev/s spd1=1557.9x
+[batch:hall24] float64 B=2048 out=cupy  lat=  28.72ms thru=  71320.0 dev/s spd1=2554.4x
+[batch:hall24] float64 B=2048 out=numpy lat=  30.42ms thru=  67330.8 dev/s spd1=2411.5x
+[batch:hall24] float64 B=8192 out=cupy  lat= 105.82ms thru=  77414.3 dev/s spd1=2772.7x
+[batch:hall24] float64 B=8192 out=numpy lat= 113.61ms thru=  72107.7 dev/s spd1=2582.6x
+[batch:hall24] float32 B=   1 out=cupy  lat=   9.79ms thru=    102.2 dev/s spd1=3.7x
+[batch:hall24] float32 B=   1 out=numpy lat=   9.83ms thru=    101.7 dev/s spd1=3.6x
+[batch:hall24] float32 B=   8 out=cupy  lat=   9.08ms thru=    881.0 dev/s spd1=31.6x
+[batch:hall24] float32 B=   8 out=numpy lat=   9.15ms thru=    874.2 dev/s spd1=31.3x
+[batch:hall24] float32 B=  32 out=cupy  lat=   9.15ms thru=   3497.3 dev/s spd1=125.3x
+[batch:hall24] float32 B=  32 out=numpy lat=   9.27ms thru=   3452.9 dev/s spd1=123.7x
+[batch:hall24] float32 B= 128 out=cupy  lat=   9.34ms thru=  13700.2 dev/s spd1=490.7x
+[batch:hall24] float32 B= 128 out=numpy lat=   9.58ms thru=  13359.6 dev/s spd1=478.5x
+[batch:hall24] float32 B= 512 out=cupy  lat=  10.32ms thru=  49628.3 dev/s spd1=1777.5x
+[batch:hall24] float32 B= 512 out=numpy lat=  10.80ms thru=  47413.5 dev/s spd1=1698.2x
+[batch:hall24] float32 B=2048 out=cupy  lat=  17.01ms thru= 120392.6 dev/s spd1=4312.0x
+[batch:hall24] float32 B=2048 out=numpy lat=  18.64ms thru= 109847.3 dev/s spd1=3934.3x
+[batch:hall24] float32 B=8192 out=cupy  lat=  64.58ms thru= 126857.0 dev/s spd1=4543.5x
+[batch:hall24] float32 B=8192 out=numpy lat=  72.13ms thru= 113575.0 dev/s spd1=4067.8x
+Saved scaling results to results/paper-h100/scaling/{scaling.json,scaling_size.csv,scaling_batch.csv,scaling_summary.md}
+[majorana] grid=32x16x32x32=524,288 L=100 backend=cuda
+  fp64: 3.330s (157,426 evals/s)
+  fp32: 3.242s (161,727 evals/s)
+  val (64 pts): fp64 max=4.49e-13 fp32 max=1.87e-04
+Saved Majorana dataset results to results/paper-h100/majorana/{majorana_demo.json,majorana_demo.md,majorana_phase_slice.json}
+Wrote results/paper-h100/figures/fig1_nine_devices_speedup.pdf
+Wrote results/paper-h100/figures/fig2_accuracy_distributions.pdf
+Wrote results/paper-h100/figures/fig3_size_and_batch_scaling.pdf
+Wrote results/paper-h100/figures/fig4_majorana_phase_diagram.pdf
+
+=== Completed! Master report: results/paper-h100/PAPER_REPORT.md ===

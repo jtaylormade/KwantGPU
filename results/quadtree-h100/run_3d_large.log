@@ -1,0 +1,48 @@
+START 2026-12-20T00:47:13Z host=gpu-a6-2.zaratan.umd.edu deadline_epoch=1797729133
+NVIDIA H100 80GB HBM3, 81559 MiB, GPU-ee07ffe8-7591-a965-2a2c-a84e36341bf5
+=== 3D large-cube batched cuDSS benchmark ===
+
+=== 3D_24^3 (edge=24, N=13824) B_pref=16 n_pts_pref=32 probe=2 repeats=3 remaining=1471s ===
+  built fsys N=13824 in 0.25s
+  CPU sweep probe (2 pts): per-point 5619.530 ms times=[4767.85, 6471.21]
+  CPU batch dev0 probe: 5635.174 ms
+  [3D_24^3 sweep float64] n_pts=32 total=1175.200 ms per_pt=36.7250 ms cpu_per_pt=5619.530 ms speedup=153.02x peak_vram=6106.1 MB (delta=5578.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=4.050093593832571e-13
+  [3D_24^3 batch float64] B=16 total=439.930 ms per_dev=27.4956 ms cpu_batch=89912.5 ms speedup=204.38x peak_vram=2932.1 MB (delta=2396.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=7.815970093361102e-13
+  [3D_24^3 sweep float32] n_pts=32 total=996.886 ms per_pt=31.1527 ms cpu_per_pt=5619.530 ms speedup=180.39x peak_vram=3784.1 MB (delta=3252.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=1.9073486328125e-06
+  [3D_24^3 batch float32] B=16 total=349.038 ms per_dev=21.8149 ms cpu_batch=89912.5 ms speedup=257.60x peak_vram=1988.1 MB (delta=1450.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=4.240032794200488e-06
+
+=== 3D_28^3 (edge=28, N=21952) B_pref=8 n_pts_pref=16 probe=2 repeats=3 remaining=1198s ===
+  built fsys N=21952 in 0.34s
+  CPU sweep probe (2 pts): per-point 14567.368 ms times=[14559.98, 14574.75]
+  CPU batch dev0 probe: 14168.535 ms
+  [3D_28^3 sweep float64] n_pts=16 total=1190.836 ms per_pt=74.4273 ms cpu_per_pt=14567.368 ms speedup=195.73x peak_vram=5924.1 MB (delta=5390.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=6.927791673660977e-13
+  [3D_28^3 batch float64] B=8 total=561.499 ms per_dev=70.1873 ms cpu_batch=116538.9 ms speedup=207.55x peak_vram=2832.1 MB (delta=2292.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=1.2931877790833823e-12
+  [3D_28^3 sweep float32] n_pts=16 total=983.347 ms per_pt=61.4592 ms cpu_per_pt=14567.368 ms speedup=237.03x peak_vram=3584.1 MB (delta=3050.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=3.814697450366111e-06
+  [3D_28^3 batch float32] B=8 total=457.498 ms per_dev=57.1873 ms cpu_batch=116538.9 ms speedup=254.73x peak_vram=1894.1 MB (delta=1354.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=0.0001257294665322206
+
+=== 3D_32^3 (edge=32, N=32768) B_pref=8 n_pts_pref=16 probe=1 repeats=3 remaining=861s ===
+  built fsys N=32768 in 0.49s
+  CPU sweep probe (1 pts): per-point 33456.490 ms times=[33456.49]
+  CPU batch dev0 probe: 30827.005 ms
+  [3D_32^3 sweep float64] n_pts=16 total=2650.432 ms per_pt=165.6520 ms cpu_per_pt=33456.490 ms speedup=201.97x peak_vram=12142.1 MB (delta=11608.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=1 acc=5.471179065352771e-13
+  [3D_32^3 batch float64] B=8 total=920.221 ms per_dev=115.0277 ms cpu_batch=267651.9 ms speedup=290.86x peak_vram=4508.1 MB (delta=3964.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=3.723243935382925e-12
+  [3D_32^3 sweep float32] n_pts=16 total=1822.722 ms per_pt=113.9201 ms cpu_per_pt=33456.490 ms speedup=293.68x peak_vram=5840.1 MB (delta=5306.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=9.148302078247497
+  [3D_32^3 batch float32] B=8 total=773.609 ms per_dev=96.7011 ms cpu_batch=267651.9 ms speedup=345.98x peak_vram=2802.1 MB (delta=2258.0) source=auto_scan red=general solver=cudss_batch unitarity=True ir=0 acc=2.8669320718563824
+skipped 3D_36^3: remaining 121s < 300s
+
+=== SUMMARY ===
+3D_24^3 float64 sweep n=32 cpu=5619.53ms/pt gpu=1175.20ms (36.725ms/pt) speedup=153.0x vram=6106MB solver=cudss_batch ir=0 unitarity=True acc=4.050093593832571e-13
+3D_24^3 float64 batch B=16 cpu=5619.53ms/pt gpu=439.93ms (27.496ms/dev) speedup=204.4x vram=2932MB solver=cudss_batch ir=0 unitarity=True acc=7.815970093361102e-13
+3D_24^3 float32 sweep n=32 cpu=5619.53ms/pt gpu=996.89ms (31.153ms/pt) speedup=180.4x vram=3784MB solver=cudss_batch ir=0 unitarity=True acc=1.9073486328125e-06
+3D_24^3 float32 batch B=16 cpu=5619.53ms/pt gpu=349.04ms (21.815ms/dev) speedup=257.6x vram=1988MB solver=cudss_batch ir=0 unitarity=True acc=4.240032794200488e-06
+3D_28^3 float64 sweep n=16 cpu=14567.37ms/pt gpu=1190.84ms (74.427ms/pt) speedup=195.7x vram=5924MB solver=cudss_batch ir=0 unitarity=True acc=6.927791673660977e-13
+3D_28^3 float64 batch B=8 cpu=14567.37ms/pt gpu=561.50ms (70.187ms/dev) speedup=207.5x vram=2832MB solver=cudss_batch ir=0 unitarity=True acc=1.2931877790833823e-12
+3D_28^3 float32 sweep n=16 cpu=14567.37ms/pt gpu=983.35ms (61.459ms/pt) speedup=237.0x vram=3584MB solver=cudss_batch ir=0 unitarity=True acc=3.814697450366111e-06
+3D_28^3 float32 batch B=8 cpu=14567.37ms/pt gpu=457.50ms (57.187ms/dev) speedup=254.7x vram=1894MB solver=cudss_batch ir=0 unitarity=True acc=0.0001257294665322206
+3D_32^3 float64 sweep n=16 cpu=33456.49ms/pt gpu=2650.43ms (165.652ms/pt) speedup=202.0x vram=12142MB solver=cudss_batch ir=1 unitarity=True acc=5.471179065352771e-13
+3D_32^3 float64 batch B=8 cpu=33456.49ms/pt gpu=920.22ms (115.028ms/dev) speedup=290.9x vram=4508MB solver=cudss_batch ir=0 unitarity=True acc=3.723243935382925e-12
+3D_32^3 float32 sweep n=16 cpu=33456.49ms/pt gpu=1822.72ms (113.920ms/pt) speedup=293.7x vram=5840MB solver=cudss_batch ir=0 unitarity=True acc=9.148302078247497
+3D_32^3 float32 batch B=8 cpu=33456.49ms/pt gpu=773.61ms (96.701ms/dev) speedup=346.0x vram=2802MB solver=cudss_batch ir=0 unitarity=True acc=2.8669320718563824
+SKIPPED: [{'label': '3D_36^3', 'reason': 'skipped 3D_36^3: remaining 121s < 300s'}]
+SAVED results/quadtree-h100/cudss_3d_large_h100.json
+ALL_DONE 2026-12-20T01:10:16Z

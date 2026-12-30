@@ -1,0 +1,14 @@
+name: kwant-gpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - kwant=1.5
+  - numpy=1.26
+  - python-mumps=0.0.6
+  - mumps-seq=5.8.2
+  - metis=5.1
+  - libblas=*=*blis
+  - scipy=1.17.1
+  - pytest
+  - pip

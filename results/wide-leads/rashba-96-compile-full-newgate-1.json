@@ -1,0 +1,90 @@
+{
+  "case": "rashba",
+  "points": 96,
+  "sites": 576,
+  "orbitals": 2304,
+  "method": "compile-full",
+  "trial": 1,
+  "setup_s": 0.015114519046619534,
+  "runs": [
+    {
+      "wall_s": 0.5259111190680414,
+      "total_s": 0.5259111190680414,
+      "method": "chain",
+      "orbitals": 2304,
+      "retained": 192,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 0,
+      "leads_s": 0.00037083495408296585,
+      "reduce_s": 0.3008473130175844,
+      "finish_s": 0.22228722588624805,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        6.916224932401321
+      ],
+      "max_t": [
+        8.927458799014488
+      ],
+      "max_abs_t": 3.05000469325023e-12,
+      "max_abs_s": 3.306170256452763e-12
+    },
+    {
+      "wall_s": 0.5231543829431757,
+      "total_s": 0.5231543829431757,
+      "method": "chain",
+      "orbitals": 2304,
+      "retained": 192,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 0,
+      "leads_s": 0.00044239521957933903,
+      "reduce_s": 0.3010749409440905,
+      "finish_s": 0.21947504172567278,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        6.916224932401321
+      ],
+      "max_t": [
+        8.927458799014488
+      ],
+      "max_abs_t": 3.05000469325023e-12,
+      "max_abs_s": 3.306170256452763e-12
+    },
+    {
+      "wall_s": 0.5209168459987268,
+      "total_s": 0.5209168459987268,
+      "method": "chain",
+      "orbitals": 2304,
+      "retained": 192,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 0,
+      "leads_s": 0.0003969224635511637,
+      "reduce_s": 0.2986575869144872,
+      "finish_s": 0.2195869185961783,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 2,
+      "min_t": [
+        6.916224932401321
+      ],
+      "max_t": [
+        8.927458799014488
+      ],
+      "max_abs_t": 3.05000469325023e-12,
+      "max_abs_s": 3.306170256452763e-12
+    }
+  ],
+  "affine": false,
+  "direct": false,
+  "prime_s": 12.026676616980694,
+  "gate_offset": -0.25
+}

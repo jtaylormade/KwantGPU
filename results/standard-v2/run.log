@@ -1,0 +1,93 @@
+cavity scan 1 0 0.69084 local 1.0275114092905824e-13
+cavity scan 1 1 0.01629 local 1.0275114092905824e-13
+cavity scan 1 2 0.01542 local 1.0275114092905824e-13
+cavity scan 2 0 0.63826 local 1.0275114092905824e-13
+cavity scan 2 1 0.02873 local 1.0275114092905824e-13
+cavity scan 2 2 0.01833 local 1.0275114092905824e-13
+cavity scan 3 0 0.58917 local 1.0275114092905824e-13
+cavity scan 3 1 0.02081 local 1.0275114092905824e-13
+cavity scan 3 2 0.01975 local 1.0275114092905824e-13
+energy scan 1 0 0.5777 chain 1.63051794288549e-11
+energy scan 1 1 0.02108 chain 1.63051794288549e-11
+energy scan 1 2 0.0207 chain 1.63051794288549e-11
+energy scan 2 0 0.61018 chain 1.63051794288549e-11
+energy scan 2 1 0.02364 chain 1.63051794288549e-11
+energy scan 2 2 0.02257 chain 1.63051794288549e-11
+energy scan 3 0 0.59778 chain 1.63051794288549e-11
+energy scan 3 1 0.02102 chain 1.63051794288549e-11
+energy scan 3 2 0.02134 chain 1.63051794288549e-11
+etched scan 1 0 0.51705 chain 1.0036416142611415e-13
+etched scan 1 1 0.02638 chain 1.0036416142611415e-13
+etched scan 1 2 0.02661 chain 1.0036416142611415e-13
+etched scan 2 0 0.51857 chain 1.0036416142611415e-13
+etched scan 2 1 0.02511 chain 1.0036416142611415e-13
+etched scan 2 2 0.02466 chain 1.0036416142611415e-13
+etched scan 3 0 0.54017 chain 1.0036416142611415e-13
+etched scan 3 1 0.02544 chain 1.0036416142611415e-13
+etched scan 3 2 0.025 chain 1.0036416142611415e-13
+qpc scan 1 0 0.53179 chain 1.7474910407599964e-13
+qpc scan 1 1 0.02459 chain 1.7474910407599964e-13
+qpc scan 1 2 0.02467 chain 1.7474910407599964e-13
+qpc scan 2 0 0.551 chain 1.7474910407599964e-13
+qpc scan 2 1 0.02379 chain 1.7474910407599964e-13
+qpc scan 2 2 0.02453 chain 1.7474910407599964e-13
+qpc scan 3 0 0.55219 chain 1.7474910407599964e-13
+qpc scan 3 1 0.02533 chain 1.7474910407599964e-13
+qpc scan 3 2 0.02434 chain 1.7474910407599964e-13
+graphene scan 1 0 0.47113 chain 6.31272811801864e-13
+graphene scan 1 1 0.02308 chain 6.31272811801864e-13
+graphene scan 1 2 0.01944 chain 6.31272811801864e-13
+graphene scan 2 0 0.49853 chain 6.31272811801864e-13
+graphene scan 2 1 0.01766 chain 6.31272811801864e-13
+graphene scan 2 2 0.0179 chain 6.31272811801864e-13
+graphene scan 3 0 0.51637 chain 6.31272811801864e-13
+graphene scan 3 1 0.02067 chain 6.31272811801864e-13
+graphene scan 3 2 0.01553 chain 6.31272811801864e-13
+hall full 1 0 3.61233 general 2.7267077484793845e-13
+hall full 1 1 2.88237 general 5.284661597215745e-13
+hall full 1 2 2.92361 general 2.646771690706373e-13
+hall full 2 0 3.80094 general 2.708944180085382e-13
+hall full 2 1 3.0533 general 8.384404281969182e-13
+hall full 2 2 2.95937 general 4.4986236957811343e-13
+hall full 3 0 3.75336 general 3.7214675785435247e-13
+hall full 3 1 2.98158 general 9.64561763794336e-13
+hall full 3 2 2.93675 general 1.9246826354901714e-12
+qpc scan 1 0 1.04055 chain 2.5051072327642032e-12
+qpc scan 1 1 0.508 chain 2.5051072327642032e-12
+qpc scan 1 2 0.46964 chain 2.5051072327642032e-12
+qpc scan 2 0 1.01226 chain 2.5051072327642032e-12
+qpc scan 2 1 0.50562 chain 2.5051072327642032e-12
+qpc scan 2 2 0.47026 chain 2.5051072327642032e-12
+qpc scan 3 0 0.98105 chain 2.5051072327642032e-12
+qpc scan 3 1 0.50734 chain 2.5051072327642032e-12
+qpc scan 3 2 0.46881 chain 2.5051072327642032e-12
+etched scan 1 0 1.04644 chain 4.801270492293952e-12
+etched scan 1 1 0.51377 chain 4.801270492293952e-12
+etched scan 1 2 0.5167 chain 4.801270492293952e-12
+etched scan 2 0 1.06648 chain 4.801270492293952e-12
+etched scan 2 1 0.51989 chain 4.801270492293952e-12
+etched scan 2 2 0.50936 chain 4.801270492293952e-12
+etched scan 3 0 1.04185 chain 4.801270492293952e-12
+etched scan 3 1 0.51565 chain 4.801270492293952e-12
+etched scan 3 2 0.51032 chain 4.801270492293952e-12
+w16-l129-p3072 optimized 1 [0.99415, 0.39165, 0.39085] 0 3.190061548252743e-10
+w16-l129-p3072 optimized 2 [0.94438, 0.38897, 0.38679] 0 3.190061548252743e-10
+w16-l129-p3072 optimized 3 [0.93099, 0.38975, 0.38463] 0 3.190061548252743e-10
+nonlinear 11 {'wall_s': 0.7823901170631871, 'total_s': 0.7936496060574427, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 11 {'wall_s': 0.12034042295999825, 'total_s': 0.12034042295999825, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 11 {'wall_s': 0.1214269760530442, 'total_s': 0.1214269760530442, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear-full 11 {'wall_s': 1.6132425039540976, 'total_s': 1.622632151003927, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 63, 'leads_s': 0.3718352384166792, 'reduce_s': 0.3098987489938736, 'finish_s': 0.25973268307279795, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 11 {'wall_s': 0.6374222250888124, 'total_s': 0.6374222250888124, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.00027243979275226593, 'reduce_s': 0.10037791798822582, 'finish_s': 0.20398574729915708, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 11 {'wall_s': 0.7145340329734609, 'total_s': 0.7145340329734609, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.00029084377456456423, 'reduce_s': 0.1005722729023546, 'finish_s': 0.2525532173458487, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear 12 {'wall_s': 0.777058097999543, 'total_s': 0.7877388820052147, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 12 {'wall_s': 0.1212676758877933, 'total_s': 0.1212676758877933, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 12 {'wall_s': 0.12054258992429823, 'total_s': 0.12054258992429823, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear-full 12 {'wall_s': 1.647854006034322, 'total_s': 1.6587703541154042, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 63, 'leads_s': 0.38259633409325033, 'reduce_s': 0.3209457420744002, 'finish_s': 0.24803584662731737, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 12 {'wall_s': 0.6073041930794716, 'total_s': 0.6073041930794716, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.0003300673561170697, 'reduce_s': 0.10138204006943852, 'finish_s': 0.20625741023104638, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 12 {'wall_s': 0.638407815946266, 'total_s': 0.638407815946266, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.0003195800818502903, 'reduce_s': 0.10097724990919232, 'finish_s': 0.20436283154413104, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear 13 {'wall_s': 0.8606251310557127, 'total_s': 0.8699327800422907, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 13 {'wall_s': 0.12182727106846869, 'total_s': 0.12182727106846869, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear 13 {'wall_s': 0.12217499106191099, 'total_s': 0.12217499106191099, 'points': 5670, 'lead_groups': 63, 'lead_fallbacks': 0, 'blocks': 252, 'unique_blocks': 252, 'spectral_blocks': 0, 'reduction': 'chain', 'method': 'surface', 'compiled': True, 'coefficient_count': 6, 'backend': 'cuda', 'max_abs_g': 3.5129094078101275e-11}
+nonlinear-full 13 {'wall_s': 1.6081987090874463, 'total_s': 1.617876821081154, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 63, 'leads_s': 0.36010812362656, 'reduce_s': 0.3091146639781073, 'finish_s': 0.23564313491806388, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 13 {'wall_s': 0.6097451510140672, 'total_s': 0.6097451510140672, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.00033751584123820066, 'reduce_s': 0.10002856003120542, 'finish_s': 0.20777548209298402, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}
+nonlinear-full 13 {'wall_s': 0.6426772649865597, 'total_s': 0.6426772649865597, 'method': 'chain', 'orbitals': 1200, 'retained': 8, 'points': 5670, 'fallbacks': 0, 'lead_groups': 63, 'mode_misses': 0, 'leads_s': 0.00028782058507204056, 'reduce_s': 0.10064155096188188, 'finish_s': 0.20398805779404938, 'backend': 'cuda', 'compiled': True, 'coefficient_count': 6, 'max_abs_s': 1.0602198682199927e-11, 'max_abs_g': 3.512881652234512e-11}

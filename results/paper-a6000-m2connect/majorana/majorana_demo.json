@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-21T02:10:16Z",
+    "hostname": "PHYSLDREN0033091",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "kwant": "1.5.0",
+    "cupy": "13.6.0",
+    "cuda_runtime": 12090,
+    "repo_commit": "bd4d39c2a40080fa4fd8b7f8ae249f68c88acb5a",
+    "gpu_name": "NVIDIA RTX A6000",
+    "gpu_total_mb": 48530.4375,
+    "cc": "8.6",
+    "description": "524,288-eval 1D Majorana ML dataset demo on RTX A6000: Ozaki precision='mixed' and 'float32'; direct GPU float64 skipped. No .npz."
+  },
+  "config": {
+    "n_sites": 100,
+    "n_disorder": 32,
+    "n_mu": 16,
+    "n_vz": 32,
+    "n_vbias": 32,
+    "total_evals": 524288,
+    "disorder_mev": 1.0,
+    "correlation_nm": 30.0,
+    "seed": 20261219,
+    "backend": "cuda",
+    "batch_chunk": 128,
+    "modes": [
+      "mixed",
+      "float32"
+    ],
+    "direct_gpu_fp64_run": false
+  },
+  "cpu_extrapolation": {
+    "cpu_1core_s": 9125.404876708984,
+    "cpu_1core_evals_per_s": 57.45366995585635,
+    "cpu_workers": 8,
+    "cpu_multicore_s": 1140.675609588623,
+    "cpu_multicore_evals_per_s": 459.6293596468508
+  },
+  "mixed": {
+    "precision": "mixed",
+    "elapsed_s": 4.494463211041875,
+    "evals_per_s": 116651.9727454757,
+    "n_nonfinite": 0,
+    "channel_stats": {
+      "G_LL": {
+        "min": 3.658311841132299e-05,
+        "max": 3.843977330857677,
+        "mean": 0.19879354254100484
+      },
+      "G_RL": {
+        "min": -0.8946992361179368,
+        "max": 0.9925223607121532,
+        "mean": 0.004796206424052404
+      },
+      "G_RR": {
+        "min": 4.244835201476835e-05,
+        "max": 3.984513524739997,
+        "mean": 0.20733266534325848
+      },
+      "G_LR": {
+        "min": -0.8997089446296185,
+        "max": 0.993525440952931,
+        "mean": 0.004796206424052323
+      }
+    },
+    "mid_mu_index": 8,
+    "mid_mu_mev": 0.4266666666666667,
+    "zero_bias_index": 15,
+    "zero_bias_mev": -0.008064516129032251,
+    "scan_stats": {
+      "points": 1024,
+      "lead_groups": 32,
+      "lead_fallbacks": 0,
+      "blocks": 128,
+      "unique_blocks": 128,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "devices": 32,
+      "param_points": 32,
+      "chunk_samples": 21183,
+      "delta_mode": "scalar_site",
+      "hermitian_shortcut": false,
+      "precision": "mixed",
+      "fp32_fp64_retries": 0,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 6,
+      "backend": "cuda"
+    }
+  },
+  "float32": {
+    "precision": "float32",
+    "elapsed_s": 3.6179084049072117,
+    "evals_per_s": 144914.66928484786,
+    "n_nonfinite": 0,
+    "channel_stats": {
+      "G_LL": {
+        "min": 3.65450578101445e-05,
+        "max": 3.843962073326111,
+        "mean": 0.19879400194994423
+      },
+      "G_RL": {
+        "min": -0.8946816120296717,
+        "max": 0.9924852252006531,
+        "mean": 0.004796144722923717
+      },
+      "G_RR": {
+        "min": 4.2173609017481795e-05,
+        "max": 3.984513282775879,
+        "mean": 0.20733302404139675
+      },
+      "G_LR": {
+        "min": -0.899725217372179,
+        "max": 0.9934849143028259,
+        "mean": 0.004796107740592204
+      }
+    },
+    "mid_mu_index": 8,
+    "mid_mu_mev": 0.4266666666666667,
+    "zero_bias_index": 15,
+    "zero_bias_mev": -0.008064516129032251,
+    "scan_stats": {
+      "points": 1024,
+      "lead_groups": 32,
+      "lead_fallbacks": 0,
+      "blocks": 128,
+      "unique_blocks": 128,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "devices": 32,
+      "param_points": 32,
+      "chunk_samples": 42366,
+      "delta_mode": "scalar_site",
+      "hermitian_shortcut": false,
+      "precision": "float32",
+      "fp32_fp64_retries": 0,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 6,
+      "backend": "cuda"
+    }
+  },
+  "validation": {
+    "count": 64,
+    "stock_1core_median_s_per_eval": 0.0174053285154514,
+    "stock_1core_total_extrap_s": 9125.404876708984,
+    "mixed": {
+      "median": 1.4302795059428774e-15,
+      "p95": 1.7781609518152656e-14,
+      "max": 3.0020430585864233e-13,
+      "n_failures_1e8": 0
+    },
+    "float32": {
+      "median": 7.868156850082686e-07,
+      "p95": 6.813905761600116e-05,
+      "max": 0.00018680178686569793,
+      "n_failures_1e3": 0
+    }
+  },
+  "phase_slice_file": "majorana_phase_slice.json"
+}

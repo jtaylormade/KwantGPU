@@ -1,0 +1,61 @@
+{
+ "key": "batch-majorana_3d-64-cupy",
+ "valid": true,
+ "samples_ms": [
+  20.395092898979783,
+  20.368915051221848,
+  20.401593064889312,
+  20.397100131958723,
+  20.442157052457333
+ ],
+ "median_ms": 20.397100131958723,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 629.0686980355531,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 20.621157018467784,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.395092898979783,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.368915051221848,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.401593064889312,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.397100131958723,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 20.442157052457333,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

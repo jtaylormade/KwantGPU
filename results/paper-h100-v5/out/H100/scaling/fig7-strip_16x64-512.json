@@ -1,0 +1,41 @@
+{
+ "key": "fig7-strip_16x64-512",
+ "valid": true,
+ "samples_ms": [
+  5.346842110157013,
+  5.351400002837181,
+  5.383722018450499
+ ],
+ "median_ms": 5.351400002837181,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 6.757758092135191,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.346842110157013,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.351400002837181,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 5.383722018450499,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

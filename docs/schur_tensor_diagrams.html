@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground);
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .badge {
+    font-size: 9.5px;
+    font-family: var(--font-mono, monospace);
+    color: var(--muted-foreground);
+  }
+  .formula {
+    font-size: 10.5px;
+    font-family: var(--font-mono, monospace);
+    color: var(--foreground);
+    background: var(--secondary, rgba(128,128,128,0.1));
+    border-radius: 5px;
+    padding: 5px 8px;
+    line-height: 1.4;
+  }
+  .note {
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    line-height: 1.4;
+  }
+  svg.diag {
+    width: 100%;
+    height: 155px;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="title">Visual Guide: Block Matrices ↔ Tensor-Network Contractions in KwantGPU</div>
+    <div class="sub">Red = eliminated interior / seam (I or sep) · Blue/Green = surviving boundary legs (B or ext)</div>
+  </div>
+
+  <div class="grid">
+    <!-- PANEL 1: Fundamental Schur Step -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">0. The Core Operation (Schur = Bond Contraction)</span>
+        <span class="badge">exact</span>
+      </div>
+      <svg class="diag" viewBox="0 0 320 155">
+        <!-- Block Matrix -->
+        <rect x="8" y="18" width="44" height="44" rx="4" fill="var(--destructive, #ef4444)" fill-opacity="0.22" stroke="var(--destructive, #ef4444)" stroke-width="1.5"/>
+        <text x="30" y="44" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="var(--destructive, #ef4444)">A_II</text>
+
+        <rect x="54" y="18" width="44" height="44" rx="4" fill="var(--chart-1)" fill-opacity="0.14" stroke="var(--chart-1)" stroke-width="1.2"/>
+        <text x="76" y="44" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--foreground)">A_IB</text>
+
+        <rect x="8" y="64" width="44" height="44" rx="4" fill="var(--chart-1)" fill-opacity="0.14" stroke="var(--chart-1)" stroke-width="1.2"/>
+        <text x="30" y="90" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--foreground)">A_BI</text>
+
+        <rect x="54" y="64" width="44" height="44" rx="4" fill="var(--chart-2)" fill-opacity="0.22" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="76" y="90" text-anchor="middle" font-size="11" font-family="monospace" font-weight="700" fill="var(--chart-2)">A_BB</text>
+
+        <text x="53" y="126" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Block Matrix A</text>
+
+        <!-- Arrow -->
+        <text x="122" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted-foreground)">→</text>
+
+        <!-- Graph before -->
+        <line x1="156" y1="36" x2="190" y2="64" stroke="var(--muted-foreground)" stroke-width="1.6"/>
+        <line x1="156" y1="92" x2="190" y2="64" stroke="var(--muted-foreground)" stroke-width="1.6"/>
+        <line x1="224" y1="64" x2="190" y2="64" stroke="var(--muted-foreground)" stroke-width="1.6"/>
+        <circle cx="156" cy="36" r="10" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="156" y="40" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)">B₁</text>
+        <circle cx="156" cy="92" r="10" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="156" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)">B₂</text>
+        <circle cx="224" cy="64" r="10" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="224" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--chart-2)">B₃</text>
+        <circle cx="190" cy="64" r="11" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.8" stroke-dasharray="2 2"/>
+        <text x="190" y="68" text-anchor="middle" font-size="10" font-weight="700" fill="var(--destructive, #ef4444)">I</text>
+        <text x="190" y="126" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Eliminate I</text>
+
+        <!-- Arrow 2 -->
+        <text x="249" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted-foreground)">→</text>
+
+        <!-- Graph after (clique on B) -->
+        <polygon points="274,36 274,92 308,64" fill="var(--chart-2)" fill-opacity="0.12" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <circle cx="274" cy="36" r="9" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="274" y="39" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-2)">B₁</text>
+        <circle cx="274" cy="92" r="9" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="274" y="95" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-2)">B₂</text>
+        <circle cx="308" cy="64" r="9" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <text x="308" y="67" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-2)">B₃</text>
+        <text x="290" y="126" text-anchor="middle" font-size="9.5" fill="var(--chart-2)" font-weight="600">S_BB only</text>
+      </svg>
+      <div class="formula">S_BB = A_BB − A_BI · A_II⁻¹ · A_IB</div>
+      <div class="note">One dense LU solve (<code>A_II⁻¹ A_IB</code>) + one dense GEMM. Contracting <b>I</b> connects its neighbors directly into an effective boundary tensor <b>S_BB</b>.</div>
+    </div>
+
+    <!-- PANEL 2: Chain (1D Binary TRG) -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">1. Chain — 1D Odd–Even Doubling (1D TRG)</span>
+        <span class="badge">O(L W³), log₂ L</span>
+      </div>
+      <svg class="diag" viewBox="0 0 320 155">
+        <!-- Round 0 -->
+        <text x="6" y="28" font-size="9" font-family="monospace" fill="var(--muted-foreground)">R0</text>
+        <line x1="36" y1="25" x2="300" y2="25" stroke="var(--border)" stroke-width="2"/>
+        <!-- 8 nodes: 1(B), 2(R), 3(B), 4(R), 5(B), 6(R), 7(B), 8(B) -->
+        <g font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">
+          <circle cx="36" cy="25" r="9" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.6"/><text x="36" y="28" fill="var(--chart-1)">1</text>
+          <circle cx="74" cy="25" r="9" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.6" stroke-dasharray="2 2"/><text x="74" y="28" fill="var(--destructive, #ef4444)">2</text>
+          <circle cx="112" cy="25" r="9" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.6"/><text x="112" y="28" fill="var(--chart-1)">3</text>
+          <circle cx="150" cy="25" r="9" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.6" stroke-dasharray="2 2"/><text x="150" y="28" fill="var(--destructive, #ef4444)">4</text>
+          <circle cx="188" cy="25" r="9" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.6"/><text x="188" y="28" fill="var(--chart-1)">5</text>
+          <circle cx="226" cy="25" r="9" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.6" stroke-dasharray="2 2"/><text x="226" y="28" fill="var(--destructive, #ef4444)">6</text>
+          <circle cx="264" cy="25" r="9" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.6"/><text x="264" y="28" fill="var(--chart-1)">7</text>
+          <circle cx="300" cy="25" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/><text x="300" y="28" fill="var(--chart-2)">8</text>
+        </g>
+
+        <!-- Round 1 -->
+        <text x="6" y="76" font-size="9" font-family="monospace" fill="var(--muted-foreground)">R1</text>
+        <line x1="36" y1="73" x2="300" y2="73" stroke="var(--chart-1)" stroke-width="2" opacity="0.6"/>
+        <g font-size="9" font-family="monospace" font-weight="700" text-anchor="middle">
+          <circle cx="36" cy="73" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/><text x="36" y="76" fill="var(--chart-2)">1</text>
+          <circle cx="112" cy="73" r="9" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.6" stroke-dasharray="2 2"/><text x="112" y="76" fill="var(--destructive, #ef4444)">3</text>
+          <circle cx="188" cy="73" r="9" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.6"/><text x="188" y="76" fill="var(--chart-1)">5</text>
+          <circle cx="264" cy="73" r="9" fill="var(--destructive, #ef4444)" fill-opacity="0.25" stroke="var(--destructive, #ef4444)" stroke-width="1.6" stroke-dasharray="2 2"/><text x="264" y="76" fill="var(--destructive, #ef4444)">7</text>
+          <circle cx="300" cy="73" r="9" fill="var(--chart-2)" fill-opacity="0.25" stroke="var(--chart-2)" stroke-width="1.6"/><text x="300" y="76" fill="var(--chart-2)">8</text>
+        </g>
+
+        <!-- Round 2 -> Contacts -->
+        <text x="6" y="124" font-size="9" font-family="monospace" fill="var(--muted-foreground)">End</text>
+        <line x1="36" y1="121" x2="300" y2="121" stroke="var(--chart-2)" stroke-width="2.4"/>
+        <circle cx="36" cy="121" r="10" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <text x="36" y="124" text-anchor="middle" font-size="9" font-family="monospace" font-weight="700" fill="var(--chart-2)">L</text>
+        <circle cx="300" cy="121" r="10" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <text x="300" y="124" text-anchor="middle" font-size="9" font-family="monospace" font-weight="700" fill="var(--chart-2)">R</text>
+        <text x="168" y="114" text-anchor="middle" font-size="9.5" fill="var(--chart-2)" font-weight="600">Exact L↔R Contact Schur Complement</text>
+      </svg>
+      <div class="formula">d̃_{i±1} = d_{i±1} − t·d_i⁻¹·t†  |  t̃ = −t·d_i⁻¹·t</div>
+      <div class="note">All red slices decouple → <b>L/2 blocks × B devices</b> invert in <b>1 GPU batch</b>. Only 13 rounds for 10,000 sites!</div>
+    </div>
+
+    <!-- PANEL 3: Quadtree (2D TTN) -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">2. Quadtree — 2D Tile Merge (2D TTN / TRG)</span>
+        <span class="badge">O(N^3/2) dense</span>
+      </div>
+      <svg class="diag" viewBox="0 0 320 155">
+        <!-- Left & Right tiles before merge -->
+        <rect x="14" y="20" width="64" height="96" rx="5" fill="var(--chart-2)" fill-opacity="0.1" stroke="var(--chart-2)" stroke-width="2"/>
+        <text x="46" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Tile L</text>
+        <rect x="86" y="20" width="64" height="96" rx="5" fill="var(--chart-2)" fill-opacity="0.1" stroke="var(--chart-2)" stroke-width="2"/>
+        <text x="118" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Tile R</text>
+        <!-- Shared seam in red -->
+        <line x1="82" y1="24" x2="82" y2="112" stroke="var(--destructive, #ef4444)" stroke-width="4" stroke-dasharray="4 3"/>
+        <text x="82" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--destructive, #ef4444)">shared seam (sep)</text>
+        <text x="46" y="14" text-anchor="middle" font-size="9" fill="var(--chart-2)">rim (ext)</text>
+        <text x="118" y="14" text-anchor="middle" font-size="9" fill="var(--chart-2)">rim (ext)</text>
+
+        <!-- Arrow -->
+        <text x="172" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted-foreground)">→</text>
+
+        <!-- Merged parent tile -->
+        <rect x="194" y="20" width="114" height="96" rx="6" fill="var(--chart-2)" fill-opacity="0.16" stroke="var(--chart-2)" stroke-width="2.4"/>
+        <text x="251" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="var(--chart-2)">Parent Tile P</text>
+        <text x="251" y="81" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">seam eliminated!</text>
+        <text x="251" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--chart-2)">only outer rim (ext) kept</text>
+      </svg>
+      <div class="formula">M_P = M_ee − M_es · M_ss⁻¹ · M_se</div>
+      <div class="note">Every tree level merges all sibling pairs in <b>1 batched dense FP64 Tensor-Core GEMM</b>. Perimeter grows as √N → exact O(N<sup>3/2</sup>).</div>
+    </div>
+
+    <!-- PANEL 4: Batched cuDSS (3D) -->
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">3. Batched cuDSS — 3D Plane Separator</span>
+        <span class="badge">O(N²) sparse</span>
+      </div>
+      <svg class="diag" viewBox="0 0 320 155">
+        <!-- Isometric 3D cube: back/outer wireframe -->
+        <!-- Left half cube -->
+        <polygon points="36,48 92,48 118,28 62,28" fill="var(--chart-3)" fill-opacity="0.12" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <polygon points="36,48 92,48 92,114 36,114" fill="var(--chart-3)" fill-opacity="0.16" stroke="var(--chart-3)" stroke-width="1.5"/>
+        <text x="64" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">Left</text>
+
+        <!-- Red 2D separator plane in the middle -->
+        <polygon points="92,48 118,28 118,94 92,114" fill="var(--destructive, #ef4444)" fill-opacity="0.32" stroke="var(--destructive, #ef4444)" stroke-width="2"/>
+
+        <!-- Right half cube -->
+        <polygon points="92,48 148,48 174,28 118,28" fill="var(--chart-3)" fill-opacity="0.08" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <polygon points="92,48 148,48 148,114 92,114" fill="var(--chart-3)" fill-opacity="0.1" stroke="var(--chart-3)" stroke-width="1.5"/>
+        <polygon points="148,48 174,28 174,94 148,114" fill="var(--chart-3)" fill-opacity="0.14" stroke="var(--chart-3)" stroke-width="1.4"/>
+        <text x="122" y="85" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">Right</text>
+
+        <text x="105" y="134" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--destructive, #ef4444)">L×L plane (N^2/3 legs)</text>
+
+        <!-- Batched stack icon on right -->
+        <text x="196" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted-foreground)">× B</text>
+        <rect x="220" y="34" width="76" height="58" rx="6" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.3" opacity="0.5"/>
+        <rect x="226" y="40" width="76" height="58" rx="6" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.4" opacity="0.75"/>
+        <rect x="232" y="46" width="76" height="58" rx="6" fill="var(--chart-3)" fill-opacity="0.18" stroke="var(--chart-3)" stroke-width="1.8"/>
+        <text x="270" y="72" text-anchor="middle" font-size="10" font-weight="700" fill="var(--chart-3)">UBATCH_SIZE</text>
+        <text x="270" y="87" text-anchor="middle" font-size="9" fill="var(--muted-foreground)">1 symbolic tree</text>
+        <text x="270" y="134" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">B cubes in parallel</text>
+      </svg>
+      <div class="formula">A_red = (H−EI) − Σ B·D⁻¹·C  |  (L²)³ = O(N²)</div>
+      <div class="note">3D separators are 2D planes (L×L). Shared symbolic analysis + batched GPU sparse LU + 2-lead unitarity RHS halving.</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

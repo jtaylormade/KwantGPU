@@ -1,0 +1,17 @@
+GPU NVIDIA RTX A6000, CuPy 13.6.0, Kwant 1.5.0
+
+=== A. SINGLE-DEVICE ===
+rashba_fresh       stock=  21572.1ms | float64=  267.87ms err=8.1e-12 | float32=  122.12ms err=2.0e-04
+rashba_cached      stock=  21572.1ms | float64=  163.03ms err=8.1e-12 | float32=   26.73ms err=2.0e-04
+rashba12_cached    stock=   6075.4ms | float64=   21.45ms err=3.1e-11 | float32=    4.67ms err=2.5e-03
+hall48_cached      stock=  10351.4ms | float64=  152.75ms err=9.5e-12 | float32=   31.85ms err=2.8e-02
+rashba_map_768     stock= 173838.0ms | float64= 1376.64ms err=2.4e-11 | float32=  261.27ms err=3.5e-02
+qpc_3072           stock=  79278.5ms | float64=  201.22ms err=6.9e-13 | float32=   56.08ms err=8.9e-04
+
+=== B. MULTI-DEVICE (Scan.batch_devices) ===
+rashba24     B= 128 | float64=  217.66ms err=2.5e-11 | float32=   33.65ms err=1.6e-03
+rashba12     B= 512 | float64=   91.90ms err=1.6e-10 | float32=   13.88ms err=8.0e-05
+planar_jj    B= 512 | float64=  152.62ms err=3.5e-10 | float32=   25.27ms err=7.2e-04
+majorana_3d  B= 512 | float64=  132.23ms err=1.0e-14 | float32=   19.65ms err=4.3e-07
+qpc          B= 512 | float64=  110.74ms err=1.4e-13 | float32=   20.02ms err=5.1e-05
+Wrote results/mixed-fp64-a6000/bench-before.json

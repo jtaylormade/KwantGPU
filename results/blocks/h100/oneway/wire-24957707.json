@@ -1,0 +1,712 @@
+{
+  "package": "/scratch/zt1/project/cmtc/user/jrtaylo/jacob/kwantgpu-h100/blocks-20261223/_kwantgpu/__init__.py",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "chunk_mib": 8192,
+  "kwant": "1.5.0",
+  "cupy": "13.6.0",
+  "rows": [
+    {
+      "device": "hall6",
+      "method": "old",
+      "n": 128,
+      "paper": 128,
+      "max_error": 2.1298074415199153e-11,
+      "status": "ok",
+      "widths": {},
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "route": "chain",
+      "ms": 35.403453977778554,
+      "samples_ms": [
+        35.816730989608914,
+        35.403453977778554,
+        35.22648202488199
+      ],
+      "rate": 3615.466448000833
+    },
+    {
+      "device": "hall6",
+      "method": "cyclic",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.971145551811105e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24,
+        "48": 8960,
+        "46": 3072,
+        "144": 128
+      },
+      "inverse_retries": 172,
+      "order_retries": 0,
+      "ms": 42.42340999189764,
+      "samples_ms": [
+        42.79883700655773,
+        42.299000022467226,
+        42.42340999189764
+      ],
+      "rate": 3017.2020595337917
+    },
+    {
+      "device": "hall6",
+      "method": "only_12",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1298518504409003e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24
+      },
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "ms": 35.23655404569581,
+      "samples_ms": [
+        35.23655404569581,
+        35.17596999881789,
+        35.24537500925362
+      ],
+      "rate": 3632.591309411408
+    },
+    {
+      "device": "hall6",
+      "method": "only_46",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1824320128871477e-11,
+      "status": "ok",
+      "widths": {
+        "46": 3072
+      },
+      "inverse_retries": 48,
+      "order_retries": 0,
+      "ms": 42.90830303216353,
+      "samples_ms": [
+        42.90830303216353,
+        42.86425601458177,
+        42.95753798214719
+      ],
+      "rate": 2983.1056218665367
+    },
+    {
+      "device": "hall6",
+      "method": "only_48",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.996769499219454e-11,
+      "status": "ok",
+      "widths": {
+        "48": 8960
+      },
+      "inverse_retries": 126,
+      "order_retries": 0,
+      "ms": 34.743772994261235,
+      "samples_ms": [
+        34.776075975969434,
+        34.743772994261235,
+        34.7275790409185
+      ],
+      "rate": 3684.113409938013
+    },
+    {
+      "device": "hall6",
+      "method": "only_144",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1299406682828703e-11,
+      "status": "ok",
+      "widths": {
+        "144": 128
+      },
+      "inverse_retries": 2,
+      "order_retries": 0,
+      "ms": 36.273384001106024,
+      "samples_ms": [
+        36.35432897135615,
+        36.273384001106024,
+        36.24748298898339
+      ],
+      "rate": 3528.7581659350312
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.970967916127165e-11,
+      "status": "ok",
+      "widths": {
+        "48": 8960,
+        "46": 3072
+      },
+      "inverse_retries": 171,
+      "order_retries": 0,
+      "ms": 41.29098600242287,
+      "samples_ms": [
+        41.29098600242287,
+        41.520609986037016,
+        41.185159992892295
+      ],
+      "rate": 3099.9501923371176
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48_144",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.971223267422829e-11,
+      "status": "ok",
+      "widths": {
+        "48": 8960,
+        "46": 3072,
+        "144": 128
+      },
+      "inverse_retries": 172,
+      "order_retries": 0,
+      "ms": 42.33418998774141,
+      "samples_ms": [
+        42.170977976638824,
+        51.47541098995134,
+        42.33418998774141
+      ],
+      "rate": 3023.560862675407
+    },
+    {
+      "device": "hall6",
+      "method": "only_48_144",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.996858317061424e-11,
+      "status": "ok",
+      "widths": {
+        "48": 8960,
+        "144": 128
+      },
+      "inverse_retries": 128,
+      "order_retries": 0,
+      "ms": 35.883678996469826,
+      "samples_ms": [
+        35.90745001565665,
+        35.879250965081155,
+        35.883678996469826
+      ],
+      "rate": 3567.081290984473
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_144",
+      "n": 128,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1824764218081327e-11,
+      "status": "ok",
+      "widths": {
+        "46": 3072,
+        "144": 128
+      },
+      "inverse_retries": 48,
+      "order_retries": 0,
+      "ms": 43.10717299813405,
+      "samples_ms": [
+        43.09992800699547,
+        43.320931028574705,
+        43.10717299813405
+      ],
+      "rate": 2969.3434084749806
+    },
+    {
+      "device": "hall6",
+      "method": "old",
+      "n": 512,
+      "paper": 128,
+      "max_error": 2.1332047239752683e-11,
+      "status": "ok",
+      "widths": {},
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "route": "chain",
+      "ms": 105.5443650111556,
+      "samples_ms": [
+        105.74380704201758,
+        105.5443650111556,
+        105.41065403958783
+      ],
+      "rate": 4851.040602176002
+    },
+    {
+      "device": "hall6",
+      "method": "cyclic",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.124667522617756e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24,
+        "48": 35840,
+        "46": 12288,
+        "144": 512
+      },
+      "inverse_retries": 693,
+      "order_retries": 0,
+      "ms": 87.80013502109796,
+      "samples_ms": [
+        87.76182099245489,
+        87.82861300278455,
+        87.80013502109796
+      ],
+      "rate": 5831.426112009609
+    },
+    {
+      "device": "hall6",
+      "method": "only_12",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1332047239752683e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24
+      },
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "ms": 105.55965598905459,
+      "samples_ms": [
+        105.6978499982506,
+        105.55965598905459,
+        105.28345999773592
+      ],
+      "rate": 4850.337898534729
+    },
+    {
+      "device": "hall6",
+      "method": "only_46",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1957546891826496e-11,
+      "status": "ok",
+      "widths": {
+        "46": 12288
+      },
+      "inverse_retries": 244,
+      "order_retries": 0,
+      "ms": 104.27677899133414,
+      "samples_ms": [
+        104.27677899133414,
+        104.29469600785524,
+        104.126758989878
+      ],
+      "rate": 4910.009735173633
+    },
+    {
+      "device": "hall6",
+      "method": "only_48",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.02579106004464e-11,
+      "status": "ok",
+      "widths": {
+        "48": 35840
+      },
+      "inverse_retries": 442,
+      "order_retries": 0,
+      "ms": 89.84247199259698,
+      "samples_ms": [
+        89.84247199259698,
+        89.74467002553865,
+        90.38712998153642
+      ],
+      "rate": 5698.863673766554
+    },
+    {
+      "device": "hall6",
+      "method": "only_144",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.133282439586992e-11,
+      "status": "ok",
+      "widths": {
+        "144": 512
+      },
+      "inverse_retries": 4,
+      "order_retries": 0,
+      "ms": 104.5083609642461,
+      "samples_ms": [
+        104.5083609642461,
+        104.51663302956149,
+        104.45081401849166
+      ],
+      "rate": 4899.129555530614
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.125133816288098e-11,
+      "status": "ok",
+      "widths": {
+        "48": 35840,
+        "46": 12288
+      },
+      "inverse_retries": 688,
+      "order_retries": 0,
+      "ms": 88.75246497336775,
+      "samples_ms": [
+        88.75246497336775,
+        88.747569010593,
+        89.59114999743178
+      ],
+      "rate": 5768.85385835354
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48_144",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.124556500315293e-11,
+      "status": "ok",
+      "widths": {
+        "48": 35840,
+        "46": 12288,
+        "144": 512
+      },
+      "inverse_retries": 693,
+      "order_retries": 0,
+      "ms": 87.88920601364225,
+      "samples_ms": [
+        87.88920601364225,
+        91.37545304838568,
+        87.75894501013681
+      ],
+      "rate": 5825.5162746666165
+    },
+    {
+      "device": "hall6",
+      "method": "only_48_144",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.026368376017444e-11,
+      "status": "ok",
+      "widths": {
+        "48": 35840,
+        "144": 512
+      },
+      "inverse_retries": 448,
+      "order_retries": 0,
+      "ms": 88.89653399819508,
+      "samples_ms": [
+        88.91850698273629,
+        88.89653399819508,
+        88.88270799070597
+      ],
+      "rate": 5759.504639521665
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_144",
+      "n": 512,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.195643666880187e-11,
+      "status": "ok",
+      "widths": {
+        "46": 12288,
+        "144": 512
+      },
+      "inverse_retries": 248,
+      "order_retries": 0,
+      "ms": 103.53136598132551,
+      "samples_ms": [
+        103.45665301429108,
+        103.5472410148941,
+        103.53136598132551
+      ],
+      "rate": 4945.36119703426
+    },
+    {
+      "device": "hall6",
+      "method": "old",
+      "n": 2048,
+      "paper": 128,
+      "max_error": 2.135225329880086e-11,
+      "status": "ok",
+      "widths": {},
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "route": "chain",
+      "ms": 414.72557600354776,
+      "samples_ms": [
+        414.7622400196269,
+        414.58930604858324,
+        414.72557600354776
+      ],
+      "rate": 4938.205209660087
+    },
+    {
+      "device": "hall6",
+      "method": "cyclic",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.008615909853688e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24,
+        "48": 143360,
+        "46": 49152,
+        "144": 2048
+      },
+      "inverse_retries": 2684,
+      "order_retries": 0,
+      "ms": 351.04174801381305,
+      "samples_ms": [
+        351.04174801381305,
+        356.9571339758113,
+        350.68542195949703
+      ],
+      "rate": 5834.063929967138
+    },
+    {
+      "device": "hall6",
+      "method": "only_12",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.1352475343405786e-11,
+      "status": "ok",
+      "widths": {
+        "12": 24
+      },
+      "inverse_retries": 0,
+      "order_retries": 0,
+      "ms": 414.3531939480454,
+      "samples_ms": [
+        414.3430140102282,
+        414.3531939480454,
+        414.5545570063405
+      ],
+      "rate": 4942.643208529951
+    },
+    {
+      "device": "hall6",
+      "method": "only_46",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.87205814686331e-11,
+      "status": "ok",
+      "widths": {
+        "46": 49152
+      },
+      "inverse_retries": 986,
+      "order_retries": 0,
+      "ms": 414.59426400251687,
+      "samples_ms": [
+        415.1135719730519,
+        414.37455400591716,
+        414.59426400251687
+      ],
+      "rate": 4939.769258331001
+    },
+    {
+      "device": "hall6",
+      "method": "only_48",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.03120894840481e-11,
+      "status": "ok",
+      "widths": {
+        "48": 143360
+      },
+      "inverse_retries": 1682,
+      "order_retries": 0,
+      "ms": 353.5979799926281,
+      "samples_ms": [
+        353.5979799926281,
+        353.50780095905066,
+        353.8674130104482
+      ],
+      "rate": 5791.8882908853075
+    },
+    {
+      "device": "hall6",
+      "method": "only_144",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.135269738801071e-11,
+      "status": "ok",
+      "widths": {
+        "144": 2048
+      },
+      "inverse_retries": 14,
+      "order_retries": 0,
+      "ms": 411.8831030209549,
+      "samples_ms": [
+        411.8831030209549,
+        411.66109003825113,
+        413.9766569714993
+      ],
+      "rate": 4972.284575353911
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.008071900571622e-11,
+      "status": "ok",
+      "widths": {
+        "48": 143360,
+        "46": 49152
+      },
+      "inverse_retries": 2669,
+      "order_retries": 0,
+      "ms": 354.53768901061267,
+      "samples_ms": [
+        353.4427079721354,
+        354.53768901061267,
+        356.53948702383786
+      ],
+      "rate": 5776.536778685596
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_48_144",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.008460478630241e-11,
+      "status": "ok",
+      "widths": {
+        "48": 143360,
+        "46": 49152,
+        "144": 2048
+      },
+      "inverse_retries": 2684,
+      "order_retries": 0,
+      "ms": 350.86359397973865,
+      "samples_ms": [
+        358.3353770081885,
+        350.86359397973865,
+        350.7737320032902
+      ],
+      "rate": 5837.026226546223
+    },
+    {
+      "device": "hall6",
+      "method": "only_48_144",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 7.031453197470228e-11,
+      "status": "ok",
+      "widths": {
+        "48": 143360,
+        "144": 2048
+      },
+      "inverse_retries": 1697,
+      "order_retries": 0,
+      "ms": 351.07288899598643,
+      "samples_ms": [
+        352.40183799760416,
+        351.07288899598643,
+        351.0690500261262
+      ],
+      "rate": 5833.546434921135
+    },
+    {
+      "device": "hall6",
+      "method": "only_46_144",
+      "n": 2048,
+      "paper": 128,
+      "width": 48,
+      "bond": null,
+      "route": "cyclic",
+      "max_error": 2.87188051117937e-11,
+      "status": "ok",
+      "widths": {
+        "46": 49152,
+        "144": 2048
+      },
+      "inverse_retries": 1002,
+      "order_retries": 0,
+      "ms": 412.31013200012967,
+      "samples_ms": [
+        413.0840940051712,
+        411.90622199792415,
+        412.31013200012967
+      ],
+      "rate": 4967.134787750877
+    }
+  ],
+  "errors": {}
+}

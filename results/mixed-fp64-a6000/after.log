@@ -1,0 +1,18 @@
+GPU NVIDIA RTX A6000, CuPy 13.6.0, Kwant 1.5.0
+
+=== A. SINGLE-DEVICE ===
+majorana_3d_large stock=   3607.8ms | float64=  170.94ms err=1.3e-11 (chain) | mixed=  111.75ms err=1.9e-11 (chain) | float32=   19.97ms err=1.9e-05 (chain)
+rashba_fresh       stock=  21572.1ms | float64=  268.45ms err=8.1e-12 | mixed=  225.82ms err=1.7e-11 | float32=  121.08ms err=2.0e-04
+rashba_cached      stock=  21572.1ms | float64=  166.15ms err=8.1e-12 | mixed=  136.21ms err=9.5e-12 | float32=   21.85ms err=2.0e-04
+rashba12_cached    stock=   6075.4ms | float64=   21.46ms err=3.1e-11 | mixed=   20.42ms err=2.3e-11 | float32=    4.44ms err=2.5e-03
+hall48_cached      stock=  10351.4ms | float64=  153.46ms err=9.5e-12 | mixed=  149.45ms err=4.1e-11 | float32=   30.92ms err=2.8e-02
+rashba_map_768     stock= 173838.0ms | float64= 1402.48ms err=2.4e-11 | mixed= 1157.44ms err=7.3e-10 | float32=  225.77ms err=3.5e-02
+qpc_3072           stock=  79278.5ms | float64=  202.04ms err=6.9e-13 | mixed=  201.59ms err=6.9e-13 | float32=   36.86ms err=2.1e-03
+
+=== B. MULTI-DEVICE (Scan.batch_devices) ===
+rashba24     B= 128 | float64=  221.08ms err=2.5e-11 | mixed=  186.85ms err=3.8e-12 | float32=   27.25ms err=1.6e-03
+rashba12     B= 512 | float64=   94.36ms err=1.6e-10 | mixed=   90.23ms err=1.6e-10 | float32=   12.64ms err=8.0e-05
+planar_jj    B= 512 | float64=  155.77ms err=3.5e-10 | mixed=  139.17ms err=3.5e-10 | float32=   18.47ms err=1.2e-03
+majorana_3d  B= 512 | float64=  134.16ms err=1.0e-14 | mixed=  106.69ms err=1.2e-14 | float32=   12.69ms err=3.2e-07
+qpc          B= 512 | float64=  110.31ms err=1.4e-13 | mixed=  109.21ms err=1.4e-13 | float32=   13.38ms err=8.5e-05
+Wrote results/mixed-fp64-a6000/bench-after.json

@@ -1,0 +1,36 @@
+"""Publication-grade 9-device physical benchmark suite for Kwant / KwantGPU."""
+from .devices import (
+    DEVICES,
+    build_ab_ring,
+    build_device,
+    build_graphene,
+    build_hall6,
+    build_majorana_1d,
+    build_majorana_3d,
+    build_planar_jj,
+    build_qpc,
+    build_rashba_spin,
+    build_rtd,
+    hall_resistances,
+    majorana_conductances,
+    smatrix_transmission_matrix,
+    topological_visibility,
+)
+
+__all__ = [
+    "DEVICES",
+    "build_device",
+    "build_qpc",
+    "build_rtd",
+    "build_ab_ring",
+    "build_graphene",
+    "build_hall6",
+    "build_rashba_spin",
+    "build_majorana_1d",
+    "build_planar_jj",
+    "build_majorana_3d",
+    "hall_resistances",
+    "majorana_conductances",
+    "smatrix_transmission_matrix",
+    "topological_visibility",
+]

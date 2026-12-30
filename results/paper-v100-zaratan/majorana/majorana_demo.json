@@ -1,0 +1,160 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-21T02:16:49Z",
+    "hostname": "gpu-a5-1.zaratan.umd.edu",
+    "os": "Linux-4.18.0-553.125.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "python": "3.12.16",
+    "cpu_model": "x86_64",
+    "cpu_cores": 40,
+    "numpy": "1.26.4",
+    "kwant": "1.5.0",
+    "git_commit": null,
+    "scipy": "1.17.1",
+    "cupy": "13.6.0",
+    "gpu_name": "Tesla V100-SXM2-32GB",
+    "gpu_vram_gb": 31.73,
+    "gpu_cc": "7.0"
+  },
+  "config": {
+    "n_sites": 100,
+    "n_disorder": 32,
+    "n_mu": 16,
+    "n_vz": 32,
+    "n_vbias": 32,
+    "total_evals": 524288,
+    "disorder_mev": 1.0,
+    "correlation_nm": 30.0,
+    "seed": 20261219,
+    "backend": "cuda",
+    "batch_chunk": 128
+  },
+  "cpu_extrapolation": {
+    "cpu_1core_s": 17121.7275390625,
+    "cpu_1core_evals_per_s": 30.621209150995952,
+    "cpu_workers": 8,
+    "cpu_multicore_s": 2140.2159423828125,
+    "cpu_multicore_evals_per_s": 244.96967320796762
+  },
+  "fp64": {
+    "precision": "float64",
+    "elapsed_s": 5.229047369211912,
+    "evals_per_s": 100264.53443259155,
+    "n_nonfinite": 0,
+    "channel_stats": {
+      "G_LL": {
+        "min": 3.6583118411767125e-05,
+        "max": 3.843977330857673,
+        "mean": 0.1987935425410052
+      },
+      "G_RL": {
+        "min": -0.8946992361179464,
+        "max": 0.9925223607121446,
+        "mean": 0.004796206424052146
+      },
+      "G_RR": {
+        "min": 4.244835201476835e-05,
+        "max": 3.9845135247399965,
+        "mean": 0.20733266534325787
+      },
+      "G_LR": {
+        "min": -0.8997089446296247,
+        "max": 0.9935254409529233,
+        "mean": 0.0047962064240520364
+      }
+    },
+    "mid_mu_index": 8,
+    "mid_mu_mev": 0.4266666666666667,
+    "zero_bias_index": 15,
+    "zero_bias_mev": -0.008064516129032251,
+    "scan_stats": {
+      "points": 1024,
+      "lead_groups": 32,
+      "lead_fallbacks": 0,
+      "blocks": 128,
+      "unique_blocks": 128,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "devices": 32,
+      "param_points": 32,
+      "chunk_samples": 21183,
+      "delta_mode": "scalar_site",
+      "hermitian_shortcut": false,
+      "precision": "float64",
+      "fp32_fp64_retries": 0,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 6,
+      "backend": "cuda"
+    }
+  },
+  "fp32": {
+    "precision": "float32",
+    "elapsed_s": 53.93624224886298,
+    "evals_per_s": 9720.51403916728,
+    "n_nonfinite": 0,
+    "channel_stats": {
+      "G_LL": {
+        "min": 3.65450596291339e-05,
+        "max": 3.843962073326111,
+        "mean": 0.19879400144015733
+      },
+      "G_RL": {
+        "min": -0.8946816120296717,
+        "max": 0.9924852252006531,
+        "mean": 0.004796144712543447
+      },
+      "G_RR": {
+        "min": 4.2173609017481795e-05,
+        "max": 3.984513282775879,
+        "mean": 0.20733302286583266
+      },
+      "G_LR": {
+        "min": -0.899725217372179,
+        "max": 0.9934849143028259,
+        "mean": 0.004796107707871498
+      }
+    },
+    "mid_mu_index": 8,
+    "mid_mu_mev": 0.4266666666666667,
+    "zero_bias_index": 15,
+    "zero_bias_mev": -0.008064516129032251,
+    "scan_stats": {
+      "points": 1024,
+      "lead_groups": 32,
+      "lead_fallbacks": 0,
+      "blocks": 128,
+      "unique_blocks": 128,
+      "spectral_blocks": 0,
+      "reduction": "chain",
+      "devices": 32,
+      "param_points": 32,
+      "chunk_samples": 42366,
+      "delta_mode": "scalar_site",
+      "hermitian_shortcut": false,
+      "precision": "float32",
+      "fp32_fp64_retries": 0,
+      "method": "surface",
+      "compiled": true,
+      "coefficient_count": 6,
+      "backend": "cuda"
+    }
+  },
+  "validation": {
+    "count": 64,
+    "stock_1core_median_s_per_eval": 0.03265710361301899,
+    "stock_1core_total_extrap_s": 17121.7275390625,
+    "fp64": {
+      "median": 1.5543122344752192e-15,
+      "p95": 1.0206696599013249e-13,
+      "max": 4.4941828036826337e-13,
+      "n_failures_1e8": 0
+    },
+    "fp32": {
+      "median": 7.645246640729242e-07,
+      "p95": 6.788424775745473e-05,
+      "max": 0.00018695079838487727,
+      "n_failures_1e3": 0
+    }
+  },
+  "phase_slice_file": "majorana_phase_slice.json"
+}

@@ -1,0 +1,61 @@
+{
+ "key": "batch-rashba_spin-2048-cupy",
+ "valid": true,
+ "samples_ms": [
+  97.14420582167804,
+  97.12742106057703,
+  97.0676220022142,
+  97.03389694914222,
+  97.09343896247447
+ ],
+ "median_ms": 97.09343896247447,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 111.17998999543488,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "warmup",
+   "ms": 97.26630407385528,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 97.14420582167804,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 97.12742106057703,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 97.0676220022142,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 97.03389694914222,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 97.09343896247447,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

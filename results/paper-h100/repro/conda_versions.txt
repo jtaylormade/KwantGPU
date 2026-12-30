@@ -1,0 +1,10 @@
+  blis                       2.1         pthreads_h64f13e8_0   conda-forge
+  kwant                      1.5.0       np2py312h91ec553_12   conda-forge
+  libblas                    3.11.0      12_h91f140b_blis      conda-forge
+  matplotlib-base            3.11.2      py312hfe9aac7_2       conda-forge
+  mumps-seq                  5.8.2       gfortran_hfb83c00_3   conda-forge
+  numpy                      1.26.4      py312heda63a1_0       conda-forge
+  pytest                     9.2.0       pyhc364b38_1          conda-forge
+  python                     3.12.16     h5f976f7_0_cpython    conda-forge
+  python-mumps               0.0.6       nompi_hfa0b550        conda-forge
+  scipy                      1.17.1      py312h54fa4ab_1       conda-forge

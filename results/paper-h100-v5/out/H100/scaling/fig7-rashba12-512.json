@@ -1,0 +1,41 @@
+{
+ "key": "fig7-rashba12-512",
+ "valid": true,
+ "samples_ms": [
+  10.858527850359678,
+  10.370507836341858,
+  10.40572696365416
+ ],
+ "median_ms": 10.40572696365416,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 24104.14448310621,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 10.858527850359678,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 10.370507836341858,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 10.40572696365416,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

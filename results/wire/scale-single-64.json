@@ -1,0 +1,47 @@
+{
+  "width": 64,
+  "length": 128,
+  "energy": 0.37,
+  "points": 2,
+  "levels": 10,
+  "leaf": 8,
+  "split": true,
+  "modes": 24,
+  "streams": 2,
+  "cpu_workers": 0,
+  "cpu_points": 0,
+  "dense_workers": 6,
+  "fork_setup": true,
+  "reuse_gates": true,
+  "cached_gates": 0,
+  "launch_s": 0.011460801004432142,
+  "leads_s": 0.04086857696529478,
+  "gpu_factors": 2,
+  "analysis_s": [
+    0.04022226401139051,
+    0.01360489393118769
+  ],
+  "gpu_ready_s": 0.3861954950261861,
+  "gpu_read_s": [
+    0.40463507699314505,
+    0.4059537129942328
+  ],
+  "cpu_read_s": [],
+  "dense_complete_s": [
+    0.41067827900405973,
+    0.4132081839488819
+  ],
+  "dense_median_s": 0.005988727032672614,
+  "computed_s": 0.41324658796656877,
+  "total_s": 0.42728714004624635,
+  "max_unitarity_error": 2.003182508601422e-12,
+  "transmissions": [
+    7.75538274311087,
+    8.342997656447924
+  ],
+  "bonds_per_gate": 1,
+  "build_s": 0.001497840043157339,
+  "sweep_s": 0.4257791700074449,
+  "max_error_s": 5.726036029276914e-14,
+  "max_error_t": 3.730349362740526e-14
+}

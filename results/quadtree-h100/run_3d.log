@@ -1,0 +1,34 @@
+=== 3D_12^3 N=1728 B=64 ===
+  CPU per-point mean 119.551 ms ([134.28498001303524, 115.95732590649277, 113.12725895550102, 114.83585799578577])
+  CPU batch device-0 reference ...
+  -- float64 sweep64 --
+     auto=71.942 ms cuDSS=126.032 ms red=chain solver=None unitarity=True ir=0
+  -- float64 batch B=64 --
+     auto=63.880 ms cuDSS=63.297 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float32 sweep64 --
+     auto=112.515 ms cuDSS=108.743 ms red=chain solver=None unitarity=True ir=0
+  -- float32 batch B=64 --
+     auto=47.128 ms cuDSS=46.866 ms red=general solver=cudss_batch unitarity=True ir=0
+=== 3D_16^3 N=4096 B=64 ===
+  CPU per-point mean 612.910 ms ([779.3130009667948, 476.7024200409651, 561.8069380288944, 633.8164319749922])
+  CPU batch device-0 reference ...
+  -- float64 sweep64 --
+     auto=418.108 ms cuDSS=412.991 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float64 batch B=64 --
+     auto=251.252 ms cuDSS=217.476 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float32 sweep64 --
+     auto=347.714 ms cuDSS=344.352 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float32 batch B=64 --
+     auto=183.707 ms cuDSS=150.083 ms red=general solver=cudss_batch unitarity=True ir=0
+=== 3D_20^3 N=8000 B=32 ===
+  CPU per-point mean 2119.964 ms ([2338.9016310684383, 1961.603983072564, 1671.0744810989127, 2508.2777510397136])
+  CPU batch device-0 reference ...
+  -- float64 sweep64 --
+     auto=1093.061 ms cuDSS=1096.973 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float64 batch B=32 --
+     auto=335.197 ms cuDSS=271.622 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float32 sweep64 --
+     auto=940.776 ms cuDSS=941.255 ms red=general solver=cudss_batch unitarity=True ir=0
+  -- float32 batch B=32 --
+     auto=274.030 ms cuDSS=211.442 ms red=general solver=cudss_batch unitarity=True ir=0
+SAVED results/quadtree-h100/cudss_3d_h100.json

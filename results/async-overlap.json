@@ -1,0 +1,51 @@
+{
+  "width": 256,
+  "points": 12,
+  "serial_s": 1.372710590949282,
+  "streams": {
+    "1": {
+      "submit_s": 0.0003860320430248976,
+      "completed_at_submit": 0,
+      "full_s": 1.345774476067163,
+      "max_error": 1.1289453377433557e-11,
+      "overlap": [
+        {
+          "builds": 1,
+          "cpu_work_s": 0.2732571359956637,
+          "completed_during_cpu_work": 1,
+          "collect_s": 1.1741385309724137,
+          "concurrent_s": 1.447477104025893
+        },
+        {
+          "builds": 6,
+          "cpu_work_s": 1.6176402469864115,
+          "completed_during_cpu_work": 9,
+          "collect_s": 0.316764637012966,
+          "concurrent_s": 1.9344509720103815
+        }
+      ]
+    },
+    "2": {
+      "submit_s": 0.00013627205044031143,
+      "completed_at_submit": 0,
+      "full_s": 1.167415049043484,
+      "max_error": 1.5019203089217907e-11,
+      "overlap": [
+        {
+          "builds": 1,
+          "cpu_work_s": 0.2726095520192757,
+          "completed_during_cpu_work": 2,
+          "collect_s": 0.9686320829205215,
+          "concurrent_s": 1.2413012989563867
+        },
+        {
+          "builds": 6,
+          "cpu_work_s": 1.6280656090239063,
+          "completed_during_cpu_work": 12,
+          "collect_s": 1.7815036699175835e-05,
+          "concurrent_s": 1.62813038402237
+        }
+      ]
+    }
+  }
+}

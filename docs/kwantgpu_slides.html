@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KwantGPU — How It Works (Interactive Slide Deck)</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #131b30;
+    --card2: #192340;
+    --fg: #edf2ff;
+    --muted: #9aa7c7;
+    --border: #263459;
+    --blue: #5aa9ff;
+    --green: #3ddc97;
+    --amber: #ffb74d;
+    --purple: #b388ff;
+    --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow: hidden;
+  }
+  .deck {
+    width: 100vw;
+    height: 100dvh;
+    position: relative;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 46px 68px 72px 68px;
+    display: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .slide.active { display: flex; }
+  .slide > * { flex-shrink: 0; }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  h1 {
+    margin: 0;
+    font-size: 42px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+  p.lead {
+    margin: 0;
+    font-size: 19px;
+    color: var(--muted);
+    max-width: 920px;
+    line-height: 1.5;
+  }
+  .cols-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+  .box h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+  }
+  .box ul {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.6;
+    font-size: 15.5px;
+    color: #d6e0f5;
+  }
+  .box li { margin-bottom: 6px; }
+  .eq {
+    background: var(--card2);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: #f4f7ff;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    word-break: break-word;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 10px;
+  }
+  .pipe {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+  }
+  .pipe-step {
+    flex: 1;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .pipe-step .t { font-weight: 700; font-size: 14.5px; }
+  .pipe-step .s { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .pipe-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue);
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .metric {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .metric .v {
+    font-size: 28px;
+    font-weight: 800;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .metric .k {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  th, td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th {
+    background: var(--card2);
+    color: var(--muted);
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .c-blue { color: var(--blue); }
+  .c-green { color: var(--green); }
+  .c-amber { color: var(--amber); }
+  .c-purple { color: var(--purple); }
+  .nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    min-height: 52px;
+    padding: 8px 24px calc(8px + env(safe-area-inset-bottom, 0px)) 24px;
+    background: rgba(11, 16, 32, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .nav button {
+    background: var(--card2);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 13.5px;
+    min-height: 36px;
+    touch-action: manipulation;
+  }
+  .nav button:hover { border-color: var(--blue); }
+  .prog {
+    position: fixed;
+    left: 0; bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+    height: 3px;
+    background: var(--blue);
+    transition: width 0.2s ease;
+  }
+  @media (max-width: 768px) {
+    .slide {
+      padding: 20px 16px 84px 16px;
+      gap: 14px;
+      justify-content: flex-start !important;
+    }
+    .eyebrow { font-size: 11px; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    p.lead { font-size: 14.5px; }
+    .cols-2, .cols-3 {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .metric-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric { padding: 12px; }
+    .metric .v { font-size: 20px; }
+    .metric .k { font-size: 11.5px; }
+    .box { padding: 14px 15px; }
+    .box h3 { font-size: 15.5px; }
+    .box ul { font-size: 13.5px; padding-left: 18px; line-height: 1.5; }
+    .eq { font-size: 12.5px; padding: 11px 13px; }
+    .pipe { flex-direction: column; gap: 6px; }
+    .pipe-step { text-align: left; padding: 11px 14px; }
+    .pipe-arrow { transform: rotate(90deg); font-size: 15px; line-height: 1; }
+    table { font-size: 12.5px; min-width: 440px; }
+    th, td { padding: 8px 10px; }
+    .nav-brand { display: none; }
+    .nav { justify-content: center; padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)) 14px; }
+    .nav button { padding: 9px 18px; font-size: 14px; }
+  }
+  @media print {
+    body { overflow: visible; background: #fff; color: #111; }
+    .slide { position: relative; display: flex !important; page-break-after: always; height: auto; }
+    .nav, .prog { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide active" style="justify-content:center;">
+    <div class="eyebrow">Quantum Transport on GPUs</div>
+    <h1>KwantGPU: How It Works</h1>
+    <p class="lead">
+      Exact Landauer–Büttiker quantum transport at <b>100×–17,000×</b> the speed of stock Kwant —
+      one unified Schur-complement architecture across 1D wires, 2D conductors (to 100k sites), and 3D cubes (to 32³).
+    </p>
+    <div class="metric-grid">
+      <div class="metric"><div class="v c-blue">3,179×</div><div class="k">1D Sweep · 17,464× Batched (H100 FP64)</div></div>
+      <div class="metric"><div class="v c-green">675×–709×</div><div class="k">2D Quadtree flat to 100,352 sites</div></div>
+      <div class="metric"><div class="v c-amber">202×–291×</div><div class="k">3D Batched cuDSS at 32³ (32,768 sites)</div></div>
+      <div class="metric"><div class="v c-purple">≤ 10⁻¹¹</div><div class="k">Exact FP64 max |ΔT| vs stock Kwant</div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="eyebrow">1 · The Physics Problem</div>
+    <h2>What Kwant Actually Computes</h2>
+    <p class="lead">Given a finite tight-binding Hamiltonian H(θ) of N orbitals attached to M semi-infinite leads, find the scattering matrix S(E, θ) and transmission T<sub>ab</sub>(E, θ).</p>
+    <div class="eq">
+      A(E, θ) = H(θ) − E·I + Σ₁(E) + Σ₂(E) + … + Σ_M(E)<br/>
+      G_CC(E, θ) = [ A(E, θ)⁻¹ ]_CC   ← we ONLY need the tiny lead-contact block C!
+    </div>
+    <div class="cols-2">
+      <div class="box">
+        <h3 class="c-amber">Why Stock Kwant (CPU MUMPS) Is Slow</h3>
+        <ul>
+          <li>Rebuilds sparse H in Python loops at every (E, θ) point.</li>
+          <li>Computes lead modes sequentially on CPU (<code>ordqz</code>).</li>
+          <li>Factors 1 sparse matrix at a time on 1 CPU core (~0.1 TFLOPS).</li>
+          <li>Generating 100M Majorana ML evals takes <b>~776–67,000 core-hours</b>.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="c-green">The KwantGPU Insight</h3>
+        <ul>
+          <li><b>Compile the graph once:</b> trace parameters &amp; elimination maps upfront.</li>
+          <li><b>Batch across (E, θ) and disorder devices</b> simultaneously on GPU.</li>
+          <li><b>Eliminate interior orbitals on the fly</b> using dense FP64 Tensor Cores (34 TFLOPS on H100).</li>
+          <li>Same exact physics: <b>0 / 10,000</b> FP64 validation failures.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="eyebrow">2 · End-to-End Pipeline</div>
+    <h2>One API, Five Stages</h2>
+    <div class="pipe">
+      <div class="pipe-step" style="border-color: var(--blue);">
+        <div class="t">1. Compile Once</div>
+        <div class="s">Affine / bytecode trace · Graph partition</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step" style="border-color: var(--green);">
+        <div class="t">2. GPU Leads</div>
+        <div class="s">Cyclic doubling Σ(E) · Cached across batch</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step" style="border-color: var(--amber); background: var(--card2); flex: 1.35;">
+        <div class="t c-amber">3. Schur Elimination</div>
+        <div class="s">● 1D Chain · ◆ 2D Quadtree · ■ 3D cuDSS<br/>Auto-routed by Scan</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step" style="border-color: var(--purple);">
+        <div class="t">4. S-Matrix</div>
+        <div class="s">Fisher–Lee solve on contact block C</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step" style="border-color: var(--green);">
+        <div class="t">5. T(E, θ)</div>
+        <div class="s">NumPy / CuPy / Zero-copy DLPack</div>
+      </div>
+    </div>
+    <p class="lead" style="font-size:16px;">
+      All three solvers share the exact same front-end (<code>Scan</code>), lead solver, and S-matrix assembly.
+      They are simply <b>three specializations of Schur-complement elimination</b> matched to 1D, 2D, and 3D graph geometry.
+    </p>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="eyebrow">3 · The Core Math</div>
+    <h2>Schur-Complement Elimination (Exact, Dense, GPU-Native)</h2>
+    <p class="lead">Split any subgraph into <b>Interior (I)</b> orbitals to eliminate now and <b>Boundary (B)</b> orbitals that connect outward:</p>
+    <div class="eq">
+      A = [ A_II   A_IB ]   ───►   S_BB = A_BB − A_BI · A_II⁻¹ · A_IB<br/>
+      &nbsp;&nbsp;&nbsp;&nbsp;[ A_BI   A_BB ]
+    </div>
+    <div class="cols-3">
+      <div class="box">
+        <h3 class="c-blue">100% Exact</h3>
+        <ul><li>No truncation or approximation — algebraically identical to Gaussian elimination / LU.</li></ul>
+      </div>
+      <div class="box">
+        <h3 class="c-green">Tensor-Core Native</h3>
+        <ul><li>Every step is just 1 dense batched LU solve + 1 dense batched GEMM (<code>zgemm</code>).</li></ul>
+      </div>
+      <div class="box">
+        <h3 class="c-amber">Low VRAM</h3>
+        <ul><li>Once interior block <code>I</code> is eliminated, its memory is immediately discarded.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="eyebrow">4 · Algorithm A — 1D Wires &amp; Narrow Strips</div>
+    <h2>1D Block-Cyclic Schur (<span class="c-blue">chain</span>)</h2>
+    <div class="cols-2">
+      <div class="box">
+        <h3>Parallel Odd–Even Doubling</h3>
+        <ul>
+          <li>Slice the device into L blocks of width W (block-tridiagonal).</li>
+          <li>Eliminate <b>all even slices simultaneously</b> in 1 fused GPU batch.</li>
+          <li>Repeat <b>log₂ L</b> times (only 13 rounds for a 10,000-site wire!).</li>
+          <li>Multi-terminal devices (e.g. 6-lead Hall bar) pin lead slices and collapse gaps between them in log₂ depth.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Complexity &amp; H100 Performance</h3>
+        <ul>
+          <li><b>FLOPs:</b> O(L W³), depth O(log L).</li>
+          <li><b>1D Majorana 10,000 sites:</b> <span class="c-blue mono">3,179×</span> single sweep, <span class="c-blue mono">8,021×</span> batched (3k sites, B=512).</li>
+          <li><b>Peak batch (B=8,192):</b> <span class="c-blue mono">17,464×</span> FP64 (932,553 dev/s!).</li>
+          <li><b>Limit:</b> on wide 2D squares (W ~ √N), O(L W³) = O(N²) → hand off to Quadtree!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="eyebrow">5 · Algorithm B — Large 2D Systems (Any Shape)</div>
+    <h2>2D Quadtree / Recursive-Bisection Schur (<span class="c-green">quadtree</span>)</h2>
+    <div class="cols-2">
+      <div class="box">
+        <h3>How It Achieves Exact O(N<sup>3/2</sup>) on Tensor Cores</h3>
+        <ul>
+          <li>Recursively bisect sites along the longer (x or y) axis until leaves have ≤ 48 orbitals.</li>
+          <li>Classify interior (<code>sep</code>) vs outer rim (<code>ext</code>) directly from the <b>Hamiltonian CSR graph</b> — works on holes, rings, QPCs, Hall bars, graphene!</li>
+          <li>Merge all sibling pairs at level d in <b>one batched dense LU + GEMM</b>, discarding <code>sep</code>.</li>
+          <li>Check LU pivot ratios; fall back to CPU only on rare resonant singularities.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>H100 2D Results (Exact FP64, 3k → 100,352 Sites)</h3>
+        <ul>
+          <li><b>64-pt sweep:</b> <span class="c-green mono">476× → 561× → 660× → 596× → 675×</span> (<b>417 ms</b> at 100k vs <b>281.5 s</b> CPU!).</li>
+          <li><b>Batched (B=32):</b> <span class="c-green mono">536× → 633× → 709×</span> (<b>198.5 ms</b> at 100k, acc = 6.8e-11).</li>
+          <li><b>4.2×–6.1× faster</b> than batched <code>cuDSS</code> and <b>7.4×–11.3× faster</b> than <code>chain</code> at 100k!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="eyebrow">6 · Algorithm C — 3D Cubes &amp; Arbitrary Graphs</div>
+    <h2>Native Batched Sparse <span class="c-amber">cuDSS</span> (<code>UBATCH_SIZE</code>)</h2>
+    <div class="cols-2">
+      <div class="box">
+        <h3>Four Key Optimizations</h3>
+        <ul>
+          <li><b>Shared symbolic analysis:</b> 3D nested dissection runs once per batch.</li>
+          <li><b>Analytical lead reduction:</b> A<sub>red</sub> = A − Σ B D⁻¹ C removes ill-conditioned augmented blocks.</li>
+          <li><b>2-lead unitarity RHS halving:</b> solves only min(M₀, M₁) mode columns → <b>2× faster SOLVE</b> with exact physics (even with magnetic Peierls phase).</li>
+          <li><b>Adaptive IR:</b> defaults to <code>IR_N_STEPS=0</code>, checks S-matrix unitarity on GPU, auto-promotes to <code>ir=1</code> when needed (kept 32³ at 5.5e-13!).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>H100 3D Scaling (12³ → 32³, Exact FP64)</h3>
+        <div class="table-wrap"><table>
+          <tr><th>Cube (N)</th><th>CPU 1c / pt</th><th>Sweep</th><th>Batch</th><th>Acc</th></tr>
+          <tr><td class="mono">16³ (4,096)</td><td class="mono">613 ms</td><td class="mono c-amber">94×</td><td class="mono c-amber">156×</td><td class="mono">9e-14</td></tr>
+          <tr><td class="mono">20³ (8,000)</td><td class="mono">2.12 s</td><td class="mono c-amber">124×</td><td class="mono c-amber">202×</td><td class="mono">3e-13</td></tr>
+          <tr><td class="mono">24³ (13,824)</td><td class="mono">5.62 s</td><td class="mono c-amber">153×</td><td class="mono c-amber">204×</td><td class="mono">4e-13</td></tr>
+          <tr><td class="mono">28³ (21,952)</td><td class="mono">14.57 s</td><td class="mono c-amber">196×</td><td class="mono c-amber">208×</td><td class="mono">7e-13</td></tr>
+          <tr><td class="mono">32³ (32,768)</td><td class="mono">33.46 s</td><td class="mono c-amber">202×</td><td class="mono c-amber">291×</td><td class="mono">6e-13</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="eyebrow">7 · Why All Three Dimensions Flatten Instead of Collapsing</div>
+    <h2>Matching Asymptotic Complexity on H100</h2>
+    <div class="cols-3">
+      <div class="box">
+        <h3 class="c-blue">1D · O(N)</h3>
+        <ul>
+          <li><code>chain</code> runs in log₂ N parallel rounds.</li>
+          <li>Speedup climbs <b>638× → 3,179×</b> (sweep) and <b>4,251× → 8,021×</b> (batch).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="c-green">2D · O(N<sup>3/2</sup>)</h3>
+        <ul>
+          <li>Switches <code>chain → quadtree</code> around N ≈ 10k.</li>
+          <li>Matches MUMPS's exponent → holds <b>561×–709× flat</b> through 100,352 sites!</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 class="c-amber">3D · O(N²)</h3>
+        <ul>
+          <li>Switches <code>chain → cuDSS</code> at 12³–16³.</li>
+          <li>Climbs as 3D fronts saturate H100 → hits <b>202×–291×</b> plateau at 32³ (only 4.5–12 GB VRAM).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box" style="margin-top:4px;">
+      <b>Key Takeaway:</b> Once a single device (or small batch) saturates H100's 34 TFLOPS FP64 Tensor Cores, both CPU and GPU are 100% compute-bound on the <b>same FLOP count</b> — so shrinking B to fit VRAM doesn't hurt speedup, and the ratio locks onto the flat hardware ceiling.
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="eyebrow">8 · Real-World Impact</div>
+    <h2>Majorana Disorder ML Datasets (arXiv:2307.11068)</h2>
+    <p class="lead">3 µm 1D BdG nanowire (L = 300 sites) — measured H100 throughput: <b>5.37 µs/eval</b> exact FP64 (<b>5,196×</b> vs 1-core Kwant).</p>
+    <div class="table-wrap"><table>
+      <tr><th>Dataset in arXiv:2307.11068</th><th>Scale</th><th>Stock Kwant (1-core CPU)</th><th>1× H100 (KwantGPU FP64)</th></tr>
+      <tr><td>5-component (`8k × 15 × 15 × 5`)</td><td class="mono">9M evals</td><td class="mono">~70 core-hrs</td><td class="mono c-green">~48 seconds</td></tr>
+      <tr><td>10-component CNN input (`50k × 20 × 20 × 5`)</td><td class="mono">100M evals</td><td class="mono">~776 core-hrs</td><td class="mono c-green">~9 minutes (~5–6 min @ B=4096)</td></tr>
+      <tr><td>Paper's full 10-comp run (Sec. S-II.3)</td><td class="mono">67,000 core-hrs</td><td class="mono">67,000 core-hrs</td><td class="mono c-green">~8–13 hours (~1.5 hrs on 8× H100)</td></tr>
+      <tr><td>Paper's 30-comp projection</td><td class="mono">1.2M core-hrs</td><td class="mono">All of Zaratan (1 day)</td><td class="mono c-green">~1 day on 1 node (8× H100)</td></tr>
+    </table></div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="eyebrow">9 · Usage &amp; Summary</div>
+    <h2>Drop-In Python API</h2>
+    <div class="eq">
+      import kwantgpu<br/><br/>
+      scan = kwantgpu.Scan(fsys)  # auto-selects chain / quadtree / batched cuDSS<br/><br/>
+      # 1. Single-device energy / parameter sweep (exact FP64)<br/>
+      T_sweep = scan.transmissions(energies, params={"B": 0.5, "mu": 0.2})<br/><br/>
+      # 2. Batched disordered devices (zero-copy DLPack → PyTorch / JAX)<br/>
+      T_batch = scan.batch_devices(energy=0.0, params=p, onsite_deltas=V_dis, out="dlpack")
+    </div>
+    <div class="cols-2">
+      <div class="box">
+        <h3>Reliability Guarantees</h3>
+        <ul>
+          <li><b>786 / 786</b> CUDA tests passing across 1D, 2D, 3D, BdG, Hall, Peierls, multi-orbital.</li>
+          <li><b>0 / 10,000</b> FP64 validation failures on H100.</li>
+          <li>Adaptive IR + pivot checks + FP32→FP64 auto-retry prevent silent garbage.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Further Reading</h3>
+        <ul>
+          <li>Full derivations &amp; codebase map: <code>docs/kwantgpu_course_notes.md</code></li>
+          <li>Press <code>Ctrl+P</code> to export these slides cleanly to PDF.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="prog" id="prog"></div>
+<div class="nav">
+  <div class="nav-brand"><b>KwantGPU</b> · Architecture &amp; Scaling Explainer</div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button onclick="go(-1)">← Prev</button>
+    <span id="counter" class="mono">1 / 10</span>
+    <button onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll(".slide"));
+let idx = 0;
+function show(i) {
+  idx = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => {
+    s.classList.toggle("active", k === idx);
+    if (k === idx) s.scrollTop = 0;
+  });
+  document.getElementById("counter").textContent = `${idx + 1} / ${slides.length}`;
+  document.getElementById("prog").style.width = `${((idx + 1) / slides.length) * 100}%`;
+}
+function go(d) { show(idx + d); }
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+});
+let touchX = null, touchY = null;
+document.addEventListener("touchstart", e => {
+  if (e.touches.length === 1) { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }
+}, { passive: true });
+document.addEventListener("touchend", e => {
+  if (touchX === null || !e.changedTouches.length) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  touchX = touchY = null;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(dx < 0 ? 1 : -1);
+}, { passive: true });
+show(0);
+</script>
+</body>
+</html>

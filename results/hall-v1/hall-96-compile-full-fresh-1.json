@@ -1,0 +1,95 @@
+{
+  "case": "hall",
+  "points": 96,
+  "sites": 1152,
+  "orbitals": 1152,
+  "method": "compile-full",
+  "trial": 1,
+  "setup_s": 0.024650542065501213,
+  "runs": [
+    {
+      "wall_s": 2.330467961030081,
+      "total_s": 2.355118503095582,
+      "method": "chain",
+      "orbitals": 1152,
+      "retained": 60,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 96,
+      "leads_s": 1.7002695128321648,
+      "reduce_s": 0.24079040403012186,
+      "finish_s": 0.05320835439488292,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 48,
+      "min_t": [
+        3.8247785508618386,
+        0.20848957041029417
+      ],
+      "max_t": [
+        4.800110370229576,
+        1.8207426497400485
+      ],
+      "max_abs_t": 1.8705037518884637e-12,
+      "max_abs_s": 1.7824000139351646e-12
+    },
+    {
+      "wall_s": 1.6226408489746973,
+      "total_s": 1.6226408489746973,
+      "method": "chain",
+      "orbitals": 1152,
+      "retained": 60,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 96,
+      "leads_s": 1.5436938316561282,
+      "reduce_s": 0.028597204014658928,
+      "finish_s": 0.04830314393620938,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 48,
+      "min_t": [
+        3.8247785508618386,
+        0.20848957041029417
+      ],
+      "max_t": [
+        4.800110370229576,
+        1.8207426497400485
+      ],
+      "max_abs_t": 1.8705037518884637e-12,
+      "max_abs_s": 1.7824000139351646e-12
+    },
+    {
+      "wall_s": 1.6519020710838959,
+      "total_s": 1.6519020710838959,
+      "method": "chain",
+      "orbitals": 1152,
+      "retained": 60,
+      "points": 96,
+      "fallbacks": 0,
+      "lead_groups": 96,
+      "mode_misses": 96,
+      "leads_s": 1.5774854035116732,
+      "reduce_s": 0.02254235604777932,
+      "finish_s": 0.0495407828129828,
+      "backend": "cuda",
+      "compiled": true,
+      "coefficient_count": 48,
+      "min_t": [
+        3.8247785508618386,
+        0.20848957041029417
+      ],
+      "max_t": [
+        4.800110370229576,
+        1.8207426497400485
+      ],
+      "max_abs_t": 1.8705037518884637e-12,
+      "max_abs_s": 1.7824000139351646e-12
+    }
+  ],
+  "affine": false,
+  "direct": false,
+  "fresh_leads": true
+}

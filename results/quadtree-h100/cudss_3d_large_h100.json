@@ -1,0 +1,1395 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-20T00:47:41Z",
+    "hostname": "gpu-a6-2.zaratan.umd.edu",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_total_mb": 81092.0625,
+    "cupy": "13.6.0",
+    "numpy": "1.26.4",
+    "kwant": "1.5.0",
+    "python": "3.12.16",
+    "repo_commit": "de33525",
+    "scan_py_fix": "_quadtree_2d_ok() checks pos0.size == 2",
+    "auto_quadtree_route_disabled": false,
+    "description": "Focused 3D large-cube (24^3, 28^3, 32^3, optional 36^3) H100 benchmark of automatic Scan routing to batched cuDSS in FP64 and FP32, with CPU 1-core kwant.smatrix references, peak GPU VRAM, 2-lead unitarity/IR stats, and probe accuracy. No .npz files.",
+    "model": {
+      "onsite": 6.0,
+      "hopping": -1.0,
+      "leads": 2,
+      "disorder": "uniform(-0.15, 0.15), numpy default_rng(42)",
+      "batch_energy": 1.5158730158730158,
+      "probe_energies": [
+        0.5,
+        0.5317460317460317,
+        0.5634920634920635,
+        0.5952380952380952,
+        0.626984126984127,
+        0.6587301587301587,
+        0.6904761904761905,
+        0.7222222222222222,
+        0.753968253968254,
+        0.7857142857142857,
+        0.8174603174603174,
+        0.8492063492063492,
+        0.8809523809523809,
+        0.9126984126984127,
+        0.9444444444444444,
+        0.9761904761904762,
+        1.007936507936508,
+        1.0396825396825395,
+        1.0714285714285714,
+        1.1031746031746033,
+        1.1349206349206349,
+        1.1666666666666665,
+        1.1984126984126984,
+        1.2301587301587302,
+        1.2619047619047619,
+        1.2936507936507935,
+        1.3253968253968254,
+        1.3571428571428572,
+        1.3888888888888888,
+        1.4206349206349205,
+        1.4523809523809523,
+        1.4841269841269842,
+        1.5158730158730158,
+        1.5476190476190474,
+        1.5793650793650793,
+        1.6111111111111112,
+        1.6428571428571428,
+        1.6746031746031744,
+        1.7063492063492063,
+        1.7380952380952381,
+        1.7698412698412698,
+        1.8015873015873014,
+        1.8333333333333333,
+        1.8650793650793651,
+        1.8968253968253967,
+        1.9285714285714284,
+        1.9603174603174602,
+        1.992063492063492,
+        2.0238095238095237,
+        2.0555555555555554,
+        2.087301587301587,
+        2.119047619047619,
+        2.1507936507936507,
+        2.1825396825396823,
+        2.2142857142857144,
+        2.246031746031746,
+        2.2777777777777777,
+        2.3095238095238093,
+        2.341269841269841,
+        2.373015873015873,
+        2.4047619047619047,
+        2.4365079365079363,
+        2.4682539682539684,
+        2.5
+      ]
+    },
+    "batch_route_note": "Scan._route_to_cudss requires n_points >= 8. Device batches with B < 8 (e.g. 36^3 B=4/B=2, or OOM fallbacks) bypass the auto route, so direct cudss_batch.batch_devices_cudss is used and reported.",
+    "sizes": [
+      {
+        "label": "3D_24^3",
+        "edge": 24,
+        "n_pts": 32,
+        "batch_B": 16,
+        "cpu_probe": 2,
+        "repeats": 3
+      },
+      {
+        "label": "3D_28^3",
+        "edge": 28,
+        "n_pts": 16,
+        "batch_B": 8,
+        "cpu_probe": 2,
+        "repeats": 3
+      },
+      {
+        "label": "3D_32^3",
+        "edge": 32,
+        "n_pts": 16,
+        "batch_B": 8,
+        "cpu_probe": 1,
+        "repeats": 3
+      },
+      {
+        "label": "3D_36^3",
+        "edge": 36,
+        "n_pts": 8,
+        "batch_B": 4,
+        "cpu_probe": 1,
+        "repeats": 2,
+        "optional": true
+      }
+    ],
+    "repeats": "1 untimed warmup + timed repeats (3; 2 for 36^3)"
+  },
+  "records": [
+    {
+      "label": "3D_24^3",
+      "sites": 13824,
+      "width": 24,
+      "length": 24,
+      "workload": "sweep",
+      "precision": "float64",
+      "n_points": 32,
+      "n_points_initial": 32,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_probe_times_ms": [
+        4767.846470931545,
+        6471.212918055244
+      ],
+      "cpu_per_pt_ms": 5619.529694493394,
+      "cpu_sweep_ms": 179824.95022378862,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 1175.2001459244639,
+      "gpu_per_point_ms": 36.725004560139496,
+      "gpu_speedup_vs_cpu": 153.0164464728946,
+      "peak_vram_mb": 6106.0625,
+      "gpu": {
+        "median_ms": 1175.2001459244639,
+        "samples_ms": [
+          1171.1577550740913,
+          1177.9442579718307,
+          1175.2001459244639
+        ],
+        "per_point_ms": 36.725004560139496,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 32,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80564.0,
+          "min_free_mb": 74986.0,
+          "free_after_mb": 74986.0,
+          "peak_used_mb": 6106.0625,
+          "peak_delta_mb": 5578.0,
+          "pool_total_after_mb": 2331.22705078125
+        }
+      },
+      "auto_scan": {
+        "median_ms": 1175.2001459244639,
+        "samples_ms": [
+          1171.1577550740913,
+          1177.9442579718307,
+          1175.2001459244639
+        ],
+        "per_point_ms": 36.725004560139496,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 32,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80564.0,
+          "min_free_mb": 74986.0,
+          "free_after_mb": 74986.0,
+          "peak_used_mb": 6106.0625,
+          "peak_delta_mb": 5578.0,
+          "pool_total_after_mb": 2331.22705078125
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 153.0164464728946,
+        "gpu_vs_cpu": 153.0164464728946,
+        "auto_vs_cpu": 153.0164464728946
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 4.050093593832571e-13,
+        "max_abs_auto_vs_cpu_probe": 4.050093593832571e-13,
+        "max_abs_fp32_vs_fp64": 0.00109863281582534
+      }
+    },
+    {
+      "label": "3D_24^3",
+      "sites": 13824,
+      "width": 24,
+      "length": 24,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 16,
+      "batch_size_initial": 16,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_per_pt_ms": 5619.529694493394,
+      "cpu_batch_ms": 89912.47511189431,
+      "cpu_batch_dev0_ms": 5635.174293071032,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 439.93035797029734,
+      "gpu_per_device_ms": 27.495647373143584,
+      "gpu_speedup_vs_cpu": 204.37888289119823,
+      "peak_vram_mb": 2932.0625,
+      "gpu": {
+        "median_ms": 439.93035797029734,
+        "samples_ms": [
+          436.45557400304824,
+          439.93035797029734,
+          467.546898056753
+        ],
+        "per_device_ms": 27.495647373143584,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 16,
+          "param_points": 1,
+          "points": 16,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80556.0,
+          "min_free_mb": 78160.0,
+          "free_after_mb": 78160.0,
+          "peak_used_mb": 2932.0625,
+          "peak_delta_mb": 2396.0,
+          "pool_total_after_mb": 733.232421875
+        }
+      },
+      "auto_scan": {
+        "median_ms": 439.93035797029734,
+        "samples_ms": [
+          436.45557400304824,
+          439.93035797029734,
+          467.546898056753
+        ],
+        "per_device_ms": 27.495647373143584,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 16,
+          "param_points": 1,
+          "points": 16,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80556.0,
+          "min_free_mb": 78160.0,
+          "free_after_mb": 78160.0,
+          "peak_used_mb": 2932.0625,
+          "peak_delta_mb": 2396.0,
+          "pool_total_after_mb": 733.232421875
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 204.37888289119823,
+        "gpu_per_device_vs_cpu": 204.37888289119823,
+        "gpu_vs_cpu": 204.37888289119823,
+        "auto_vs_cpu": 204.37888289119823
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 7.815970093361102e-13,
+        "max_abs_auto_vs_cpu_device0": 7.815970093361102e-13,
+        "max_abs_fp32_vs_fp64": 6.921749029231705e-05
+      }
+    },
+    {
+      "label": "3D_24^3",
+      "sites": 13824,
+      "width": 24,
+      "length": 24,
+      "workload": "sweep",
+      "precision": "float32",
+      "n_points": 32,
+      "n_points_initial": 32,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_probe_times_ms": [
+        4767.846470931545,
+        6471.212918055244
+      ],
+      "cpu_per_pt_ms": 5619.529694493394,
+      "cpu_sweep_ms": 179824.95022378862,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 996.8861839734018,
+      "gpu_per_point_ms": 31.152693249168806,
+      "gpu_speedup_vs_cpu": 180.38664103763583,
+      "peak_vram_mb": 3784.0625,
+      "gpu": {
+        "median_ms": 996.8861839734018,
+        "samples_ms": [
+          998.9066330017522,
+          996.8861839734018,
+          996.7348909704015
+        ],
+        "per_point_ms": 31.152693249168806,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 32,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80560.0,
+          "min_free_mb": 77308.0,
+          "free_after_mb": 77308.0,
+          "peak_used_mb": 3784.0625,
+          "peak_delta_mb": 3252.0,
+          "pool_total_after_mb": 1188.08349609375
+        }
+      },
+      "auto_scan": {
+        "median_ms": 996.8861839734018,
+        "samples_ms": [
+          998.9066330017522,
+          996.8861839734018,
+          996.7348909704015
+        ],
+        "per_point_ms": 31.152693249168806,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 32,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80560.0,
+          "min_free_mb": 77308.0,
+          "free_after_mb": 77308.0,
+          "peak_used_mb": 3784.0625,
+          "peak_delta_mb": 3252.0,
+          "pool_total_after_mb": 1188.08349609375
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 180.38664103763583,
+        "gpu_vs_cpu": 180.38664103763583,
+        "auto_vs_cpu": 180.38664103763583
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 1.9073486328125e-06,
+        "max_abs_auto_vs_cpu_probe": 1.9073486328125e-06,
+        "max_abs_fp32_vs_fp64": 0.00109863281582534
+      }
+    },
+    {
+      "label": "3D_24^3",
+      "sites": 13824,
+      "width": 24,
+      "length": 24,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 16,
+      "batch_size_initial": 16,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_per_pt_ms": 5619.529694493394,
+      "cpu_batch_ms": 89912.47511189431,
+      "cpu_batch_dev0_ms": 5635.174293071032,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 349.03841302730143,
+      "gpu_per_device_ms": 21.81490081420634,
+      "gpu_speedup_vs_cpu": 257.6005154620659,
+      "peak_vram_mb": 1988.0625,
+      "gpu": {
+        "median_ms": 349.03841302730143,
+        "samples_ms": [
+          349.03841302730143,
+          347.6304089417681,
+          373.5759080154821
+        ],
+        "per_device_ms": 21.81490081420634,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 16,
+          "param_points": 1,
+          "points": 16,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80554.0,
+          "min_free_mb": 79104.0,
+          "free_after_mb": 79104.0,
+          "peak_used_mb": 1988.0625,
+          "peak_delta_mb": 1450.0,
+          "pool_total_after_mb": 379.748046875
+        }
+      },
+      "auto_scan": {
+        "median_ms": 349.03841302730143,
+        "samples_ms": [
+          349.03841302730143,
+          347.6304089417681,
+          373.5759080154821
+        ],
+        "per_device_ms": 21.81490081420634,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 16,
+          "param_points": 1,
+          "points": 16,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80554.0,
+          "min_free_mb": 79104.0,
+          "free_after_mb": 79104.0,
+          "peak_used_mb": 1988.0625,
+          "peak_delta_mb": 1450.0,
+          "pool_total_after_mb": 379.748046875
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 257.6005154620659,
+        "gpu_per_device_vs_cpu": 257.6005154620659,
+        "gpu_vs_cpu": 257.6005154620659,
+        "auto_vs_cpu": 257.6005154620659
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 4.240032794200488e-06,
+        "max_abs_auto_vs_cpu_device0": 4.240032794200488e-06,
+        "max_abs_fp32_vs_fp64": 6.921749029231705e-05
+      }
+    },
+    {
+      "label": "3D_28^3",
+      "sites": 21952,
+      "width": 28,
+      "length": 28,
+      "workload": "sweep",
+      "precision": "float64",
+      "n_points": 16,
+      "n_points_initial": 16,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_probe_times_ms": [
+        14559.98255405575,
+        14574.754031025805
+      ],
+      "cpu_per_pt_ms": 14567.368292540777,
+      "cpu_sweep_ms": 233077.89268065244,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 1190.8364890841767,
+      "gpu_per_point_ms": 74.42728056776104,
+      "gpu_speedup_vs_cpu": 195.72619315679773,
+      "peak_vram_mb": 5924.0625,
+      "gpu": {
+        "median_ms": 1190.8364890841767,
+        "samples_ms": [
+          1190.8364890841767,
+          1185.5267079081386,
+          1204.4663480482996
+        ],
+        "per_point_ms": 74.42728056776104,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 75168.0,
+          "free_after_mb": 75168.0,
+          "peak_used_mb": 5924.0625,
+          "peak_delta_mb": 5390.0,
+          "pool_total_after_mb": 2441.43212890625
+        }
+      },
+      "auto_scan": {
+        "median_ms": 1190.8364890841767,
+        "samples_ms": [
+          1190.8364890841767,
+          1185.5267079081386,
+          1204.4663480482996
+        ],
+        "per_point_ms": 74.42728056776104,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 75168.0,
+          "free_after_mb": 75168.0,
+          "peak_used_mb": 5924.0625,
+          "peak_delta_mb": 5390.0,
+          "pool_total_after_mb": 2441.43212890625
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 195.72619315679773,
+        "gpu_vs_cpu": 195.72619315679773,
+        "auto_vs_cpu": 195.72619315679773
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 6.927791673660977e-13,
+        "max_abs_auto_vs_cpu_probe": 6.927791673660977e-13,
+        "max_abs_fp32_vs_fp64": 0.0010223388661358968
+      }
+    },
+    {
+      "label": "3D_28^3",
+      "sites": 21952,
+      "width": 28,
+      "length": 28,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 8,
+      "batch_size_initial": 8,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_per_pt_ms": 14567.368292540777,
+      "cpu_batch_ms": 116538.94634032622,
+      "cpu_batch_dev0_ms": 14168.534890981391,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 561.4986961008981,
+      "gpu_per_device_ms": 70.18733701261226,
+      "gpu_speedup_vs_cpu": 207.54980759453952,
+      "peak_vram_mb": 2832.0625,
+      "gpu": {
+        "median_ms": 561.4986961008981,
+        "samples_ms": [
+          537.3566299676895,
+          562.2643970418721,
+          561.4986961008981
+        ],
+        "per_device_ms": 70.18733701261226,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80552.0,
+          "min_free_mb": 78260.0,
+          "free_after_mb": 78260.0,
+          "peak_used_mb": 2832.0625,
+          "peak_delta_mb": 2292.0,
+          "pool_total_after_mb": 773.2392578125
+        }
+      },
+      "auto_scan": {
+        "median_ms": 561.4986961008981,
+        "samples_ms": [
+          537.3566299676895,
+          562.2643970418721,
+          561.4986961008981
+        ],
+        "per_device_ms": 70.18733701261226,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80552.0,
+          "min_free_mb": 78260.0,
+          "free_after_mb": 78260.0,
+          "peak_used_mb": 2832.0625,
+          "peak_delta_mb": 2292.0,
+          "pool_total_after_mb": 773.2392578125
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 207.54980759453952,
+        "gpu_per_device_vs_cpu": 207.54980759453952,
+        "gpu_vs_cpu": 207.54980759453952,
+        "auto_vs_cpu": 207.54980759453952
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 1.2931877790833823e-12,
+        "max_abs_auto_vs_cpu_device0": 1.2931877790833823e-12,
+        "max_abs_fp32_vs_fp64": 0.0001940354573264358
+      }
+    },
+    {
+      "label": "3D_28^3",
+      "sites": 21952,
+      "width": 28,
+      "length": 28,
+      "workload": "sweep",
+      "precision": "float32",
+      "n_points": 16,
+      "n_points_initial": 16,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_probe_times_ms": [
+        14559.98255405575,
+        14574.754031025805
+      ],
+      "cpu_per_pt_ms": 14567.368292540777,
+      "cpu_sweep_ms": 233077.89268065244,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 983.3469229051843,
+      "gpu_per_point_ms": 61.45918268157402,
+      "gpu_speedup_vs_cpu": 237.02508977406555,
+      "peak_vram_mb": 3584.0625,
+      "gpu": {
+        "median_ms": 983.3469229051843,
+        "samples_ms": [
+          983.3469229051843,
+          982.1880480740219,
+          983.3825459936634
+        ],
+        "per_point_ms": 61.45918268157402,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 77508.0,
+          "free_after_mb": 77508.0,
+          "peak_used_mb": 3584.0625,
+          "peak_delta_mb": 3050.0,
+          "pool_total_after_mb": 1242.974609375
+        }
+      },
+      "auto_scan": {
+        "median_ms": 983.3469229051843,
+        "samples_ms": [
+          983.3469229051843,
+          982.1880480740219,
+          983.3825459936634
+        ],
+        "per_point_ms": 61.45918268157402,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 77508.0,
+          "free_after_mb": 77508.0,
+          "peak_used_mb": 3584.0625,
+          "peak_delta_mb": 3050.0,
+          "pool_total_after_mb": 1242.974609375
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 237.02508977406555,
+        "gpu_vs_cpu": 237.02508977406555,
+        "auto_vs_cpu": 237.02508977406555
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 3.814697450366111e-06,
+        "max_abs_auto_vs_cpu_probe": 3.814697450366111e-06,
+        "max_abs_fp32_vs_fp64": 0.0010223388661358968
+      }
+    },
+    {
+      "label": "3D_28^3",
+      "sites": 21952,
+      "width": 28,
+      "length": 28,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 8,
+      "batch_size_initial": 8,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 2,
+      "cpu_per_pt_ms": 14567.368292540777,
+      "cpu_batch_ms": 116538.94634032622,
+      "cpu_batch_dev0_ms": 14168.534890981391,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 457.4980919715017,
+      "gpu_per_device_ms": 57.18726149643771,
+      "gpu_speedup_vs_cpu": 254.73099972531824,
+      "peak_vram_mb": 1894.0625,
+      "gpu": {
+        "median_ms": 457.4980919715017,
+        "samples_ms": [
+          446.6560159344226,
+          470.28800495900214,
+          457.4980919715017
+        ],
+        "per_device_ms": 57.18726149643771,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80552.0,
+          "min_free_mb": 79198.0,
+          "free_after_mb": 79198.0,
+          "peak_used_mb": 1894.0625,
+          "peak_delta_mb": 1354.0,
+          "pool_total_after_mb": 401.6103515625
+        }
+      },
+      "auto_scan": {
+        "median_ms": 457.4980919715017,
+        "samples_ms": [
+          446.6560159344226,
+          470.28800495900214,
+          457.4980919715017
+        ],
+        "per_device_ms": 57.18726149643771,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80552.0,
+          "min_free_mb": 79198.0,
+          "free_after_mb": 79198.0,
+          "peak_used_mb": 1894.0625,
+          "peak_delta_mb": 1354.0,
+          "pool_total_after_mb": 401.6103515625
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 254.73099972531824,
+        "gpu_per_device_vs_cpu": 254.73099972531824,
+        "gpu_vs_cpu": 254.73099972531824,
+        "auto_vs_cpu": 254.73099972531824
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 0.0001257294665322206,
+        "max_abs_auto_vs_cpu_device0": 0.0001257294665322206,
+        "max_abs_fp32_vs_fp64": 0.0001940354573264358
+      }
+    },
+    {
+      "label": "3D_32^3",
+      "sites": 32768,
+      "width": 32,
+      "length": 32,
+      "workload": "sweep",
+      "precision": "float64",
+      "n_points": 16,
+      "n_points_initial": 16,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 1,
+      "cpu_probe_times_ms": [
+        33456.490461016074
+      ],
+      "cpu_per_pt_ms": 33456.490461016074,
+      "cpu_sweep_ms": 535303.8473762572,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 2650.4315179772675,
+      "gpu_per_point_ms": 165.65196987357922,
+      "gpu_speedup_vs_cpu": 201.96856389060207,
+      "peak_vram_mb": 12142.0625,
+      "gpu": {
+        "median_ms": 2650.4315179772675,
+        "samples_ms": [
+          2643.4873669641092,
+          2650.4315179772675,
+          2668.9308629138395
+        ],
+        "per_point_ms": 165.65196987357922,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 1,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 68950.0,
+          "free_after_mb": 70928.0,
+          "peak_used_mb": 12142.0625,
+          "peak_delta_mb": 11608.0,
+          "pool_total_after_mb": 4666.98583984375
+        }
+      },
+      "auto_scan": {
+        "median_ms": 2650.4315179772675,
+        "samples_ms": [
+          2643.4873669641092,
+          2650.4315179772675,
+          2668.9308629138395
+        ],
+        "per_point_ms": 165.65196987357922,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float64",
+          "unitarity_shortcut": true,
+          "ir_steps": 1,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 68950.0,
+          "free_after_mb": 70928.0,
+          "peak_used_mb": 12142.0625,
+          "peak_delta_mb": 11608.0,
+          "pool_total_after_mb": 4666.98583984375
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 201.96856389060207,
+        "gpu_vs_cpu": 201.96856389060207,
+        "auto_vs_cpu": 201.96856389060207
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 5.471179065352771e-13,
+        "max_abs_auto_vs_cpu_probe": 5.471179065352771e-13,
+        "max_abs_fp32_vs_fp64": 8902.2626953125
+      }
+    },
+    {
+      "label": "3D_32^3",
+      "sites": 32768,
+      "width": 32,
+      "length": 32,
+      "workload": "batch_devices",
+      "precision": "float64",
+      "n_points": 1,
+      "batch_size": 8,
+      "batch_size_initial": 8,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 1,
+      "cpu_per_pt_ms": 33456.490461016074,
+      "cpu_batch_ms": 267651.9236881286,
+      "cpu_batch_dev0_ms": 30827.00454199221,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 920.2214820543304,
+      "gpu_per_device_ms": 115.0276852567913,
+      "gpu_speedup_vs_cpu": 290.85598294294795,
+      "peak_vram_mb": 4508.0625,
+      "gpu": {
+        "median_ms": 920.2214820543304,
+        "samples_ms": [
+          929.1626189369708,
+          879.1474660392851,
+          920.2214820543304
+        ],
+        "per_device_ms": 115.0276852567913,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80548.0,
+          "min_free_mb": 76584.0,
+          "free_after_mb": 76584.0,
+          "peak_used_mb": 4508.0625,
+          "peak_delta_mb": 3964.0,
+          "pool_total_after_mb": 1429.533203125
+        }
+      },
+      "auto_scan": {
+        "median_ms": 920.2214820543304,
+        "samples_ms": [
+          929.1626189369708,
+          879.1474660392851,
+          920.2214820543304
+        ],
+        "per_device_ms": 115.0276852567913,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float64",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80548.0,
+          "min_free_mb": 76584.0,
+          "free_after_mb": 76584.0,
+          "peak_used_mb": 4508.0625,
+          "peak_delta_mb": 3964.0,
+          "pool_total_after_mb": 1429.533203125
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 290.85598294294795,
+        "gpu_per_device_vs_cpu": 290.85598294294795,
+        "gpu_vs_cpu": 290.85598294294795,
+        "auto_vs_cpu": 290.85598294294795
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 3.723243935382925e-12,
+        "max_abs_auto_vs_cpu_device0": 3.723243935382925e-12,
+        "max_abs_fp32_vs_fp64": 185.44912370183042
+      }
+    },
+    {
+      "label": "3D_32^3",
+      "sites": 32768,
+      "width": 32,
+      "length": 32,
+      "workload": "sweep",
+      "precision": "float32",
+      "n_points": 16,
+      "n_points_initial": 16,
+      "batch_size": null,
+      "repeats": 3,
+      "cpu_probe": 1,
+      "cpu_probe_times_ms": [
+        33456.490461016074
+      ],
+      "cpu_per_pt_ms": 33456.490461016074,
+      "cpu_sweep_ms": 535303.8473762572,
+      "gpu_source": "auto_scan",
+      "gpu_total_ms": 1822.72155105602,
+      "gpu_per_point_ms": 113.92009694100125,
+      "gpu_speedup_vs_cpu": 293.68383067952493,
+      "peak_vram_mb": 5840.0625,
+      "gpu": {
+        "median_ms": 1822.72155105602,
+        "samples_ms": [
+          1815.9777579130605,
+          1822.72155105602,
+          1824.2534120799974
+        ],
+        "per_point_ms": 113.92009694100125,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 75252.0,
+          "free_after_mb": 75252.0,
+          "peak_used_mb": 5840.0625,
+          "peak_delta_mb": 5306.0,
+          "pool_total_after_mb": 2371.62646484375
+        }
+      },
+      "auto_scan": {
+        "median_ms": 1822.72155105602,
+        "samples_ms": [
+          1815.9777579130605,
+          1822.72155105602,
+          1824.2534120799974
+        ],
+        "per_point_ms": 113.92009694100125,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "points": 16,
+          "mode_misses": 0,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "backend": "cuda",
+          "precision": "float32",
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80558.0,
+          "min_free_mb": 75252.0,
+          "free_after_mb": 75252.0,
+          "peak_used_mb": 5840.0625,
+          "peak_delta_mb": 5306.0,
+          "pool_total_after_mb": 2371.62646484375
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_sweep_vs_cpu": 293.68383067952493,
+        "gpu_vs_cpu": 293.68383067952493,
+        "auto_vs_cpu": 293.68383067952493
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_probe": 9.148302078247497,
+        "max_abs_auto_vs_cpu_probe": 9.148302078247497,
+        "max_abs_fp32_vs_fp64": 8902.2626953125
+      }
+    },
+    {
+      "label": "3D_32^3",
+      "sites": 32768,
+      "width": 32,
+      "length": 32,
+      "workload": "batch_devices",
+      "precision": "float32",
+      "n_points": 1,
+      "batch_size": 8,
+      "batch_size_initial": 8,
+      "energy": 1.5158730158730158,
+      "repeats": 3,
+      "cpu_probe": 1,
+      "cpu_per_pt_ms": 33456.490461016074,
+      "cpu_batch_ms": 267651.9236881286,
+      "cpu_batch_dev0_ms": 30827.00454199221,
+      "gpu_source": "auto_scan",
+      "auto_route_eligible": true,
+      "gpu_total_ms": 773.6087819794193,
+      "gpu_per_device_ms": 96.70109774742741,
+      "gpu_speedup_vs_cpu": 345.97839363107056,
+      "peak_vram_mb": 2802.0625,
+      "gpu": {
+        "median_ms": 773.6087819794193,
+        "samples_ms": [
+          773.6087819794193,
+          781.6406290512532,
+          737.3737379675731
+        ],
+        "per_device_ms": 96.70109774742741,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80548.0,
+          "min_free_mb": 78290.0,
+          "free_after_mb": 78290.0,
+          "peak_used_mb": 2802.0625,
+          "peak_delta_mb": 2258.0,
+          "pool_total_after_mb": 739.955078125
+        }
+      },
+      "auto_scan": {
+        "median_ms": 773.6087819794193,
+        "samples_ms": [
+          773.6087819794193,
+          781.6406290512532,
+          737.3737379675731
+        ],
+        "per_device_ms": 96.70109774742741,
+        "stats": {
+          "method": "general",
+          "reduction": "general",
+          "backend": "cuda",
+          "precision": "float32",
+          "delta_mode": "scalar_site",
+          "devices": 8,
+          "param_points": 1,
+          "points": 8,
+          "lead_groups": 1,
+          "batched": true,
+          "batched_solver": "cudss",
+          "solver": "cudss_batch",
+          "fallbacks": 0,
+          "unitarity_shortcut": true,
+          "ir_steps": 0,
+          "compiled": false,
+          "compile_reason": "No compact reduction found. Pass the original system to smatrix_batch"
+        },
+        "vram": {
+          "total_mb": 81092.0625,
+          "free_before_mb": 80548.0,
+          "min_free_mb": 78290.0,
+          "free_after_mb": 78290.0,
+          "peak_used_mb": 2802.0625,
+          "peak_delta_mb": 2258.0,
+          "pool_total_after_mb": 739.955078125
+        }
+      },
+      "cudss_direct": null,
+      "speedups": {
+        "gpu_batch_vs_cpu": 345.97839363107056,
+        "gpu_per_device_vs_cpu": 345.97839363107056,
+        "gpu_vs_cpu": 345.97839363107056,
+        "auto_vs_cpu": 345.97839363107056
+      },
+      "accuracy": {
+        "max_abs_gpu_vs_cpu_device0": 2.8669320718563824,
+        "max_abs_auto_vs_cpu_device0": 2.8669320718563824,
+        "max_abs_fp32_vs_fp64": 185.44912370183042
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "label": "3D_36^3",
+      "reason": "skipped 3D_36^3: remaining 121s < 300s"
+    }
+  ],
+  "completed": true,
+  "finished_utc": "2026-12-20T01:10:11Z",
+  "remaining_s": 121.10730648040771
+}

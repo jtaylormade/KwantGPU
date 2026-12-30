@@ -1,0 +1,41 @@
+{
+ "key": "fig7-hall24-32",
+ "valid": true,
+ "samples_ms": [
+  7.803281070664525,
+  7.78446183539927,
+  7.681692019104958
+ ],
+ "median_ms": 7.78446183539927,
+ "meta": {
+  "chip": "H100",
+  "job": "24983523",
+  "commit": "1240c89c0f21f1aa4458b854c33ea9354af45246"
+ },
+ "calls": [
+  {
+   "phase": "warmup",
+   "ms": 15.570922056213021,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 7.803281070664525,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 7.78446183539927,
+   "flags": [],
+   "repeats": {}
+  },
+  {
+   "phase": "timed",
+   "ms": 7.681692019104958,
+   "flags": [],
+   "repeats": {}
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+  "commit": "3c15b75615a50d4fbc64d8cde72b0a2e53a22ace",
+  "gpu": "Tesla T4",
+  "zgemm_ozaki": [
+    {
+      "m": 33,
+      "max_abs": 1.1374233532693354e-14,
+      "rel": 3.382826127843223e-16,
+      "tol": 1e-13,
+      "pass": true
+    },
+    {
+      "m": 35,
+      "max_abs": 1.778575899402738e-14,
+      "rel": 4.890829185419957e-16,
+      "tol": 1e-13,
+      "pass": true
+    },
+    {
+      "m": 48,
+      "max_abs": 1.9539925233402755e-14,
+      "rel": 5.013404359990453e-16,
+      "tol": 1e-13,
+      "pass": true
+    },
+    {
+      "m": 64,
+      "max_abs": 2.3699556209291356e-14,
+      "rel": 5.130895193720599e-16,
+      "tol": 1e-13,
+      "pass": true
+    },
+    {
+      "m": 96,
+      "max_abs": 4.094300213216723e-14,
+      "rel": 6.230110136421194e-16,
+      "tol": 1e-13,
+      "pass": true
+    }
+  ],
+  "batched_solve_mixed": [
+    {
+      "m": 33,
+      "slices": 4,
+      "max_abs": 1.620773523471422e-14,
+      "rel": 3.891432897164186e-15,
+      "tol": 1e-13,
+      "pass": true
+    },
+    {
+      "m": 64,
+      "slices": 4,
+      "max_abs": 7.216449660063518e-14,
+      "rel": 1.6381522122387392e-14,
+      "tol": 1e-13,
+      "pass": true
+    }
+  ],
+  "mixed_stats": {
+    "solves": 2,
+    "slices": 8,
+    "fallback_slices": 0,
+    "retry_slices": 0,
+    "cooldown_solves": 0
+  },
+  "pass": true
+}

@@ -1,0 +1,692 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\definecolor{accent}{RGB}{24,78,155}
+\definecolor{subtle}{RGB}{244,247,252}
+\definecolor{muted}{RGB}{90,100,120}
+
+\newcommand{\callout}[2]{%
+  \vspace{4pt}%
+  \noindent\colorbox{subtle}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{accent}#1}\\[2pt]#2\vspace{3pt}%
+    }%
+  }%
+  \vspace{6pt}%
+}
+
+\newcommand{\algobox}[2]{%
+  \vspace{5pt}%
+  \noindent\fcolorbox{accent!35}{subtle!60}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \vspace{3pt}\textbf{\color{accent}\texttt{#1}}\\[2pt]%
+      \small #2\vspace{3pt}%
+    }%
+  }%
+  \vspace{6pt}%
+}
+
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+\title{\vspace{-1.1cm}\textbf{\color{accent}Kwant \& KwantGPU: Step-by-Step Derivations}}
+\author{From Tight-Binding Schr\"odinger Equations to Batched GPU Schur Elimination}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.4cm}
+
+\noindent{\color{muted}\textit{A complete, self-contained derivation note with no skipped algebra: lead modes (QZ vs.\ cyclic doubling), the open-system scattering equation, block Gaussian elimination (Schur complement), all three GPU contraction algorithms (\texttt{chain}, \texttt{quadtree}, batched \texttt{cuDSS}), their exact FLOP series, and the 2-lead unitarity shortcut.}}
+
+\tableofcontents
+\vspace{6pt}
+
+% ============================================================================
+\section{From the Infinite Schr\"odinger Equation to $A(E)\psi = s_{\text{in}}$}
+% ============================================================================
+
+Consider a finite scattering region $S$ ($N$ orbitals, Hamiltonian $H = H^\dagger$) attached to $M$ semi-infinite periodic leads $l = 1,\dots,M$. The full infinite system (Hamiltonian $H_{\text{tot}}$, wavefunction $\Psi$) is a stationary state at energy $E$.
+
+\callout{What we are solving for: the Scattering Problem}{%
+In quantum transport, we inject a single unit-current \textbf{incoming} propagating Bloch wave in mode $m$ of lead $b$, and ask for the \textbf{outgoing} scattering amplitudes $S_{km}(E)$ in every outgoing propagating mode $k$ of every lead $l = 1,\dots,M$. Concretely, we solve the stationary Schr\"odinger equation $(E I - H_{\text{tot}})\Psi = 0$ subject to the \textbf{scattering boundary condition} in each lead cell $n \ge 0$:
+\begin{equation}
+  \phi_{l,n}
+  \;=\;
+  \underbrace{\delta_{lb}\,\tilde{\chi}^{\text{in}}_{b,m}\,\big(\lambda^{\text{in}}_{b,m}\big)^n}_{\phi^{\text{in}}_{l,n}\ \text{(known incoming wave)}}
+  \;+\;
+  \underbrace{\sum_{k \in \text{out}(l)} S_{km}(E)\,\tilde{\chi}^{\text{out}}_{l,k}\,\big(\lambda^{\text{out}}_{l,k}\big)^n
+  \;+\;
+  \sum_{q \in \text{evan}(l)} c_{qm}\,\chi^{\text{evan}}_{l,q}\,\big(\lambda^{\text{evan}}_{l,q}\big)^n}_{\phi^{\text{out}}_{l,n}\ \text{(unknown scattered wave)}},
+  \label{eq:scat-ansatz}
+\end{equation}
+where $\tilde{\chi} \equiv \chi / \sqrt{|v_g|}$ are propagating modes normalized to unit probability current $|J| = 1$ (Step~2d), and the evanescent modes ($|\lambda^{\text{evan}}| < 1$) decay exponentially as $n \to \infty$. The collection of amplitudes $S_{km}(E)$ is the \textbf{scattering matrix} $S(E)$; from it, the Landauer--B\"uttiker transmission from lead $b$ to lead $a$ is $T_{ab}(E) = \sum_{k \in \text{out}(a),\, m \in \text{in}(b)} |S_{km}(E)|^2$.
+}
+
+\callout{Sign convention (used everywhere in this note)}{%
+We always write the Schr\"odinger equation as
+\[
+  (E I - H_{\text{tot}})\,\Psi = 0 ,
+\]
+i.e.\ ``energy minus Hamiltonian'', because this is the sign in which the \textbf{retarded Green's function} is $G^R = \big[(E + i0^+) I - H\big]^{-1}$ and the lead enters as $E I - H - \Sigma(E)$. Stock Kwant and KwantGPU instead store the \emph{negative} of this matrix, $H - E I + \Sigma(E)$. We call that matrix $A(E)$ and convert only once, at the very end (Eq.~\eqref{eq:def-A}):
+\[
+  A(E) \;\equiv\; H - E I + \Sigma(E) \;=\; -\big[E I - H - \Sigma(E)\big] \;=\; -\big[G^R(E)\big]^{-1}.
+\]
+Throughout, $E$ means $E + i0^+$ whenever a Green's function or a ``retarded'' object is involved.}
+
+\subsection{Step 1: The Full Block Hamiltonian, Semi-Infinite Leads \& Transfer Pencil}
+
+For clarity, first attach a single semi-infinite periodic lead with cells $n = 0, 1, 2, \dots$ (cell $n=0$ touches the device; $n \to \infty$ is far away). Each cell has $w$ orbitals with Hamiltonian $h_0 = h_0^\dagger$ ($w\times w$); the hopping \emph{from cell $n+1$ into cell $n$} is the $w\times w$ block $v$ (so the hopping from $n$ into $n+1$ is $v^\dagger$). The device couples to lead cell $0$ through the $N\times w$ block $V$. Multiple leads $l=1,\dots,M$ simply add one such block chain per lead (with their own $h_{0,l}, v_l, V_l$). The full infinite block Hamiltonian and wavefunction are:
+\begin{equation}
+  H_{\text{tot}} =
+  \begin{pmatrix}
+    H & V & 0 & 0 & \cdots \\
+    V^\dagger & h_0 & v & 0 & \cdots \\
+    0 & v^\dagger & h_0 & v & \cdots \\
+    0 & 0 & v^\dagger & h_0 & \ddots \\
+    \vdots & \vdots & \vdots & \ddots & \ddots
+  \end{pmatrix},
+  \qquad
+  \Psi =
+  \begin{pmatrix}
+    \psi \\ \phi_0 \\ \phi_1 \\ \phi_2 \\ \vdots
+  \end{pmatrix},
+  \qquad \psi \in \mathbb{C}^N,\ \phi_n \in \mathbb{C}^w,
+  \label{eq:Htot}
+\end{equation}
+where $V$ is nonzero \emph{only} on the contact rows $\mathcal{C}\subset S$. For a uniform lead the contact block $\mathcal{C}$ is just one more copy of a lead cell (``cell $n=-1$''), so $V_{\mathcal{C}} = v$ (the $\mathcal{C}$-rows of $V$) and $V$ vanishes on all other rows. Reading off $(E I - H_{\text{tot}})\Psi = 0$ row by row gives the three coupled equations:
+\begin{align}
+  (E I - H)\psi - V\,\phi_0 &= 0 && (\text{scattering region}), \label{eq:row-scat}\\
+  -V^\dagger \psi + (E I - h_0)\phi_0 - v\,\phi_1 &= 0 && (\text{lead cell } n=0), \label{eq:row-lead0}\\
+  -v^\dagger \phi_{n-1} + (E I - h_0)\phi_n - v\,\phi_{n+1} &= 0 && (\text{lead bulk } n \ge 1). \label{eq:lead-se}
+\end{align}
+Note that~\eqref{eq:row-lead0} is \emph{exactly} the bulk equation~\eqref{eq:lead-se} at $n=0$ with the device playing the role of cell $-1$ (replace $v^\dagger\phi_{-1}$ by $V^\dagger\psi$; for a uniform lead $V^\dagger\psi = v^\dagger\psi_{\mathcal{C}}$).
+
+\paragraph{Bloch modes.} Inside the lead bulk~\eqref{eq:lead-se}, try $\phi_n = \lambda^n \chi$ with $\chi \in \mathbb{C}^w$ ($|\lambda| = 1$: propagating; $|\lambda| < 1$: evanescent, decaying away from the device; $|\lambda|>1$: growing, unphysical on a semi-infinite lead). Dividing by $\lambda^{n-1}$:
+\begin{equation}
+  \big(-v^\dagger + \lambda (E I - h_0) - \lambda^2 v\big)\chi = 0.
+  \label{eq:quad-eig}
+\end{equation}
+If $v$ were always invertible, we could rewrite this as an ordinary transfer-matrix eigenproblem. In realistic tight-binding models (next-nearest neighbors, graphene, BdG nanowires), $v$ is often \emph{singular} (rank-deficient). Instead of inverting $v$, introduce $\tilde{\chi} = \lambda \chi$ to linearize~\eqref{eq:quad-eig} into a $2w \times 2w$ \textbf{generalized eigenvalue problem (matrix pencil)}:
+\begin{equation}
+  \underbrace{\begin{pmatrix} E I - h_0 & -v^\dagger \\ I & 0 \end{pmatrix}}_{P}
+  \underbrace{\begin{pmatrix} \tilde{\chi} \\ \chi \end{pmatrix}}_{x}
+  = \lambda
+  \underbrace{\begin{pmatrix} v & 0 \\ 0 & I \end{pmatrix}}_{Q_{\text{pen}}}
+  \begin{pmatrix} \tilde{\chi} \\ \chi \end{pmatrix}.
+  \label{eq:pencil}
+\end{equation}
+Check both rows: the bottom row says $\tilde{\chi} = \lambda \chi$; substituting into the top row gives $(E I - h_0)\lambda\chi - v^\dagger \chi = \lambda^2 v \chi$, which is~\eqref{eq:quad-eig} identically.
+
+\paragraph{The pencil is the transfer relation.} More generally, stack two neighbouring cells into the \emph{state vector} $x_n \equiv (\phi_{n+1};\ \phi_n) \in \mathbb{C}^{2w}$. Then
+\begin{equation}
+  P\,x_{n-1} = \begin{pmatrix} (E I - h_0)\phi_n - v^\dagger\phi_{n-1} \\ \phi_n \end{pmatrix},
+  \qquad
+  Q_{\text{pen}}\,x_{n} = \begin{pmatrix} v\,\phi_{n+1} \\ \phi_n \end{pmatrix},
+\end{equation}
+so the bulk equation~\eqref{eq:lead-se} at cell $n$ is \emph{equivalent} to
+\begin{equation}
+  P\,x_{n-1} = Q_{\text{pen}}\,x_n \qquad (n \ge 1),
+  \label{eq:transfer}
+\end{equation}
+which steps from one cell to the next without ever inverting $v$. A Bloch mode is the special solution $x_n = \lambda^n x$, for which~\eqref{eq:transfer} collapses to~\eqref{eq:pencil}.
+
+\subsection{Step 2: Generalized Schur (QZ) Decomposition (Stock Kwant's Lead Solver)}
+
+Because the transfer pencil $(P, Q_{\text{pen}})$ is \emph{non-Hermitian}, its eigenvectors can be nearly collinear or defective (Jordan blocks), making plain \texttt{eig} numerically unstable. Stock Kwant instead computes the \textbf{generalized Schur (QZ) decomposition} (\texttt{scipy.linalg.ordqz}):
+\begin{equation}
+  P = U S Z^\dagger, \qquad Q_{\text{pen}} = U T Z^\dagger,
+  \label{eq:qz}
+\end{equation}
+where $U, Z$ are $2w\times 2w$ \textbf{unitary} ($U^\dagger U = Z^\dagger Z = I$) and $S, T$ are $2w\times 2w$ \textbf{upper triangular}. (We assume, as always for a physical lead, that the pencil is \emph{regular}: $\det(P - \lambda Q_{\text{pen}}) \not\equiv 0$, so no index $i$ has $S_{ii} = T_{ii} = 0$.)
+
+\paragraph{(a) Eigenvalues are read off the diagonals.} Insert~\eqref{eq:qz} into $P x = \lambda Q_{\text{pen}} x$, multiply on the left by $U^\dagger$, and set $y \equiv Z^\dagger x$:
+\begin{equation}
+  U S Z^\dagger x = \lambda\, U T Z^\dagger x
+  \quad\xrightarrow{\;U^\dagger\cdot\;}\quad
+  S\,y = \lambda\, T\,y.
+  \label{eq:triangular}
+\end{equation}
+Since $Z$ is unitary, $x \neq 0 \Leftrightarrow y \neq 0$, so~\eqref{eq:triangular} has exactly the same eigenvalues as~\eqref{eq:pencil}. Now $S - \lambda T$ is upper triangular, so
+\[
+  \det(P - \lambda Q_{\text{pen}}) = \det U\,\det Z^\dagger \prod_{i=1}^{2w}\big(S_{ii} - \lambda T_{ii}\big),
+\]
+which vanishes iff $\lambda = \lambda_i \equiv S_{ii}/T_{ii}$ for some $i$. The pair $(S_{ii}, T_{ii})$ is a \emph{homogeneous} representation of $\lambda_i$: if $T_{ii} = 0$ (possible because $Q_{\text{pen}}$ is singular whenever $v$ is), the mode has $\lambda_i = \infty$, and it is stored as the finite pair $(S_{ii}, 0)$ with no division by zero ever performed. Likewise $S_{ii} = 0$ gives $\lambda_i = 0$ (singular $v^\dagger$).
+
+\paragraph{(b) Leading columns of $Z$ span invariant subspaces.} Split $Z = [\,Z_{\text{out}}\;\; Z_{\text{in}}\,]$ and $U = [\,U_{\text{out}}\;\; U_{\text{in}}\,]$ into their first $w$ and last $w$ columns, and the triangular factors into $w\times w$ blocks,
+$S = \begin{pmatrix} S_{11} & S_{12} \\ 0 & S_{22}\end{pmatrix}$,
+$T = \begin{pmatrix} T_{11} & T_{12} \\ 0 & T_{22}\end{pmatrix}$.
+Because $Z^\dagger Z_{\text{out}} = \binom{I}{0}$ and $S\binom{I}{0} = \binom{S_{11}}{0}$,
+\begin{equation}
+  P\,Z_{\text{out}} = U S \tbinom{I}{0} = U_{\text{out}}\,S_{11},
+  \qquad
+  Q_{\text{pen}}\,Z_{\text{out}} = U_{\text{out}}\,T_{11}.
+  \label{eq:deflating}
+\end{equation}
+So $\operatorname{span}(Z_{\text{out}})$ is a \emph{deflating (invariant) subspace} of the pencil, carrying exactly the $w$ eigenvalues $\lambda_1,\dots,\lambda_w$ of the leading diagonal entries. \texttt{ordqz} uses unitary Givens rotations to \emph{reorder} the diagonal so that these $w$ leading eigenvalues are precisely the \textbf{outgoing} ones:
+\[
+  \underbrace{|\lambda_i| < 1}_{\text{evanescent, decaying into the lead}}
+  \qquad\text{or}\qquad
+  \underbrace{|\lambda_i| = 1 \text{ with } J_i > 0}_{\text{propagating away from the device}},
+\]
+with the current $J_i$ defined in~(d). All outgoing $\lambda_i$ are finite, so $T_{11}$ is an invertible upper-triangular matrix.
+
+\paragraph{(c) The outgoing propagation matrix $F_{\text{out}}$.} Define the $w\times w$ upper-triangular matrix $\Lambda_{\text{out}} \equiv T_{11}^{-1} S_{11}$ (its diagonal is $\lambda_1,\dots,\lambda_w$) and the sequence $x_n \equiv Z_{\text{out}} \Lambda_{\text{out}}^{\,n} c$ for any $c \in \mathbb{C}^w$. By~\eqref{eq:deflating},
+\[
+  Q_{\text{pen}} x_n = U_{\text{out}} T_{11} T_{11}^{-1} S_{11} \Lambda_{\text{out}}^{\,n-1} c = U_{\text{out}} S_{11} \Lambda_{\text{out}}^{\,n-1} c = P\,x_{n-1},
+\]
+so every such $x_n$ solves the transfer relation~\eqref{eq:transfer}: these are exactly the outgoing lead states, and every outgoing state is of this form. Now split $Z_{\text{out}}$ into its top and bottom $w\times w$ blocks, $Z_{\text{out}} = \binom{Z_{\text{top}}}{Z_{\text{bot}}}$. Since $x_n = (\phi_{n+1};\ \phi_n)$,
+\[
+  \phi_n = Z_{\text{bot}} \Lambda_{\text{out}}^{\,n} c, \qquad
+  \phi_{n+1} = Z_{\text{top}} \Lambda_{\text{out}}^{\,n} c .
+\]
+Eliminating $\Lambda_{\text{out}}^{\,n} c = Z_{\text{bot}}^{-1}\phi_n$ gives, for \emph{every} outgoing lead state and every $n \ge 0$,
+\begin{equation}
+  \boxed{\;\phi^{\text{out}}_{n+1} = F_{\text{out}}\,\phi^{\text{out}}_n, \qquad F_{\text{out}} \equiv Z_{\text{top}}\,Z_{\text{bot}}^{-1} = Z_{\text{bot}}\,\Lambda_{\text{out}}\,Z_{\text{bot}}^{-1}.\;}
+  \label{eq:Fout}
+\end{equation}
+(The second form follows from the bottom block-rows of~\eqref{eq:deflating}: the bottom row of $P$ is $[I\ 0]$ and of $Q_{\text{pen}}$ is $[0\ I]$, so $Z_{\text{top}} = U_{\text{bot}} S_{11}$ and $Z_{\text{bot}} = U_{\text{bot}} T_{11}$, hence $Z_{\text{top}} = Z_{\text{bot}} \Lambda_{\text{out}}$.) In words: $Z_{\text{bot}}$ is an (orthonormally stabilized) basis of the $w$ outgoing modes on one cell, and $\Lambda_{\text{out}}$ is their (triangular) one-cell propagator; if the modes happen to be diagonalizable, $F_{\text{out}} = \Phi\,\mathrm{diag}(\lambda_1,\dots,\lambda_w)\,\Phi^{-1}$ with $\Phi$ the matrix of mode vectors $\chi_i$, but QZ never needs $\Phi$. Invertibility of $Z_{\text{bot}}$ means the $w$ outgoing modes are linearly independent on a single cell; stock Kwant guarantees this when $v$ is rank-deficient by first compressing the pencil onto the range of $v$ (an SVD), which we assume has been done.
+
+\paragraph{(d) Why the current decides ``out'' vs.\ ``in'' when $|\lambda|=1$.} From $i\hbar\,\dot\phi_n = v^\dagger\phi_{n-1} + h_0\phi_n + v\phi_{n+1}$, the probability on cell $n$ obeys $\tfrac{d}{dt}\|\phi_n\|^2 = J_{n-1\to n} - J_{n\to n+1}$ with bond current
+\[
+  J_{n\to n+1} = -\tfrac{2}{\hbar}\,\operatorname{Im}\big(\phi_n^\dagger\, v\, \phi_{n+1}\big).
+\]
+For a propagating mode $\phi_n = \lambda^n\chi$ with $|\lambda| = 1$ this is independent of $n$: $J = -\tfrac{2}{\hbar}\operatorname{Im}(\lambda\,\chi^\dagger v\chi)$, which (for normalized $\chi^\dagger\chi = 1$, by Hellmann--Feynman on $E(k)\chi = (h_0 + v e^{ik} + v^\dagger e^{-ik})\chi$) is the group velocity $v_g = \frac{1}{\hbar}\frac{\partial E}{\partial k}$ of the band at $\lambda = e^{ik}$. Since cell index $n$ increases \emph{away} from the device, $J > 0$ ($v_g > 0$) means flux leaving the scattering region: \textbf{outgoing}; $J < 0$: \textbf{incoming}. This is also exactly the retarded prescription: replacing $E \to E + i\eta$ shifts $k \to k + i\eta/(\hbar v_g)$, i.e.\ $|\lambda| \to e^{-\eta/(\hbar v_g)}$, so the $v_g > 0$ modes move \emph{inside} the unit circle and join the decaying ones. Hence ``outgoing'' $=$ ``the $w$ modes with $|\lambda| < 1$ at $E + i0^+$''. The count is exactly $w$: for Hermitian $h_0$ and real $E$, $\lambda$ and $1/\lambda^*$ are eigenvalues together (take the adjoint of~\eqref{eq:quad-eig}), so the $2w$ eigenvalues split evenly inside/outside the unit circle, and on the unit circle each band crosses $E$ as many times upward as downward ($v_g>0$ and $v_g<0$ pair up).
+
+\textit{Tensor-network intuition:} QZ finds an orthonormal basis ($Z_{\text{out}}$) for the stable invariant subspace of a non-Hermitian 1D transfer operator without ever inverting $v$; $F_{\text{out}}$ is the corresponding one-site transfer matrix restricted to that subspace.
+
+\subsection{Step 3: Deriving the Lead Self-Energy $\Sigma(E)$ and $A(E)\psi = s_{\text{in}}$}
+
+\paragraph{(a) Surface Green's function of the isolated lead.} Remove the device and keep only the semi-infinite lead, $H_{\text{lead}}$ = the lower-right block of~\eqref{eq:Htot} (cells $n \ge 0$). Its retarded Green's function is defined by $\big((E+i0^+) I - H_{\text{lead}}\big)\,g = I$. Write $g_{n,0}$ for its $w\times w$ block connecting cell $0$ (source) to cell $n$. The block-column $(g_{0,0}, g_{1,0}, g_{2,0},\dots)$ obeys
+\begin{align}
+  (E I - h_0)\,g_{0,0} - v\,g_{1,0} &= I && (\text{row } n=0), \label{eq:g-row0}\\
+  -v^\dagger g_{n-1,0} + (E I - h_0)\,g_{n,0} - v\,g_{n+1,0} &= 0 && (\text{rows } n \ge 1). \nonumber
+\end{align}
+Rows $n \ge 1$ are the bulk equation~\eqref{eq:lead-se}, column by column. Because $g$ is the resolvent at $E + i0^+$, each column is square-summable as $n\to\infty$, so it contains only the modes with $|\lambda| < 1$ at $E + i0^+$, i.e.\ (Step 2d) only \emph{outgoing} modes. Therefore, by~\eqref{eq:Fout},
+\[
+  g_{n+1,0} = F_{\text{out}}\, g_{n,0} \quad (n\ge 0), \qquad\text{in particular}\quad g_{1,0} = F_{\text{out}}\, g_{0,0}.
+\]
+Substituting into row $n=0$, \eqref{eq:g-row0}, gives $(E I - h_0 - v F_{\text{out}})\,g_{0,0} = I$. Calling $g_s \equiv g_{0,0}$ the \textbf{surface Green's function}:
+\begin{equation}
+  \boxed{\;g_s(E) = \big(E I - h_0 - v\,F_{\text{out}}\big)^{-1}.\;}
+  \label{eq:gs}
+\end{equation}
+This is the exact propagator from the boundary cell back to itself, with the entire infinite lead behind it summed up in the term $vF_{\text{out}}$.
+
+\paragraph{(b) Two useful identities.} Cells $n \ge 1$ form a semi-infinite lead identical to the original one, so block-inverting $E I - H_{\text{lead}}$ with respect to the split \{cell 0\} $\cup$ \{cells $\ge 1$\} gives $g_{1,0} = g_s\,v^\dagger\,g_{0,0} = g_s v^\dagger g_s$. Comparing with $g_{1,0} = F_{\text{out}}\,g_s$ (and $g_s$ invertible):
+\begin{equation}
+  F_{\text{out}} = g_s\,v^\dagger,
+  \qquad\Longrightarrow\qquad
+  g_s = \big(E I - h_0 - v\,g_s\,v^\dagger\big)^{-1}.
+  \label{eq:dyson}
+\end{equation}
+The second equation is the self-consistent (Dyson) form of~\eqref{eq:gs}; it is what Step 4 solves on the GPU without ever forming $F_{\text{out}}$.
+
+\paragraph{(c) Scattering boundary condition in the lead.} On the attached lead, split the wavefunction as
+\begin{equation}
+  \phi_n = \phi^{\text{in}}_n + \phi^{\text{out}}_n \qquad (n \ge 0),
+  \label{eq:split}
+\end{equation}
+where $\phi^{\text{in}}_n$ is a \emph{prescribed} incoming propagating wave (a mode with $|\lambda|=1$ and $J<0$, or a superposition of such modes) and $\phi^{\text{out}}_n$ is the \emph{unknown} scattered wave. Two facts are used:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item $\phi^{\text{in}}_n = \lambda_{\text{in}}^n \chi_{\text{in}}$ is a Bloch wave of the \emph{infinite} periodic lead, so it is defined for every integer $n$, including a \emph{virtual} cell $n=-1$, and it satisfies the bulk equation~\eqref{eq:lead-se} at \emph{every} $n$, including $n = 0$:
+  \begin{equation}
+    (E I - h_0)\phi^{\text{in}}_0 - v\,\phi^{\text{in}}_1 = v^\dagger \phi^{\text{in}}_{-1}.
+    \label{eq:in-bulk0}
+  \end{equation}
+  \item $\phi^{\text{out}} = \phi - \phi^{\text{in}}$ satisfies~\eqref{eq:lead-se} for $n\ge 1$ (both terms do), and the scattering boundary condition demands it contain only outgoing modes. Hence, by~\eqref{eq:Fout}, $\phi^{\text{out}}_1 = F_{\text{out}}\,\phi^{\text{out}}_0$.
+\end{enumerate}
+
+\paragraph{(d) Eliminate the lead: cell $n=0$.} Insert~\eqref{eq:split} into~\eqref{eq:row-lead0}, using $\phi_1 = \phi^{\text{in}}_1 + F_{\text{out}}\phi^{\text{out}}_0$:
+\[
+  -V^\dagger\psi + \big(E I - h_0 - v F_{\text{out}}\big)\phi^{\text{out}}_0 + \underbrace{(E I - h_0)\phi^{\text{in}}_0 - v\,\phi^{\text{in}}_1}_{=\,v^\dagger\phi^{\text{in}}_{-1}\ \text{by \eqref{eq:in-bulk0}}} = 0 .
+\]
+The first bracket is $g_s^{-1}$ by~\eqref{eq:gs}, so
+\begin{equation}
+  \phi^{\text{out}}_0 = g_s\big(V^\dagger\psi - v^\dagger\phi^{\text{in}}_{-1}\big).
+  \label{eq:phiout0}
+\end{equation}
+Physically: the scattered wave at the lead surface is produced by the device acting as a source through $V^\dagger$, minus the part that the incoming wave itself would have ``sent'' from the virtual cell $-1$.
+
+\paragraph{(e) Eliminate the lead: the scattering region.} Insert $\phi_0 = \phi^{\text{in}}_0 + \phi^{\text{out}}_0$ and~\eqref{eq:phiout0} into~\eqref{eq:row-scat}:
+\[
+  (E I - H)\psi - V\phi^{\text{in}}_0 - V g_s V^\dagger \psi + V g_s v^\dagger \phi^{\text{in}}_{-1} = 0 .
+\]
+Collect the $\psi$ terms on the left, and use $g_s v^\dagger = F_{\text{out}}$ from~\eqref{eq:dyson}:
+\begin{equation}
+  \big(E I - H - \Sigma(E)\big)\,\psi \;=\; V\big(\phi^{\text{in}}_0 - F_{\text{out}}\,\phi^{\text{in}}_{-1}\big),
+  \qquad
+  \Sigma(E) \equiv V\,g_s(E)\,V^\dagger .
+  \label{eq:open-se}
+\end{equation}
+The source is now transparent: $\phi^{\text{in}}_0 - F_{\text{out}}\phi^{\text{in}}_{-1}$ measures how much the injected wave \emph{fails} to be outgoing. (Check: if one mistakenly ``injected'' an outgoing mode, then $\phi^{\text{in}}_0 = F_{\text{out}}\phi^{\text{in}}_{-1}$ and the source vanishes---that wave is simply absorbed into $\phi^{\text{out}}$.) For a uniform lead, $V$ is nonzero only on $\mathcal{C}$ with $V_{\mathcal{C}} = v$, so $\Sigma$ lives on the $\mathcal{C}\times\mathcal{C}$ block, $\Sigma_{\mathcal{C}\mathcal{C}} = v\,g_s\,v^\dagger$, and the source lives on $\mathcal{C}$ only.
+
+\paragraph{(f) Many leads and the Kwant sign.} Each lead $l$ is eliminated independently (its cells couple only to its own contact $\mathcal{C}_l$), so with $\Sigma_l(E) = V_l\,g_{s,l}(E)\,V_l^\dagger$:
+\[
+  \Big(E I - H - \sum_{l=1}^{M}\Sigma_l(E)\Big)\psi = \sum_{l=1}^{M} V_l\big(\phi^{\text{in}}_{l,0} - F_{\text{out},l}\,\phi^{\text{in}}_{l,-1}\big),
+\]
+where the left matrix is exactly $\big[G^R(E)\big]^{-1}$ of the open device. Multiplying by $-1$ to match the Kwant/KwantGPU convention of the callout above, define the \textbf{open-system matrix} and \textbf{source}
+\begin{equation}
+  A(E) \;\equiv\; H - E I + \sum_{l=1}^{M} \Sigma_l(E) \;=\; -\big[G^R(E)\big]^{-1},
+  \qquad
+  s_{\text{in}} \;\equiv\; \sum_{l=1}^{M} V_l\big(F_{\text{out},l}\,\phi^{\text{in}}_{l,-1} - \phi^{\text{in}}_{l,0}\big).
+  \label{eq:def-A}
+\end{equation}
+Then the entire infinite scattering problem reduces \emph{exactly} to the finite $N\times N$ linear system
+\begin{equation}
+  A(E)\,\psi = s_{\text{in}},
+  \label{eq:Apsi}
+\end{equation}
+where both $\sum_l\Sigma_l$ and $s_{\text{in}}$ are nonzero \emph{only} on the lead contact sites $\mathcal{C} = \bigcup_l \mathcal{C}_l$. (Typically one injects a single incoming mode in a single lead $m$; then $\phi^{\text{in}}_{l} = 0$ for $l \neq m$.)
+
+\subsection{Step 4: Deriving Sancho--Rubio Cyclic Doubling (KwantGPU's GPU Lead Solver)}
+
+How does KwantGPU compute $g_s(E)$ of~\eqref{eq:gs} on GPU without CPU \texttt{ordqz} (and so without ever forming $F_{\text{out}}$)? Write out the block-column equations of Step~3a, $\big(E I - H_{\text{lead}}\big)g_{\bullet,0} = e_0$, for the isolated semi-infinite lead with cells $n = 0, 1, 2, \dots$ (same sign convention, $E \equiv E + i0^+$):
+\begin{equation}
+  \begin{pmatrix}
+    E I - h_0 & -v & 0 & 0 & \cdots \\
+    -v^\dagger & E I - h_0 & -v & 0 & \cdots \\
+    0 & -v^\dagger & E I - h_0 & -v & \cdots \\
+    \vdots & & \ddots & \ddots & \ddots
+  \end{pmatrix}
+  \begin{pmatrix} g_{0,0} \\ g_{1,0} \\ g_{2,0} \\ \vdots \end{pmatrix}
+  = \begin{pmatrix} I \\ 0 \\ 0 \\ \vdots \end{pmatrix}.
+\end{equation}
+Initialize $\varepsilon_0 = \varepsilon_{s,0} = h_0$, $\alpha_0 = v$, $\beta_0 = v^\dagger$. For every \textbf{odd} row $n = 1, 3, 5, \dots$, solve for $g_{n,0}$ directly:
+\[
+  g_{n,0} = (E I - \varepsilon_0)^{-1}\big(\beta_0\,g_{n-1,0} + \alpha_0\,g_{n+1,0}\big).
+\]
+Substitute $g_{1,0}$ into row $n=0$, and $g_{n-1,0}, g_{n+1,0}$ into every \textbf{even} row $n = 2, 4, \dots$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item Row $0$ becomes: $\big(E I - \underbrace{[\varepsilon_{s,0} + \alpha_0 (E I - \varepsilon_0)^{-1}\beta_0]}_{\varepsilon_{s,1}}\big)g_{0,0} - \underbrace{\alpha_0 (E I - \varepsilon_0)^{-1}\alpha_0}_{\alpha_1}\,g_{2,0} = I$.
+  \item Every even row $2m \ge 2$ becomes:
+  \[
+    -\underbrace{\beta_0 (E I - \varepsilon_0)^{-1}\beta_0}_{\beta_1}\,g_{2m-2,0}
+    + \Big(E I - \underbrace{\big[\varepsilon_0 + \alpha_0 (E I - \varepsilon_0)^{-1}\beta_0 + \beta_0 (E I - \varepsilon_0)^{-1}\alpha_0\big]}_{\varepsilon_1}\Big)g_{2m,0}
+    - \alpha_1\,g_{2m+2,0} = 0.
+  \]
+\end{itemize}
+The remaining even cells form the \emph{exact same} semi-infinite tridiagonal equation with renormalized parameters! Repeating $k$ times:
+\begin{align}
+  \alpha_{k+1} &= \alpha_k (E I - \varepsilon_k)^{-1} \alpha_k, &
+  \beta_{k+1} &= \beta_k (E I - \varepsilon_k)^{-1} \beta_k, \nonumber \\
+  \varepsilon_{k+1} &= \varepsilon_k + \alpha_k (E I - \varepsilon_k)^{-1} \beta_k + \beta_k (E I - \varepsilon_k)^{-1} \alpha_k, &
+  \varepsilon_{s,k+1} &= \varepsilon_{s,k} + \alpha_k (E I - \varepsilon_k)^{-1} \beta_k.
+\end{align}
+After $k$ iterations, the surface cell couples directly to cell $2^k$: the $2^k - 1$ cells in between (and those in every later gap) have been integrated out \emph{exactly} (over $10^6$ cells in 20 steps!). As $\|\alpha_k\| \to 0$ (the decimated hoppings decay because only $|\lambda| < 1$ modes survive at $E + i0^+$), row $0$ decouples and
+\[
+  g_s(E) = \big(E I - \varepsilon_{s,\infty}\big)^{-1}
+  \qquad\text{to machine precision.}
+\]
+Comparing with~\eqref{eq:gs} and~\eqref{eq:dyson} identifies the converged surface renormalization: $\varepsilon_{s,\infty} = h_0 + v\,F_{\text{out}} = h_0 + v\,g_s\,v^\dagger$. KwantGPU then forms $\Sigma_l(E) = V_l\,g_{s,l}(E)\,V_l^\dagger$ (i.e.\ $v_l\,g_{s,l}\,v_l^\dagger$ on $\mathcal{C}_l\times\mathcal{C}_l$) and adds it to $H - E I$ to build $A(E)$ of~\eqref{eq:def-A}---using pure batched dense GPU solves across all energies at once!
+
+\subsection{Step 5: The Explicit Scattering Equation, $S(E)$, and Transmission}
+
+We can now write the \textbf{linear scattering equation} that directly determines the scattering amplitudes $S_{km}(E)$ of~\eqref{eq:scat-ansatz}. For each lead $l$ with $M_l$ propagating outgoing modes, pack its $w$ outgoing basis vectors into the $w\times w$ matrix
+\[
+  \Phi^{\text{out}}_l \;\equiv\; \big[\,\underbrace{\tilde{\chi}^{\text{out}}_{l,1},\dots,\tilde{\chi}^{\text{out}}_{l,M_l}}_{\text{propagating ($|J|=1$)}},\; \underbrace{\chi^{\text{evan}}_{l,1},\dots,\chi^{\text{evan}}_{l,w-M_l}}_{\text{evanescent ($|\lambda|<1$)}}\,\big],
+\]
+and pack its $M_l$ flux-normalized incoming modes into the $w\times M_l$ matrix $\Phi^{\text{in}}_l \equiv [\tilde{\chi}^{\text{in}}_{l,1},\dots,\tilde{\chi}^{\text{in}}_{l,M_l}]$ with diagonal eigenvalue matrix $\Lambda^{\text{in}}_l \equiv \mathrm{diag}(\lambda^{\text{in}}_{l,1},\dots,\lambda^{\text{in}}_{l,M_l})$. (If the lead has defective/Jordan modes, $\Phi^{\text{out}}_l$ is replaced by the QZ basis $Z_{\text{bot},l}$ of Step~2c.) At cell $n=0$, Eq.~\eqref{eq:scat-ansatz} reads
+\begin{equation}
+  \phi_{l,0} = \phi^{\text{in}}_{l,0} + \Phi^{\text{out}}_l\,c^{\text{out}}_l,
+  \qquad
+  c^{\text{out}}_l \equiv \begin{pmatrix} s_l \\ c^{\text{evan}}_l \end{pmatrix} \in \mathbb{C}^w,
+  \label{eq:mode-exp}
+\end{equation}
+where the top $M_l$ entries $s_l$ of $c^{\text{out}}_l$ are the sought-after scattering matrix entries $S_{km}(E)$ ($k \in \text{out}(l)$).
+
+\paragraph{(a) Stock Kwant's augmented scattering equation.}
+Keeping both $\psi$ and $c^{\text{out}}_l$ as unknowns, insert~\eqref{eq:mode-exp} and $\phi_{l,1} = \phi^{\text{in}}_{l,1} + F_{\text{out},l}\Phi^{\text{out}}_l c^{\text{out}}_l$ into Eqs.~\eqref{eq:row-scat}--\eqref{eq:row-lead0} (multiplied by $-1$ for the Kwant sign, using~\eqref{eq:in-bulk0} on $\phi^{\text{in}}$). For a single lead (multiple leads stack one block-row/column per lead $l$):
+\begin{equation}
+  \begin{pmatrix}
+    H - E I & V\,\Phi^{\text{out}} \\
+    V^\dagger & (h_0 - E I + v F_{\text{out}})\,\Phi^{\text{out}}
+  \end{pmatrix}
+  \begin{pmatrix} \psi \\ c^{\text{out}} \end{pmatrix}
+  \;=\;
+  \begin{pmatrix} -V\,\phi^{\text{in}}_0 \\ v^\dagger\,\phi^{\text{in}}_{-1} \end{pmatrix}.
+  \label{eq:aug-scat}
+\end{equation}
+Stock Kwant passes this augmented sparse system straight to MUMPS (one RHS column per incoming mode $m$) and reads $S_{km}(E)$ directly off the propagating rows of $c^{\text{out}}$. Notice that the bottom-right block is $D \equiv (h_0 - E I + v F_{\text{out}})\Phi^{\text{out}} = -g_s^{-1}\Phi^{\text{out}}$ (by~\eqref{eq:gs}), so eliminating $c^{\text{out}}$ from~\eqref{eq:aug-scat} reproduces $(H - E I) - B D^{-1} C = H - E I + V g_s V^\dagger = A(E)$ and Eq.~\eqref{eq:Apsi} identically---this is the analytical lead reduction used in Section~3.3.
+
+\paragraph{(b) KwantGPU's reduced contact scattering equation (Fisher--Lee).}
+Everything downstream needs only the \emph{contact block} of $A(E)^{-1}$. Since $s_{\text{in}}$ is supported on $\mathcal{C}$, Eq.~\eqref{eq:Apsi} gives
+\[
+  \psi_{\mathcal{C}} = \big[A(E)^{-1}\big]_{\mathcal{C}\mathcal{C}}\, s_{\text{in},\mathcal{C}},
+  \qquad
+  \big[A(E)^{-1}\big]_{\mathcal{C}\mathcal{C}} = -\,G^R_{\mathcal{C}\mathcal{C}}(E)
+  \quad\text{(by \eqref{eq:def-A})}.
+\]
+Injecting all $M_b$ incoming modes of lead $b$ simultaneously ($\phi^{\text{in}}_{b,0} = \Phi^{\text{in}}_b$, $\phi^{\text{in}}_{b,-1} = \Phi^{\text{in}}_b(\Lambda^{\text{in}}_b)^{-1}$) gives the source block $s_{\text{in},\mathcal{C}_b} = V_{b,\mathcal{C}_b}\big(F_{\text{out},b}\Phi^{\text{in}}_b(\Lambda^{\text{in}}_b)^{-1} - \Phi^{\text{in}}_b\big)$. Substituting $\psi_{\mathcal{C}_l} = [A(E)^{-1}]_{\mathcal{C}_l\mathcal{C}_b}\,s_{\text{in},\mathcal{C}_b}$ into~\eqref{eq:phiout0} and equating $\phi^{\text{out}}_{l,0} = \Phi^{\text{out}}_l c^{\text{out}}_l$ yields the explicit $M_l \times M_b$ scattering-matrix block $S_{l\leftarrow b}(E)$ (the \textbf{Fisher--Lee relation}):
+\begin{equation}
+  \begin{aligned}
+    S_{l \leftarrow b}(E) \;=\; \Big[\big(\Phi^{\text{out}}_l\big)^{-1}\Big]_{\text{prop}}\; g_{s,l}\Big(
+      &V_{l,\mathcal{C}_l}^\dagger \big[A(E)^{-1}\big]_{\mathcal{C}_l \mathcal{C}_b}\, V_{b,\mathcal{C}_b}\big(F_{\text{out},b}\,\Phi^{\text{in}}_b (\Lambda^{\text{in}}_b)^{-1} - \Phi^{\text{in}}_b\big) \\
+      &\quad -\; \delta_{lb}\,v_l^\dagger \Phi^{\text{in}}_b (\Lambda^{\text{in}}_b)^{-1}
+    \Big),
+  \end{aligned}
+  \label{eq:fisher-lee}
+\end{equation}
+where $[\,\cdot\,]_{\text{prop}}$ keeps only the top $M_l$ (propagating) rows. The Landauer--B\"uttiker transmission from lead $b$ to lead $a$ is then:
+\begin{equation}
+  T_{ab}(E) = \sum_{k \in \text{out}(a),\, m \in \text{in}(b)} |S_{km}(E)|^2
+  = \operatorname{Tr}\big[\Gamma_a\,G^R_{\mathcal{C}_a\mathcal{C}_b}\,\Gamma_b\,\big(G^R_{\mathcal{C}_a\mathcal{C}_b}\big)^\dagger\big]
+  \quad (a \neq b),
+  \qquad \Gamma_l \equiv i\big(\Sigma_l - \Sigma_l^\dagger\big),
+\end{equation}
+where the second (Caroli) form is an equivalent cross-check; it is insensitive to the overall sign of $G$, so it holds equally with $G^R_{\mathcal{C}\mathcal{C}}$ replaced by $[A^{-1}]_{\mathcal{C}\mathcal{C}}$. \textbf{Crucial takeaway:} Everything in quantum transport depends \emph{only} on the contact block $[A^{-1}]_{\mathcal{C}\mathcal{C}} = -G^R_{\mathcal{C}\mathcal{C}}$ (equivalently on its inverse, the Schur complement $S_{\mathcal{C}\mathcal{C}} = \big([A^{-1}]_{\mathcal{C}\mathcal{C}}\big)^{-1}$ of Section~2). We never need the interior wavefunction $\psi_I$.
+
+
+% ============================================================================
+\section{Block Gaussian Elimination (The Schur Complement)}
+% ============================================================================
+
+Partition the orbitals of $A(E)$ into any \textbf{interior} subset $I$ (where $s_I = 0$) and the remaining \textbf{boundary} subset $B$ (containing $\mathcal{C}$):
+\begin{equation}
+  \begin{pmatrix} A_{II} & A_{IB} \\ A_{BI} & A_{BB} \end{pmatrix}
+  \begin{pmatrix} \psi_I \\ \psi_B \end{pmatrix}
+  = \begin{pmatrix} 0 \\ s_B \end{pmatrix}.
+  \label{eq:block-sys}
+\end{equation}
+\textbf{Line 1:} Solve the top row for $\psi_I$:
+\begin{equation}
+  A_{II}\psi_I + A_{IB}\psi_B = 0 \quad\Longrightarrow\quad \psi_I = -A_{II}^{-1} A_{IB}\,\psi_B.
+\end{equation}
+\textbf{Line 2:} Substitute $\psi_I$ into the bottom row:
+\begin{equation}
+  \underbrace{\big(A_{BB} - A_{BI}\,A_{II}^{-1}\,A_{IB}\big)}_{S_{BB}}\,\psi_B = s_B.
+  \label{eq:schur}
+\end{equation}
+Compare with inverting $A$ directly: since $\psi_B = [A^{-1}]_{BB}\,s_B$, we have proved the exact identity
+\begin{equation}
+  S_{BB}^{-1} = \big[A^{-1}\big]_{BB}.
+\end{equation}
+
+\paragraph{Why Any Elimination Order Gives the Exact Same Answer (Composition):}
+Suppose $I = I_1 \cup I_2$. Eliminating $I_1$ first reduces $A$ to $S^{(1)}$ on $I_2 \cup B$ satisfying $[S^{(1)}]^{-1}_{I_2\cup B,\, I_2\cup B} = [A^{-1}]_{I_2\cup B,\, I_2\cup B}$. Eliminating $I_2$ from $S^{(1)}$ then gives $S^{(2)}$ on $B$ satisfying:
+\[
+  \big[S^{(2)}\big]^{-1} = \big[[S^{(1)}]^{-1}\big]_{BB} = \big[A^{-1}\big]_{BB} = S_{BB}^{-1} \;\Longrightarrow\; S^{(2)} = S_{BB}.
+\]
+In other words, \textbf{block Gaussian elimination is associative}: you can eliminate interior orbitals in \emph{any} hierarchical tree order (1D chain, 2D quadtree, 3D nested dissection) and arrive at the exact same contact matrix $S_{\mathcal{C}\mathcal{C}}$.
+
+% ============================================================================
+\section{Exact Derivation of All Three GPU Algorithms}
+% ============================================================================
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{schur_tensor_diagrams.png}
+  \caption{Visual correspondence between block-matrix Schur elimination and tensor-network bond contractions across all three KwantGPU regimes (\texttt{chain}, \texttt{quadtree}, and batched \texttt{cuDSS}).}
+  \label{fig:tensor-diagrams}
+\end{figure}
+
+\subsection{Algorithm 1: \texttt{chain} --- 1D Block-Cyclic Reduction ($O(L W^3)$, $\log_2 L$ Depth)}
+
+Slice a 1D wire (or narrow 2D strip of width $W$) into $L$ slices $i = 1, \dots, L$. Each slice couples only to $i-1$ and $i+1$, so $A$ is block-tridiagonal with $W\times W$ diagonal blocks $d_i$ and off-diagonal hoppings $t_{i,i+1}$ (with $t_{i+1,i} = t_{i,i+1}^\dagger$ if Hermitian).
+
+Write out three consecutive rows $i-1$, $i$, $i+1$ (with $s_i = 0$ on interior slices):
+\begin{align}
+  t_{i-2,i-1}\psi_{i-2} + d_{i-1}\psi_{i-1} + t_{i-1,i}\psi_i &= s_{i-1}, \label{eq:c1}\\
+  t_{i,i-1}\psi_{i-1} + d_i\psi_i + t_{i,i+1}\psi_{i+1} &= 0, \label{eq:c2}\\
+  t_{i+1,i}\psi_i + d_{i+1}\psi_{i+1} + t_{i+1,i+2}\psi_{i+2} &= s_{i+1}. \label{eq:c3}
+\end{align}
+From~\eqref{eq:c2}, solve for the middle slice $\psi_i$:
+\begin{equation}
+  \psi_i = -d_i^{-1}\big(t_{i,i-1}\psi_{i-1} + t_{i,i+1}\psi_{i+1}\big).
+\end{equation}
+Substitute $\psi_i$ into~\eqref{eq:c1} and~\eqref{eq:c3}:
+\begin{align}
+  t_{i-2,i-1}\psi_{i-2}
+  + \underbrace{\big(d_{i-1} - t_{i-1,i} d_i^{-1} t_{i,i-1}\big)}_{\tilde{d}_{i-1}}\psi_{i-1}
+  + \underbrace{\big(-t_{i-1,i} d_i^{-1} t_{i,i+1}\big)}_{\tilde{t}_{i-1,i+1}}\psi_{i+1} &= s_{i-1}, \\
+  \underbrace{\big(-t_{i+1,i} d_i^{-1} t_{i,i-1}\big)}_{\tilde{t}_{i+1,i-1}}\psi_{i-1}
+  + \underbrace{\big(d_{i+1} - t_{i+1,i} d_i^{-1} t_{i,i+1}\big)}_{\tilde{d}_{i+1}}\psi_{i+1}
+  + t_{i+1,i+2}\psi_{i+2} &= s_{i+1}.
+\end{align}
+\textbf{Why this parallelizes to $\log_2 L$ depth:} Every even slice $i = 2, 4, 6, \dots$ couples \emph{only} to odd slices, never to another even slice! Therefore $A_{II} = \operatorname{diag}(d_2, d_4, d_6, \dots)$ is block-diagonal, so all $L/2$ inversions $d_{2k}^{-1}$ and updates execute \textbf{simultaneously in one batched GPU kernel}. The surviving odd slices form a new block-tridiagonal chain of length $L/2$.
+
+\paragraph{Exact FLOP Count:}
+Round $r$ eliminates $L / 2^{r+1}$ blocks of size $W\times W$, each costing $c W^3$ FLOPs (LU + 2 solves + 4 GEMMs):
+\begin{equation}
+  \text{FLOPs}_{\text{chain}} = \sum_{r=0}^{\log_2 L - 1} \frac{L}{2^{r+1}}\,c W^3 < c\,L W^3.
+\end{equation}
+For 1D wires ($W = O(1)$), this is $O(N)$ in only $\log_2 N$ GPU launches. For a 2D square ($L = W = \sqrt{N}$), however, $L W^3 = N^2$---which is why wide 2D systems hand off to \texttt{quadtree}.
+
+% ----------------------------------------------------------------------------
+\subsection{Algorithm 2: \texttt{quadtree} --- 2D Recursive-Bisection Schur ($O(N^{3/2})$)}
+
+To beat $O(N^2)$ in 2D, we recursively bisect along the \textbf{longer spatial axis} ($x$, then $y$, then $x$, \dots) until each leaf tile has $\le 48$ orbitals.
+
+\paragraph{Step A (Leaf Elimination):}
+Partition each leaf's orbitals into \texttt{int} (orbitals whose CSR neighbors all lie inside the same leaf) and \texttt{ext} (orbitals with at least one hopping outside the leaf, or touching a lead). Eliminate \texttt{int} across all leaves simultaneously via~\eqref{eq:schur}:
+\[
+  M^{(u)} = A_{\text{ext},\text{ext}}^{(u)} - A_{\text{ext},\text{int}}^{(u)}\,\big(A_{\text{int},\text{int}}^{(u)}\big)^{-1} A_{\text{int},\text{ext}}^{(u)}.
+\]
+
+\paragraph{Step B (Bottom-Up Sibling Merge):}
+Take two sibling tiles $L$ and $R$ whose union is parent tile $P$. Classify the union of their boundary orbitals $\text{ext}(L) \cup \text{ext}(R)$ into:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item $s$ (\texttt{sep}): orbitals on the \textbf{shared seam} between $L$ and $R$ that have \emph{no} hoppings outside $P$ and are not lead contacts.
+  \item $e$ (\texttt{ext}): orbitals on the \textbf{outer perimeter} of $P$ (or lead contacts).
+\end{itemize}
+Assemble the parent's pre-elimination matrix by adding $M^{(L)}$, $M^{(R)}$, and the original Hamiltonian hoppings $H^{\text{cross}}$ crossing the seam between $L$ and $R$:
+\begin{equation}
+  M = \begin{pmatrix} M_{ss} & M_{se} \\ M_{es} & M_{ee} \end{pmatrix}
+  = M^{(L)} \oplus M^{(R)} + H^{\text{cross}}_{L \leftrightarrow R}.
+\end{equation}
+Now eliminate the shared seam $s$ using one dense batched LU solve + GEMM across \emph{all} sibling pairs at tree level $d$:
+\begin{equation}
+  M^{(P)} = M_{ee} - M_{es}\,M_{ss}^{-1}\,M_{se}.
+\end{equation}
+The seam $s$ is immediately discarded; only $M^{(P)}$ on the outer perimeter $e$ is passed up to level $d-1$. At the root ($d=0$), only the lead contact orbitals $\mathcal{C}$ remain, giving $S_{\mathcal{C}\mathcal{C}}$ directly!
+
+\paragraph{Exact 2D FLOP Derivation:}
+Consider an $\sqrt{N}\times \sqrt{N}$ 2D region. At tree depth $d$ (with $d=0$ at the root), there are $2^d$ sibling merges, each covering a tile of linear side $\ell_d \approx \sqrt{N}\,2^{-d/2}$. The seam size is $|s_d| \approx \ell_d$ and outer perimeter is $|e_d| \approx 4\ell_d$, so each dense merge costs $c\,\ell_d^3$ FLOPs. Summing over all levels:
+\begin{equation}
+  \text{FLOPs}_{\text{quadtree}}
+  = \sum_{d=0}^{\log_2 N} 2^d \cdot c\,\Big(\frac{\sqrt{N}}{2^{d/2}}\Big)^3
+  = c\,N^{3/2} \sum_{d=0}^{\log_2 N} 2^{-d/2}
+  < \frac{c}{1 - 2^{-1/2}}\,N^{3/2}
+  \approx 3.41\,c\,N^{3/2}.
+\end{equation}
+Notice that the series is dominated by the top few levels (large dense Tensor-Core GEMMs!) and matches CPU MUMPS's exact $O(N^{3/2})$ exponent without any sparse-index overhead.
+
+% ----------------------------------------------------------------------------
+\subsection{Algorithm 3: Batched \texttt{cuDSS} --- 3D Nested Dissection ($O(N^2)$) \& Unitarity Shortcut}
+
+\paragraph{Exact 3D FLOP \& Memory Derivation:}
+In a 3D $L\times L\times L$ cube ($N = L^3$), bisecting along alternating $x, y, z$ axes gives $2^d$ nodes at depth $d$, each of linear side $\ell_d \approx N^{1/3} 2^{-d/3}$. The separator between two half-cubes is a \textbf{2D plane} of size $|s_d| \approx \ell_d^2 = N^{2/3} 2^{-2d/3}$. Factoring an $|s_d|\times |s_d|$ dense front costs $O(|s_d|^3)$ FLOPs and stores $O(|s_d|^2)$ entries:
+\begin{align}
+  \text{FLOPs}_{\text{3D}} &= \sum_{d} 2^d\,c\,\big(N^{2/3} 2^{-2d/3}\big)^3 = c\,N^2 \sum_{d} 2^{-d} = O(N^2), \\
+  \text{Memory}_{\text{3D}} &= \sum_{d} 2^d\,c'\,\big(N^{2/3} 2^{-2d/3}\big)^2 = c'\,N^{4/3} \sum_{d} 2^{-d/3} = O(N^{4/3}).
+\end{align}
+Both CPU MUMPS and GPU \texttt{cuDSS} obey these exact laws.
+
+\paragraph{Analytical Lead Reduction:}
+Stock Kwant builds an augmented matrix $\begin{pmatrix} H - E I & B \\ C & D \end{pmatrix}$ where $D$ holds the auxiliary lead-mode equations. Eliminating the lead block analytically once gives the $N\times N$ reduced system:
+\begin{equation}
+  A_{\text{red}} = (H - E I) - \sum_{l} B_l\,D_l^{-1}\,C_l,
+\end{equation}
+which is smaller, better conditioned for \texttt{cuDSS} without matching, and shares one symbolic 3D nested-dissection ordering across the whole batch (\texttt{UBATCH\_SIZE}).
+
+\paragraph{Exact 2-Lead Unitarity Shortcut (2$\times$ Faster Solve):}
+For any 2-lead Hermitian system with $M_0$ propagating modes in lead~0 and $M_1$ in lead~1, current conservation implies that the $(M_0+M_1)\times(M_0+M_1)$ scattering matrix $S$ is \textbf{unitary}: $S^\dagger S = I$ and $S S^\dagger = I$. Partition $S = \begin{pmatrix} r & t' \\ t & r' \end{pmatrix}$ where $T_{00} = \|r\|_F^2$, $T_{10} = \|t\|_F^2$, $T_{01} = \|t'\|_F^2$, $T_{11} = \|r'\|_F^2$:
+\begin{align}
+  \operatorname{Tr}\big[(S^\dagger S)_{00}\big] = M_0 &\;\Longrightarrow\; T_{00} + T_{10} = M_0, \\
+  \operatorname{Tr}\big[(S S^\dagger)_{00}\big] = M_0 &\;\Longrightarrow\; T_{00} + T_{01} = M_0 \;\Longrightarrow\; T_{01} = T_{10}, \\
+  \operatorname{Tr}\big[(S^\dagger S)_{11}\big] = M_1 &\;\Longrightarrow\; T_{11} + T_{01} = M_1 \;\Longrightarrow\; T_{11} = M_1 - T_{10}.
+\end{align}
+Notice we \emph{never} assumed time-reversal symmetry ($S = S^T$): this holds \textbf{identically even with strong magnetic Peierls phases and spin-orbit coupling}! Therefore, solving only the $\min(M_0, M_1)$ RHS columns of the smaller lead yields $T_{10}$ and fills the entire $2\times 2$ transmission matrix exactly, cutting \texttt{cuDSS} \texttt{SOLVE} time in half.
+
+% ============================================================================
+\section{Exact GPU Tensor Shapes \& Index Contractions}
+% ============================================================================
+
+To make the matrix-to-GPU mapping completely concrete, add a batch axis $b \in \{1,\dots,B\}$ (covering $B$ energy/parameter points or $B$ disordered devices simultaneously).
+
+\paragraph{1. The Schur Complement as a 3-Tensor Contraction:}
+Writing the block update in explicit index notation:
+\begin{equation}
+  \Delta A_{BB}[b, \alpha, \beta] = -\sum_{i, j} A_{BI}[b, \alpha, i]\;\big(A_{II}^{-1}\big)[b, i, j]\;A_{IB}[b, j, \beta].
+\end{equation}
+Physically, $(A_{II}^{-1})[b,i,j]$ is the exact propagator inside the eliminated region $I$; contracting $i, j$ sums \emph{all virtual paths} $\beta \to I \to \alpha$ and folds them into a single renormalized bond $\alpha \leftrightarrow \beta$ on $S_{BB}$. On GPU we never form $A_{II}^{-1}$ explicitly:
+\begin{enumerate}[leftmargin=1.6em,itemsep=1pt]
+  \item \texttt{X = solve(A\_II, A\_IB)} --- batched dense LU solve on GPU, shape $(B, n_I, n_B)$.
+  \item \texttt{S\_BB = A\_BB - A\_BI @ X} --- batched dense matrix multiply on GPU, shape $(B, n_B, n_B)$.
+\end{enumerate}
+
+\paragraph{2. Exact 4D GPU Tensor Shapes per Regime:}
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{\texttt{chain} (1D):} Round $r$ holds $M = L/2^r$ active slices as three contiguous 4D tensors \texttt{D}, \texttt{U}, \texttt{L} of shape $(B, M, W, W)$. Splitting odd/even slices runs \emph{one} batched LU solve of size $(B \cdot M/2,\, W,\, W)$ plus batched \texttt{zgemm}s, halving $M$ each round until only $M=2$ (left \& right contacts) remain.
+  \item \textbf{\texttt{quadtree} (2D):} At tree level $d$ ($K = 2^d$ sibling pairs), each child's surviving perimeter matrix has shape $(B, 2K, E_{\text{child}}, E_{\text{child}})$. A single static index map (precomputed once from the lattice hopping graph) packs each pair $(L, R)$ plus cross-seam hoppings $H^{\text{cross}}$ into one dense 4D tensor \texttt{M} of shape $(B, K, S+E, S+E)$, ordered as $[\text{shared seam } S \mid \text{outer perimeter } E]$. One batched LU solve on $(B\cdot K, S, S)$ and one batched matrix multiply produce \texttt{M\_parent} of shape $(B, K, E, E)$; the shared seam is discarded immediately.
+  \item \textbf{Batched \texttt{cuDSS} (3D):} One shared sparse hopping graph plus $B$ arrays of matrix entries (shape $(B, \text{nnz})$); the GPU sparse solver executes the 3D elimination tree across all $B$ matrices simultaneously.
+\end{itemize}
+
+\paragraph{3. Root Contact Solve \& Transmission:}
+At the root of \texttt{chain} or \texttt{quadtree}, we have one tiny dense tensor $S_{\mathcal{C}\mathcal{C}}$ of shape $(B, N_{\mathcal{C}}, N_{\mathcal{C}})$. We add the precomputed GPU lead self-energies $\Sigma_l(E)$ onto each lead's diagonal block (computed once per $(E, B, \mu)$ and broadcast across all $B$ disorder realizations), solve $S_{\mathcal{C}\mathcal{C}}\,\psi_{\mathcal{C}} = s_{\text{in}}$ on GPU to obtain the scattering matrix $S_{nm}$ of shape $(B, M_{\text{tot}}, M_{\text{tot}})$, and sum $|S_{nm}|^2$ by lead block to get $T[b, a, c]$.
+
+% ============================================================================
+\section{Operational View: Step-by-Step Algorithmic Pseudocode (CS Perspective)}
+% ============================================================================
+
+To make the exact operational difference concrete, below is what \textbf{stock Kwant} and \textbf{KwantGPU} actually execute at runtime---showing data structures, tensor shapes, linear-algebra calls, and where the upper-triangular QZ factors $(S_{11}, T_{11}, \Lambda_{\text{out}})$ enter.
+
+\subsection{Algorithm A: Stock Kwant (\texttt{kwant.smatrix}) --- Serial Per-Point Pipeline}
+
+\algobox{Function Kwant\_SMatrix(fsys, E, params) \hfill [1 CPU core, repeated per (E, params)]}{%
+  \textbf{Input:} Finalized graph \texttt{fsys} ($N$ orbitals, $M$ leads), energy $E$, parameter dict \texttt{params}.\\
+  \textbf{Output:} Flux-normalized scattering matrix $S(E) \in \mathbb{C}^{M_{\text{tot}}\times M_{\text{tot}}}$ and transmission $T_{ab}(E)$.
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+    \item \textbf{Assemble $H$ (Python loop):} Iterate over all sites and edges in \texttt{fsys}, invoking Python value functions to build sparse CSR matrix $H \in \mathbb{C}^{N\times N}$ (\texttt{nnz} entries).
+    \item \textbf{Solve each lead $l = 1,\dots,M$ via QZ (\texttt{scipy.linalg.ordqz}):}
+    \begin{enumerate}[label=\alph*.,leftmargin=1.5em,itemsep=1pt]
+      \item Assemble cell Hamiltonian $h_{0,l}$ and inter-cell hopping $v_l \in \mathbb{C}^{w_l\times w_l}$. If $v_l$ is singular, SVD-compress onto $\operatorname{range}(v_l)$.
+      \item Form the $2w_l\times 2w_l$ pencil $P = \big(\begin{smallmatrix}E I - h_{0,l} & -v_l^\dagger \\ I & 0\end{smallmatrix}\big)$, $Q_{\text{pen}} = \big(\begin{smallmatrix}v_l & 0 \\ 0 & I\end{smallmatrix}\big)$.
+      \item Compute \texttt{(S, T, U, Z) = ordqz(P, Q\_pen)}, sorting the $w_l$ \textbf{outgoing} eigenvalues ($|\lambda|<1$ evanescent first, then $|\lambda|=1, J>0$ propagating) into the top-left $w_l\times w_l$ upper-triangular blocks $(S_{11}, T_{11})$.
+      \item Set $\Lambda_{\text{out},l} = T_{11}^{-1} S_{11} = \big(\begin{smallmatrix}\Lambda_{\text{ee}} & \Lambda_{\text{ep}} \\ 0 & \Lambda_{\text{pp}}\end{smallmatrix}\big)$ (upper triangular) and $Z_{\text{bot},l} = U_{\text{bot},l}\,T_{11}$. Notice that any defective/Jordan evanescent modes stay safely trapped inside $\Lambda_{\text{ee}}$.
+      \item Diagonalize the small $M_l\times M_l$ propagating block $\Lambda_{\text{pp}} = W_{\text{p}} D_{\text{p}} W_{\text{p}}^{-1}$ (and similarly extract incoming propagating modes $\Phi^{\text{in}}_l, \Lambda^{\text{in}}_l$), normalizing each propagating column to unit current $|J|=1$.
+    \end{enumerate}
+    \item \textbf{Build augmented sparse system (Eq.~\eqref{eq:aug-scat} in upper-triangular QZ form):}
+    Stack all leads $l$ into the $(N + \sum_l w_l)\times(N + \sum_l w_l)$ sparse matrix $\mathcal{M}_{\text{aug}}$ and multi-column RHS ($M_{\text{tot}} = \sum_l M_l$ columns):
+    \[
+      \begin{pmatrix}
+        H - E I & V\,Z_{\text{bot}} \\
+        V^\dagger & (h_0 - E I)\,Z_{\text{bot}} + v\,Z_{\text{bot}}\,\Lambda_{\text{out}}
+      \end{pmatrix}
+      \begin{pmatrix} \psi \\ \tilde{c}^{\text{out}} \end{pmatrix}
+      =
+      \begin{pmatrix} -V\,\Phi^{\text{in}} \\ v^\dagger\,\Phi^{\text{in}}(\Lambda^{\text{in}})^{-1} \end{pmatrix},
+    \]
+    (or, substituting $Z_{\text{bot}} = U_{\text{bot}} T_{11}$ and $Z_{\text{bot}}\Lambda_{\text{out}} = U_{\text{bot}} S_{11}$, directly in $(S_{11}, T_{11})$ with zero inverses).
+    \item \textbf{Sparse direct solve (1-core MUMPS):}
+    \texttt{ANALYZE} (nested-dissection fill-in ordering on graph of $\mathcal{M}_{\text{aug}}$) $\to$ \texttt{FACTOR} (sparse LU) $\to$ \texttt{SOLVE} (forward/backward substitution for all $M_{\text{tot}}$ RHS columns).
+    \item \textbf{Extract $S(E)$ and $T(E)$:} Because $\Lambda_{\text{out},l}$ is block upper triangular with evanescent first, the bottom $M_l$ rows $\tilde{c}_{\text{p},l}$ of $\tilde{c}^{\text{out}}_l$ decouple asymptotically from $\tilde{c}_{\text{e},l}$; apply $S_{l\leftarrow b} = W_{\text{p},l}^{-1}\,\tilde{c}_{\text{p},l}$ and sum $T_{ab} = \sum_{k\in a,\, m\in b} |S_{km}|^2$.
+    \item \textbf{Discard all factors and repeat from Step~1} for the next $(E, \text{\texttt{params}})$ point.
+  \end{enumerate}
+}
+
+\subsection{Algorithm B: KwantGPU (\texttt{kwantgpu.Scan}) --- Compile-Once, Batched-GPU Pipeline}
+
+KwantGPU splits the work into a \textbf{one-time offline compile} (amortized over $10^3\text{--}10^8$ evaluations) and a \textbf{pure-GPU batched execute} with zero Python callbacks.
+
+\algobox{Phase 1: Compile(fsys) \hfill [Runs ONCE on CPU; uploads static plan to GPU]}{%
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+    \item \textbf{Trace Hamiltonian:} Evaluate builder symbolically/affinely once to extract sparse basis matrices $H(\theta) = H_0 + \sum_k c_k(\theta)\,H_k$ (or a GPU bytecode graph for nonlinear terms like magnetic Peierls phases $e^{i\phi(\mathbf{r})}$).
+    \item \textbf{Deduplicate leads:} Identify identical leads (same $(h_0, v)$ up to gauge) so each unique lead is solved once.
+    \item \textbf{Auto-route \& precompute contraction plan from CSR graph:}
+    \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+      \item \texttt{chain} (1D / narrow strips): slice into $L$ layers of width $W$; precompute static slice-packing indices.
+      \item \texttt{quadtree} (large 2D): recursively bisect along longer axis to leaves $\le 48$ orbitals; precompute CSR-derived \texttt{int}/\texttt{ext}/\texttt{sep} index maps and static \texttt{gather} tables for every tree level $d$.
+      \item \texttt{cudss} (3D / arbitrary): run symbolic 3D nested dissection \emph{once} (\texttt{CUDSS\_PHASE\_ANALYSIS}) on the reduced $N\times N$ sparsity pattern.
+    \end{itemize}
+  \end{enumerate}
+}
+
+\algobox{Phase 2: Execute\_Batch(plan, E\_batch, params\_batch) \hfill [100\% GPU, batch size B]}{%
+  \textbf{Input:} Compiled GPU \texttt{plan}, batch of $B$ energies/parameters or $B$ disorder realizations.\\
+  \textbf{Output:} Transmission tensor $T \in \mathbb{R}^{B\times M\times M}$ (NumPy, CuPy, or zero-copy DLPack).
+  \begin{enumerate}[leftmargin=1.8em,itemsep=2pt,topsep=3pt]
+    \item \textbf{Batched GPU leads (with disorder-batch caching):}
+    For each unique $(E, B_{\text{mag}}, \mu)$ and unique lead $l$, run \textbf{Sancho--Rubio cyclic doubling} (Step~4, $\sim 20$ batched $w_l\times w_l$ solves) to obtain $g_{s,l}(E)$ and $\Sigma_l(E) = V_l\,g_{s,l}(E)\,V_l^\dagger$, plus flux-normalized modes $(\Phi^{\text{in}}_l, \Phi^{\text{out}}_l)$. Broadcast $\Sigma_l(E)$ across all $B$ disorder samples sharing $(E, B_{\text{mag}}, \mu)$.
+    \item \textbf{Assemble batch on GPU:} One fused kernel evaluates $H_b - E_b I$ for all $b \in \{1,\dots,B\}$ directly into the solver's target layout (no Python loops).
+    \item \textbf{Batched bulk contraction (auto-routed):}
+    \begin{itemize}[leftmargin=1.3em,itemsep=1pt]
+      \item \texttt{chain}: $\log_2 L$ rounds of batched \texttt{zgetrf/zgetrs} + \texttt{zgemm} on 4D tensors \texttt{(B, M, W, W)} $\to$ root contact matrix $S_{\mathcal{C}\mathcal{C}} \in \mathbb{C}^{B\times N_{\mathcal{C}}\times N_{\mathcal{C}}}$.
+      \item \texttt{quadtree}: batched leaf Schur elimination, then bottom-up loop $d = D,\dots,1$: static \texttt{gather} packs pairs into \texttt{(B, K, S+E, S+E)}, one batched LU solve + \texttt{zgemm} eliminates seam $S$ $\to$ root $S_{\mathcal{C}\mathcal{C}}$.
+      \item \texttt{cudss}: fold $\Sigma_l(E)$ onto contacts to form $A_{\text{red}} \in \mathbb{C}^{B\times \text{nnz}}$; call batched \texttt{cuDSS} (\texttt{UBATCH\_SIZE}) \texttt{FACTOR} + \texttt{SOLVE} on $\min(M_0, M_1)$ RHS columns (2-lead unitarity halving); check $\|S^\dagger S - I\|_\infty$ on GPU and auto-bump iterative refinement (\texttt{ir = 0 $\to$ 1}) if needed.
+    \end{itemize}
+    \item \textbf{Root contact solve \& Fisher--Lee (Eq.~\eqref{eq:fisher-lee}):}
+    For \texttt{chain}/\texttt{quadtree}, add $\Sigma_l(E)$ onto contact blocks of $S_{\mathcal{C}\mathcal{C}}$, solve $S_{\mathcal{C}\mathcal{C}}\,\psi_{\mathcal{C}} = s_{\text{in},\mathcal{C}}$ via one tiny batched dense solve of size $(B, N_{\mathcal{C}}, M_{\text{tot}})$, project onto outgoing modes to form $S \in \mathbb{C}^{B\times M_{\text{tot}}\times M_{\text{tot}}}$, and reduce $T[b, a, c] = \sum_{k\in a,\, m\in c} |S[b, k, m]|^2$.
+  \end{enumerate}
+}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{0.21\linewidth}p{0.37\linewidth}p{0.37\linewidth}@{}}
+\toprule
+\textbf{Pipeline Stage} & \textbf{Stock Kwant (CPU, 1 core)} & \textbf{KwantGPU (GPU, batch $B$)} \\
+\midrule
+Hamiltonian assembly & Python callback loop per $(E, \theta)$ & Compiled once; 1 fused GPU kernel \\
+Lead solver & Serial CPU \texttt{ordqz} per lead & Batched GPU cyclic doubling; cached across disorder \\
+Elimination ordering & Recomputed inside MUMPS per solve & Precomputed once (static gather / symbolic tree) \\
+Factorization & 1 sparse LU at a time (CPU MUMPS) & Batched dense Tensor Cores (\texttt{chain}/\texttt{quadtree}) or batched \texttt{cuDSS} \\
+Multi-RHS solve & All $M_0 + M_1$ columns & Halved to $\min(M_0, M_1)$ on 2-lead systems \\
+Output & Python \texttt{SMatrix} (1 point) & Batched NumPy / CuPy / zero-copy DLPack \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Verified NVIDIA H100 Scaling \& Rosetta Stone}
+% ============================================================================
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{scaling_h100_fp64.png}
+  \caption{Verified NVIDIA H100 80GB exact FP64 speedups and regime transitions across 1D wires, 2D conductors (up to 100,352 sites), and 3D cubes (up to $32^3 = 32{,}768$ sites).}
+  \label{fig:h100-scaling}
+\end{figure}
+
+Because each dimension uses the optimal contraction order ($O(N)$ in 1D, $O(N^{3/2})$ in 2D, $O(N^2)$ in 3D), once a device or batch saturates H100's 34~TFLOPS FP64 Tensor Cores, both CPU and GPU are compute-bound on the \emph{exact same FLOP count}---so the speedup ratio plateaus instead of collapsing:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Dim.} & \textbf{Active Regime} & \textbf{FLOPs} & \textbf{H100 Sweep} & \textbf{H100 Batch} & \textbf{Max $|\Delta T|$} \\
+\midrule
+1D & \texttt{chain} ($100\to 10\text{k}$) & $O(N)$ & $638\times \to 3{,}179\times$ & $4{,}251\times \to 8{,}021\times$ & $\le 10^{-12}$ \\
+2D & \texttt{chain $\to$ quadtree} (to 100k) & $O(N^{3/2})$ & $561\times\text{--}675\times$ flat & $536\times\text{--}709\times$ flat & $\le 1.6\times 10^{-10}$ \\
+3D & \texttt{chain $\to$ cuDSS} ($12^3\to 32^3$) & $O(N^2)$ & $106\times \to 202\times$ & $120\times \to 291\times$ & $\le 3.7\times 10^{-12}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{0.39\linewidth}p{0.57\linewidth}@{}}
+\toprule
+\textbf{KwantGPU Concept} & \textbf{Physics / Tensor-Network Equivalent} \\
+\midrule
+$A(E) = H - E I + \Sigma(E)$ & Minus the inverse retarded Green's function, $-\big(G^R\big)^{-1}$ \\
+Schur \emph{complement} $A_{BB} - A_{BI} A_{II}^{-1} A_{IB}$ & Block Gaussian elimination / L\"owdin downfolding / internal bond contraction \\
+Generalized Schur (QZ, \texttt{ordqz}) & Unitary separation of non-Hermitian transfer-matrix invariant subspaces \\
+Sancho--Rubio cyclic doubling & 1D real-space RG doubling ($2^k$ cells) to semi-infinite lead fixed point \\
+\texttt{chain} (1D block-cyclic Schur) & 1D binary TRG / MPS transfer-matrix doubling ($\log_2 L$ depth) \\
+\texttt{quadtree} (2D recursive bisection) & 2D Tree Tensor Network (TTN) / exact Gaussian TRG ($O(N^{3/2})$) \\
+Batched \texttt{cuDSS} (3D nested dissection) & 3D surface-separator contraction ($O(N^2)$) \\
+\texttt{batch\_devices} + DLPack & Batched \texttt{vmap}/\texttt{einsum} over disorder ensembles, zero-copy to PyTorch/JAX \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
